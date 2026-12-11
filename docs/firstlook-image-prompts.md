@@ -29,7 +29,9 @@ Last updated: 2026-12-12.
 ## 1. Look block (paste into every prompt)
 
 ```
-Shot as a still frame from a documentary wedding film. Natural, available light only.
+Shot as a still frame from a documentary wedding film. Natural, available light only;
+the warmth comes from the light itself (low sun, window, haze), not from an orange tint.
+Close, intimate framing, partly blocked by something soft in the foreground.
 Real skin texture with pores, fine lines and slight blemishes; flyaway hair; real
 fabric with creases and folds. Slightly imperfect framing, a little motion blur where
 people move, shallow depth of field with soft out-of-focus foreground elements.
@@ -48,7 +50,8 @@ with ambient light, dragged shutter with light trails.
 ## 2. Avoid block (paste at the end)
 
 ```
-Not posed, not looking at the camera unless stated. No symmetrical composition,
+Not posed, not looking at the camera unless stated. Not everyone smiling the
+same way: mixed, real expressions (eyes closed, mid-blink, tears, looking away). No symmetrical composition,
 no plastic or airbrushed skin, no HDR look, no oversaturated colours, no glowing
 edges, no extra fingers, no text, no logos, no watermark, no signage.
 ```
@@ -59,6 +62,38 @@ Tool notes:
 - **Midjourney:** use `--no text, logo, watermark` plus raw mode.
 - **FLUX:** no negative prompt. Describe what you want instead.
 - **Hands:** keep hands small in frame, holding something, or partly hidden.
+
+## 2b. The real-studio feel (rules for the whole set)
+
+Real wedding film studios don't show a set of perfect golden-hour postcards. They mix things up and keep it imperfect. Apply these to the full shot list:
+
+1. **Go closer.** Most frames should be medium-close or close: faces, hands, a veil over half a face. At most **one wide scenic shot per film**, with the couple small in the lower third.
+2. **Put something in front.** A door frame, a guest's shoulder, vine leaves, a veil, a glass. It should be soft and out of focus.
+3. **Real, mixed expressions.** Not everyone grinning. Ask for eyes closed, mid-blink, crying and laughing at once, looking away, a parent's face. In crowd shots, guests react differently (some cheering, one filming on a phone, one talking, one looking the other way).
+4. **About 1 in 4 images in black and white.** Generate in colour, then convert with `tools/film_grade.py --mode bw` so all B&W shots match. Best for vows, speeches, the dance floor and quiet moments.
+5. **Party = direct flash + dragged shutter.** Harsh on-camera flash, light trails, motion blur on arms, sweat, loosened ties, a tilted frame. Use the night look block.
+6. **1–2 "analogue" frames per film.** A soft Super 8 frame made in post with `tools/film_grade.py --mode super8` (4:3, soft, warm light leak, black film gate). Use small, never as the hero.
+7. **Not every frame is golden hour.** Each film gets one other light: overcast mist, hard window light, tungsten interior or blue hour.
+8. **Same couple across the whole film.** Each film's 6 gallery images, its cover and its loop are one couple on one day:
+   - Make the anchor portrait first.
+   - Pass it as a reference for every other shot.
+   - Repeat the couple card word for word.
+   - The 2026-12-12 test kept Clara & Amir's faces the same across all 5 reference shots.
+9. **Real places, a bit of clutter.** Tiles, chairs, glasses on a table, a phone on a windowsill. Not a tidy set.
+
+**Intro collage set (Home, after the hero).** 5 stills from different films, laid out as an edited collage on a deep warm brown/near-black ground:
+- offset frames that bleed off the page edges
+- tiny 5–30px corner overlaps
+- no rotation, no borders, no shadows
+- the headline set over the frames
+
+| Slot | Ratio | Shot |
+|---|---|---|
+| A | 16:9 (loop) | V6, Clara's veil across the frame (C4) |
+| B | 9:16 | Close: Inês laughing under the umbrella, rain on her face (C1) |
+| C | 4:5, B&W | Hands: Lukas and Jonas holding hands on the bike handlebar (C3) |
+| D | 3:2 | Party flash: Elena and Marta on the dance floor, motion blur (C5) |
+| E | 4:5 | Getting ready: Hannah lacing her boots by the fire, the cape on a chair (C6) |
 
 ## 3. Couple cards (the cast)
 
@@ -212,12 +247,20 @@ no text. The scene ends close to how it began so it can loop.
 
 Even with the look block, images from different runs drift. To fix that:
 
-1. **Build one preset from the best test image.** Use `assets/tests/01-vineyard-golden-hour.jpg` as the target.
-   - Free tool: darktable, or Lightroom if you have it.
-   - Settings: warm white balance (+5–10 on temp), highlights −20, blacks lifted (+10 on black point / matte curve), greens shifted toward yellow and desaturated (−15 saturation), skin oranges kept natural.
-2. **Apply the same preset to every image,** then only adjust exposure per image.
-3. **Add grain last, the same amount on everything:** fine size, about 15–20 amount. AI outputs often have "grain" already, but it is uneven.
-4. **For video,** use the same look in DaVinci Resolve (free):
+1. **First pass: `tools/film_grade.py`** (free, Python + Pillow + numpy). One command per image gives every still the same look:
+   - warm highlights, lifted milky blacks, muted olive greens, soft halation
+   - the digital edge taken off, fine grain mostly in the mid-tones, a light vignette
+   - `--mode bw` for black-and-white, `--mode super8` for analogue frames
+   ```
+   python tools/film_grade.py raw/I13.png graded/I13.jpg
+   python tools/film_grade.py raw/I16.png graded/I16-bw.jpg --mode bw
+   ```
+2. **Final pass (heroes and covers): darktable or Lightroom,** with one saved preset based on the graded test images:
+   - warm white balance (+5–10 temp), highlights −20, black point lifted (+10, matte curve)
+   - greens toward yellow, −15 saturation; skin kept natural
+3. **Grain goes on last, the same amount on everything.** Grain added before upscaling turns into "plastic", so upscale first.
+4. **Resolution:** some routes give only 1280×720. Generate finals at 2K in Gemini / AI Studio / Flow, then grade.
+5. **For video,** use the same look in DaVinci Resolve (free):
    - Build the grade once with nodes in Resolve and export it as a `.cube` LUT.
    - Use that LUT on the clips in Resolve, and on the stills with darktable's LUT 3D module, so both match.
    - Film Look Creator and the Halation effect are Studio-only (the free version adds a watermark). Use normal nodes plus a grain overlay instead.
@@ -269,3 +312,13 @@ Model: Nano Banana Pro, 16:9, 2026-12-12.
 1. `01-vineyard-golden-hour.jpg`: "Candid documentary wedding photo, a still frame from a wedding film. A bride and groom in their early thirties walk away from camera between rows of grapevines in the Douro valley at golden hour, the bride's long sheer veil lifted sideways by the wind, the groom glancing back at her mid-laugh. Shot on an ARRI Alexa Mini with a vintage Cooke 50mm lens at T2, shallow depth of field, slight motion blur on the veil. Low sun behind them, warm rim light on hair, soft lens flare, haze in the air. Real skin texture with pores and freckles, natural imperfections, flyaway hair, a wrinkled linen suit, dust on the dress hem. Colour grade like Kodak Portra 400 film: warm highlights, slightly muted greens, lifted soft blacks, gentle halation around highlights, fine visible film grain. Not posed, not symmetrical, no text, no watermark, no HDR look, no plastic skin."
 2. `02-lisbon-getting-ready.jpg`: "Candid documentary wedding photo, a still frame from a wedding film. Close moment in a sunlit old Lisbon apartment on the morning of the wedding: a bride in her late twenties with natural curly dark hair sits by a tall open window while her mother fastens the small buttons at the back of her dress. Morning window light, sheer curtain moving, dust in the light beam, terracotta rooftops soft out of focus outside. Shot on a Sony FX3 with a 35mm lens at f/1.8, handheld, slightly off-center framing, part of a door frame blurred in the foreground. Real skin texture, fine lines, visible pores, imperfect manicure, real fabric folds and creases. Colour grade like Kodak Portra 400 film: warm highlights, muted greens, soft lifted blacks, gentle halation, fine film grain. Not posed, no text, no watermark, no HDR look, no plastic skin."
 3. `03-courtyard-first-dance.jpg`: "Candid documentary wedding photo, a still frame from a wedding film. Night reception in a stone courtyard of a Portuguese quinta, string lights overhead: a groom in his forties spins his husband on the dance floor, both laughing with eyes half closed, guests blurred around them clapping. Direct on-camera flash mixed with warm tungsten ambient light, slight motion blur and light trails from dragging the shutter, a bit of sweat on the forehead, loosened ties. Shot on a Canon R5 with a 28mm lens. Colour grade like Cinestill 800T film: warm tungsten tones, red halation around the lights, deep but soft blacks, visible film grain. Not posed, no text, no watermark, no HDR look, no plastic skin."
+
+**Round 2 (2026-12-12): same couple, Nano Banana 3 at 1280×720, then `tools/film_grade.py`.**
+
+1. `04-clara-amir-anchor`: the anchor portrait prompt from section 3 with the C4 card, 9:16.
+2. `05`–`09`: the anchor image was passed as a reference. Each prompt starts with "Same woman/man as the reference image (Clara… / Amir…)", followed by:
+   - `05` getting ready through a half-open door
+   - `06` first look between the vines
+   - `07` vows over a guest's shoulder (graded to B&W)
+   - `08` golden hour walk (plus a Super 8 version)
+   - `09` night party with direct flash and string lights
