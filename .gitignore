@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+
+# Dependencies and builds (code components, Server API scripts)
+node_modules/
+dist/
+build/
+.cache/
+
+# Secrets (Framer API keys, tokens)
+.env
+.env.*
+!.env.example
+*.pem
+
+# Local tool settings
+.claude/settings.local.json
+.idea/
+.vscode/
+
+# Logs and temp files
+*.log
+tmp/
+raw/
+
+# Large media source files (keep finals small; masters live outside git)
+*.mov
+*.prproj
+*.psd
+# Raw AI generations and big exports (only picked, web-ready finals are kept)
+assets/raw/
+*.mp4.tmp
