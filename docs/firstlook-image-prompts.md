@@ -12,15 +12,19 @@ Last updated: 2026-12-12.
 2. **Lock each couple's faces first.**
    - For each couple, generate the **anchor portrait** (section 3) and pick the best one.
    - Pass that anchor as a reference image for every other shot of that couple.
-   - Nano Banana Pro takes several reference images. Add a second "outfit" reference if the clothes drift.
-3. **Generate at the native ratio when the tool allows it.**
+   - Nano Banana 3 takes up to 14 references (4 characters). Add a second "outfit" reference if the clothes drift.
+3. **Tools:**
+   - Stills: **Nano Banana 3** (Gemini app, Flow or API). Nano Banana Pro is retired on 22 Dec 2026.
+   - Video: **Gemini Omni 1.2 Flash** in Flow, 720p, then the free 1080p upscale. Veo 3.1 Lite is the fallback.
+   - Turn off the visible watermark in settings. SynthID and C2PA stay in the files, which is fine.
+4. **Generate at the native ratio when the tool allows it.**
    - Gemini / AI Studio / Flow give the full ratio list.
    - Some tools only offer 16:9, 9:16 and 1:1. There, generate the nearest ratio and crop.
-4. **Make 2–4 variations per shot and keep the best.** Check hands, rings, eyes, teeth, text and background faces at 100%.
-5. **Grade and export.**
+5. **Make 2–4 variations per shot and keep the best.** Check hands, rings, eyes, teeth, text and background faces at 100%.
+6. **Grade and export.**
    - Run every keeper through the same grade (section 7).
    - Then export at the web sizes in section 8.
-6. **Name files by ID** (`I13-ines-daniel-ready.jpg`) and log each one in `assets/licenses.md`: tool, model, date and plan used.
+7. **Name files by ID** (`I13-ines-daniel-ready.jpg`) and log each one in `assets/licenses.md`: tool, model, date and plan used.
 
 ## 1. Look block (paste into every prompt)
 
@@ -82,11 +86,13 @@ looking at each other and laughing, both faces clearly visible, waist-up, 85mm l
 ## 4. Video clips
 
 **Video tool settings:**
-- 8 s, 16:9 or 9:16, 1080p, **no audio** (audio is removed on export anyway).
+- 8 s, 16:9 or 9:16, 720p then upscale to 1080p. Audio is removed on export.
 - Start from the graded still of the same shot (image-to-video) so the clip matches the gallery.
 
 **Seamless loops:**
-- Use frames-to-video with the **same image as the first and last frame**, or a slow single-direction move that can be cut cleanly.
+- Use first + last frame with the **same image for both** (Omni supports this for 3–10 s clips).
+- Describe motion that keeps going ("keeps drifting", "sways"), not an action that finishes.
+- If it still jumps, crossfade the last 0.5 s into the start in Resolve.
 - Ask for one gentle camera move only.
 
 **Motion line to add to every clip:**
