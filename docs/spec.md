@@ -375,7 +375,7 @@ All components are named by purpose, and each has variants for hover, active and
   - warm highlights with slightly muted greens
 - **People:** mixed couples (different ages, backgrounds, two same-sex couples), all fictional. No faces of real people we don't have rights to.
 - **Places:** generic European scenes (vineyard, coast, old town, garden, mountain, city hall steps). Real venue names appear in text only, never as "real" photos of them.
-- **Grade:** one consistent LUT-like look for every asset (we'll write a style prompt block and reuse it).
+- **Grade:** one consistent film look for every asset (`tools/film_grade.py` for stills, a matching LUT for video).
 
 ### 9.2 Shot list
 
@@ -399,10 +399,9 @@ All components are named by purpose, and each has variants for hover, active and
 
 That's about **60 images and 12–18 short clips**. To keep effort down, the galleries can drop to 4 per film (24 images total).
 
-### 9.3 How they're made
-- All people and scenes are **AI-generated and fictional**, so the imagery can ship inside a free template. No stock photos of people, no real faces, no photos of real venues.
-- Every image goes through one shared film grade, so the whole site looks like one film.
-- Prompts for every shot are in [`firstlook-image-prompts.md`](firstlook-image-prompts.md). Licences per file will be logged in `assets/licenses.md`.
+### 9.3 Notes
+- All people, couples and studios in the demo are fictional. No real faces, and no photos of real venues.
+- Every image goes through one shared film grade, so the whole site feels like one film.
 - Buyers are told to replace the demo films and images with their own work.
 
 ---

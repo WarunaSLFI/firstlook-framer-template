@@ -34,16 +34,15 @@ Full details: [`docs/spec.md`](docs/spec.md).
 - **Framer MCP** is used to build and edit the project from the terminal, with visual checks in the Framer editor.
 - **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle.
 - **CMS content** is kept as JSON so it can be reviewed and re-imported.
-- **Images and video** are photo-real, cinematic and generated for this template, so they can be shared inside a free remixable template. Prompts are in [`docs/firstlook-image-prompts.md`](docs/firstlook-image-prompts.md).
+- **Images and video** are demo content made for this template, with one shared film grade. Buyers replace them with their own films and photos.
 
 ## Repo layout
 
 ```
 docs/
   spec.md                      Template spec: pages, sections, CMS, design system, motion, SEO, listing
-  firstlook-image-prompts.md   Prompt pack for every image and video
-assets/
-  tests/                       Test images for the film look
+tools/
+  film_grade.py                One consistent film grade for every still
 copy/                          Page copy (added during the build)
 cms/                           CMS seed data as JSON (added during the build)
 skills/                        Framer Agent skill texts (added during the build)
