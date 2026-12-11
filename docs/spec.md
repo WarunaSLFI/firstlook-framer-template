@@ -192,9 +192,9 @@ A CMS detail page counts as one page, not one per item. We should still verify t
 **6 demo items** (fictional couples and real public venues; we use venue names only, with no logos or photos of the real places):
 1. **Inês & Daniel**: Quinta da Regaleira, Sintra, PT. Wedding. 12:48. Featured.
 2. **Maya & Jonah**: Lake Como (villa), IT. Destination. 14:05. Featured.
-3. **Sofia & Lukas**: Copenhagen City Hall, DK. Elopement. 05:32.
+3. **Lukas & Jonas**: Copenhagen City Hall, DK. Elopement. 05:32.
 4. **Clara & Amir**: Douro Valley vineyard, PT. Wedding. 11:20.
-5. **Elena & Marc**: Mallorca finca, ES. Destination. 09:47.
+5. **Elena & Marta**: Mallorca finca, ES. Destination. 09:47.
 6. **Hannah & Theo**: Isle of Skye, UK. Elopement. 04:58.
 
 **List layout:** see §3.2. **Detail layout:** see §3.3.
@@ -398,6 +398,12 @@ All components are named by purpose, and each has variants for hover, active and
 | F | Favicon (H&W monogram) | 512×512 SVG/PNG | 1 | Site |
 
 That's about **60 images and 12–18 short clips**. To keep effort down, the galleries can drop to 4 per film (24 images total).
+
+### 9.3 How they're made
+- All people and scenes are **AI-generated and fictional**, so the imagery can ship inside a free template. No stock photos of people, no real faces, no photos of real venues.
+- Every image goes through one shared film grade, so the whole site looks like one film.
+- Prompts for every shot are in [`firstlook-image-prompts.md`](firstlook-image-prompts.md). Licences per file will be logged in `assets/licenses.md`.
+- Buyers are told to replace the demo films and images with their own work.
 
 ---
 
