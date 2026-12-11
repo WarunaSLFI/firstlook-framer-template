@@ -41,8 +41,6 @@ Full details: [`docs/spec.md`](docs/spec.md).
 ```
 docs/
   spec.md                      Template spec: pages, sections, CMS, design system, motion, SEO, listing
-tools/
-  film_grade.py                One consistent film grade for every still
 copy/                          Page copy (added during the build)
 cms/                           CMS seed data as JSON (added during the build)
 skills/                        Framer Agent skill texts (added during the build)

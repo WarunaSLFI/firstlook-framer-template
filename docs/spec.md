@@ -375,7 +375,7 @@ All components are named by purpose, and each has variants for hover, active and
   - warm highlights with slightly muted greens
 - **People:** mixed couples (different ages, backgrounds, two same-sex couples), all fictional. No faces of real people we don't have rights to.
 - **Places:** generic European scenes (vineyard, coast, old town, garden, mountain, city hall steps). Real venue names appear in text only, never as "real" photos of them.
-- **Grade:** one consistent film look for every asset (`tools/film_grade.py` for stills, a matching LUT for video).
+- **Grade:** one consistent film look for every asset, stills and video.
 
 ### 9.2 Shot list
 
