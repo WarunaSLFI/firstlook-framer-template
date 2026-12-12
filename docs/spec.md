@@ -247,26 +247,28 @@ A CMS detail page counts as one page, not one per item. We should still verify t
 
 ### 5.2 Fonts and text styles
 **Fonts:**
-- Display: **Bodoni Moda** (Google).
+- Display: **Instrument Serif** (Google, roman + italic, built into Framer). Picked from a 6-font test, Dec 2026.
 - Body/UI: **Geist**.
 - Labels: **Geist Mono**.
-- Backup display font: Cormorant Garamond.
+- Backup display font: Gambetta Light (Fontshare).
 
 | Text style | Font | Desktop | Tablet | Phone | Weight | Letter-spacing | Line-height |
 |---|---|---|---|---|---|---|---|
-| Text/Display | Bodoni Moda | 160 | 112 | 64 | 400 | −0.035em | 0.88 |
-| Text/H1 | Bodoni Moda | 120 | 88 | 52 | 400 | −0.03em | 0.92 |
-| Text/H2 | Bodoni Moda | 72 | 56 | 40 | 400 | −0.025em | 0.96 |
-| Text/H3 | Bodoni Moda | 40 | 34 | 28 | 400 | −0.015em | 1.05 |
+| Text/Display | Instrument Serif | 216 | 140 | 76 | 400 | −0.035em | 0.9 |
+| Text/H1 | Instrument Serif | 128 | 92 | 56 | 400 | −0.03em | 0.94 |
+| Text/H2 | Instrument Serif | 80 | 60 | 44 | 400 | −0.02em | 1.0 |
+| Text/H3 | Instrument Serif | 44 | 36 | 30 | 400 | −0.01em | 1.08 |
+| Text/Wordmark | Instrument Serif | 260 | 170 | 76 | 400 | −0.04em | 0.86 |
 | Text/H4 | Geist | 22 | 20 | 18 | 500 | −0.01em | 1.25 |
 | Text/Lead | Geist | 20 | 19 | 18 | 400 | −0.01em | 1.45 |
 | Text/Body | Geist | 16 | 16 | 16 | 400 | 0 | 1.6 |
 | Text/Small | Geist | 14 | 14 | 14 | 400 | 0 | 1.5 |
 | Text/Label | Geist Mono | 12 | 12 | 11 | 500, UPPERCASE | +0.06em | 1.3 |
 | Text/Button | Geist | 14 | 14 | 14 | 500 | 0 | 1 |
-| Text/Quote | Bodoni Moda Italic | 28 | 26 | 22 | 400 | −0.01em | 1.25 |
+| Text/Quote | Instrument Serif Italic | 30 | 28 | 24 | 400 | −0.01em | 1.2 |
 
-- Accent words in headings use **Bodoni Moda Italic** (an inline style).
+- Accent words in headings use **Instrument Serif Italic** (an inline style).
+- Instrument Serif is narrow, so headings run a step bigger than a wide serif would, with tight tracking.
 - Phone body text never goes below 16px.
 
 ### 5.3 Spacing, grid and sizes
@@ -294,7 +296,7 @@ All components are named by purpose, and each has variants for hover, active and
 | Component | Variants / notes |
 |---|---|
 | **Header** | Desktop-Transparent (over the hero) · Desktop-Solid (on scroll: Overlay bg + 16px blur + bottom hairline) · Tablet · Phone-Closed · Phone-Open. Left: wordmark. Center: 4 numbered links. Right: theme toggle + "Ask about your date". |
-| **Mobile menu** | A full-screen overlay. Links at 40px Bodoni with mono numbers, then email, socials and CTA at the bottom. Slides down in 0.4s. Closes with ✕. |
+| **Mobile menu** | A full-screen overlay. Links at 40px Instrument Serif with mono numbers, then email, socials and CTA at the bottom. Slides down in 0.4s. Closes with ✕. |
 | **Footer** | CTA band + 4 cols (**Studio**: city, "Travels worldwide" · **Explore**: page links · **Social**: Instagram, Vimeo, YouTube, TikTok · **Newsletter**: email input + button, native form) + a giant "Hollis & Wren" wordmark (Display, fits the width) + bottom bar (© 2026 · Privacy · Terms · "Fictional studio, demo content" · Back to top ↑). |
 | **Button** | Primary (accent fill) · Secondary (1px line) · Ghost (text + arrow) · each with Default / Hover / Pressed / Disabled. 4px radius. Padding 14×22. Hover: the label rolls up and the arrow nudges 4px. |
 | **Link/Arrow** | Text + "→". Hover underlines and moves the arrow. |
@@ -477,7 +479,7 @@ Rough outline:
 - **Not indexed:** How-to-edit, Design system and Thank-you are set to noindex.
 - **OG image (1200×630):**
   - dark scope-ratio film still with letterbox bars
-  - "Hollis & Wren Films" in Bodoni
+  - "Hollis & Wren Films" in Instrument Serif
   - mono line "Wedding films · Lisbon & Europe"
   - a small REC dot
 - Each Film item uses its own Scope cover as its OG image (CMS binding).
@@ -502,6 +504,6 @@ Rough outline:
 >
 > **Agent-ready:** 5 skills (`/design-system`, `/rebrand`, `/add-film`, `/packages`, `/launch-check`) and a design system page.
 >
-> **Fonts:** Bodoni Moda, Geist, Geist Mono (free).
+> **Fonts:** Instrument Serif, Geist, Geist Mono (free).
 >
 > **Plan:** Works on the Free plan for testing. To use your own domain you'll need a paid site plan. **Basic is enough** (13 pages, 2 CMS collections).
