@@ -53,7 +53,7 @@ These are within Framer Basic limits: **13 pages and 2 CMS collections**. Basic 
 A CMS detail page counts as one page, not one per item. We should still verify this in Framer when building (it's in the open-questions list).
 
 **Navigation**
-- **Header:** 01 Films · 02 Packages · 03 About · 04 Journal, plus the CTA "Check your date".
+- **Header:** 01 Films · 02 Packages · 03 About · 04 Journal, plus the CTA "Ask about your date".
 - **Footer:** everything in the header, plus Inquire, Privacy, Terms and the social links.
 
 ---
@@ -68,7 +68,7 @@ A CMS detail page counts as one page, not one per item. We should still verify t
 
 | # | Section | Layout & build | Content / copy idea | Visuals | Components |
 |---|---|---|---|---|---|
-| 1 | **Hero** | 100vh full-bleed video. Dark gradient at the bottom (0→60%). Content sits bottom-left in a 12-col grid, 7 cols wide. HUD at the top-right. | Label: `● REC  00:04:12:08` (mono). H1: "Films of your *day*, made to be rewatched." (italic serif accent on "day"). Lead: "Documentary wedding films for couples who'd rather live the day than pose for it." Buttons: **Check your date** (primary) and **▶ Watch the film** (secondary, opens the reel). Bottom row: "Lisbon · Europe-wide · Since 2016" in mono. | Loop V1 (16:9). On phone: V1-P (9:16). Poster image for both. | Header (transparent variant), Button/Primary, Button/Secondary, Label/Rec |
+| 1 | **Hero** | 100vh full-bleed video. Dark gradient at the bottom (0→60%). Content sits bottom-left in a 12-col grid, 7 cols wide. HUD at the top-right. | Label: `● REC  00:04:12:08` (mono). H1: "Films of your *day*, made to be rewatched." (italic serif accent on "day"). Lead: "Documentary wedding films for couples who'd rather live the day than pose for it." Buttons: **Ask about your date** (primary) and **▶ Watch the film** (secondary, opens the reel). Bottom row: "Lisbon · Europe-wide · Since 2016" in mono. | Loop V1 (16:9). On phone: V1-P (9:16). Poster image for both. | Header (transparent variant), Button/Primary, Button/Secondary, Label/Rec |
 | 2 | **Intro + stats** | 2 cols: the statement on the left (8 cols), 3 stats stacked on the right with hairline dividers. | Mono label "(01) The studio". H2-size statement: "We're Ana and Tom. We film weddings the way they actually feel: unscripted, a little messy, and full of the sound of your people." Stats: **140+** weddings filmed · **11** countries · **9** years. | none | Stat (count-up) |
 | 3 | **Featured films** | Header row: label "(02) Films", H2 "Recent films", link "All films →". Then 1 featured **scope card** (2.39:1, full width), then a 2-col grid of 4 film cards (16:9). | CMS: 5 films (featured=true first) | Film covers + hover loops | Card/Film (Scope + Standard variants) |
 | 4 | **Approach** | 3 equal columns, each with a number, an H3 and body text. Hairline on top. | "(03) Our approach". 01 **Documentary, not staged**: "We guide you only when the light asks for it." 02 **Every word recorded**: "Vows, speeches and letters, recorded with dedicated audio." 03 **Delivered in 8 weeks**: "A film you'll want to watch every anniversary." | 1 BTS still per column (4:5), optional | Feature/Numbered |
@@ -78,7 +78,7 @@ A CMS detail page counts as one page, not one per item. We should still verify t
 | 8 | **Venues ticker** | Full-width ticker, display serif at 40px, separated by "·". | "Quinta da Regaleira · Lake Como · Comporta · Mallorca · Provence · Douro Valley · Copenhagen City Hall". Label "(05) Where we've filmed". | none | Ticker (native) |
 | 9 | **Reels** | Header "(06) Short cuts" + Instagram link. Then a row of 4 vertical cards (9:16), using a native Carousel on tablet and phone. | 4 short social cuts, e.g. "Vows in the rain", "Last dance". | 4 loops (9:16) | Card/Reel |
 | 10 | **FAQ** | 2 cols: H2 + intro + "Still curious? Ask us →" on the left, a 6-item accordion on the right. | Travel? · How far ahead do we book? · Do you work with photographers? · When do we get the film? · Can we choose the music? · Deposit & payment? | none | FAQ Item (Open/Closed) |
-| 11 | **Inquiry CTA band** | Full-width dark band. Big centered H1-size line, email, button. Faint grain overlay + letterbox bars. | "Tell us about your *day*." · "hello@hollisandwren.film" · **Check your date**. Mono: "We reply within 2 working days." | optional still bg at 20% | CTA Band (in layout) |
+| 11 | **Inquiry CTA band** | Full-width dark band. Big centered H1-size line, email, button. Faint grain overlay + letterbox bars. | "Tell us about your *day*." · "hello@hollisandwren.film" · **Ask about your date**. Mono: "We reply within 2 working days." | optional still bg at 20% | CTA Band (in layout) |
 | 12 | **Footer** | 4 columns + giant wordmark + bottom bar | See Components | none | Footer (in layout) |
 
 ### 3.2 Films (`/films`)
@@ -124,7 +124,7 @@ A CMS detail page counts as one page, not one per item. We should still verify t
 8. CTA band.
 
 ### 3.6 Inquire (`/inquire`)
-1. **2 cols.** Left (sticky): H1 "Check your date" + lead + a "What happens next" timeline of 3 steps:
+1. **2 cols.** Left (sticky): H1 "Ask about your date" + lead + a "What happens next" timeline of 3 steps:
    1. "We reply in 2 working days"
    2. "30 min video call"
    3. "Proposal + contract"
@@ -293,7 +293,7 @@ All components are named by purpose, and each has variants for hover, active and
 
 | Component | Variants / notes |
 |---|---|
-| **Header** | Desktop-Transparent (over the hero) · Desktop-Solid (on scroll: Overlay bg + 16px blur + bottom hairline) · Tablet · Phone-Closed · Phone-Open. Left: wordmark. Center: 4 numbered links. Right: theme toggle + "Check your date". |
+| **Header** | Desktop-Transparent (over the hero) · Desktop-Solid (on scroll: Overlay bg + 16px blur + bottom hairline) · Tablet · Phone-Closed · Phone-Open. Left: wordmark. Center: 4 numbered links. Right: theme toggle + "Ask about your date". |
 | **Mobile menu** | A full-screen overlay. Links at 40px Bodoni with mono numbers, then email, socials and CTA at the bottom. Slides down in 0.4s. Closes with ✕. |
 | **Footer** | CTA band + 4 cols (**Studio**: city, "Travels worldwide" · **Explore**: page links · **Social**: Instagram, Vimeo, YouTube, TikTok · **Newsletter**: email input + button, native form) + a giant "Hollis & Wren" wordmark (Display, fits the width) + bottom bar (© 2026 · Privacy · Terms · "Fictional studio, demo content" · Back to top ↑). |
 | **Button** | Primary (accent fill) · Secondary (1px line) · Ghost (text + arrow) · each with Default / Hover / Pressed / Disabled. 4px radius. Padding 14×22. Hover: the label rolls up and the arrow nudges 4px. |
@@ -464,7 +464,7 @@ Rough outline:
 
 | Page | Title | Description |
 |---|---|---|
-| Home | Hollis & Wren Films — Wedding Videographer in Lisbon & Europe | Documentary wedding films for couples in Portugal and across Europe. Watch our films, see packages and check your date. |
+| Home | Hollis & Wren Films — Wedding Videographer in Lisbon & Europe | Documentary wedding films for couples in Portugal and across Europe. Watch our films, see packages and ask about your date. |
 | Films | Wedding Films — Hollis & Wren Films | Real wedding and elopement films from Sintra to Lake Como. |
 | Film detail | {Title} at {Venue} — Wedding Film by Hollis & Wren | {Summary} |
 | Packages | Wedding Video Packages & Prices — Hollis & Wren Films | Three wedding film packages from €2,400. 2 filmmakers, ceremony audio, delivered in 8 weeks. |
