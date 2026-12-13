@@ -10,7 +10,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  * @framerSupportedLayoutHeight fixed
  */
 
-type Film = { id: string; title: string; url: string; runtime: string; el: HTMLElement }
+type Film = { id: string; title: string; url: string; el: HTMLElement }
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)"
 const CURTAIN = "cubic-bezier(0.76, 0, 0.24, 1)"
 
@@ -31,7 +31,8 @@ function embed(url: string) {
     return { kind: "video", src: url }
 }
 
-export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineColor, closeLabel, prevLabel, nextLabel, bottomSpace }) {
+export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineColor, closeLabel, prevLabel, nextLabel, bottomSpace, lengthLabel }) {
+    const [length, setLength] = React.useState(0)
     const [list, setList] = React.useState<Film[]>([])
     const [index, setIndex] = React.useState(-1)
     const [shown, setShown] = React.useState(false)
@@ -70,6 +71,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
             opener.current?.focus?.()
         }, reduce ? 0 : 400)
     }, [reduce])
+    React.useEffect(() => setLength(0), [index])
     const go = React.useCallback((d: number) => setIndex((i) => (list.length ? (i + d + list.length) % list.length : i)), [list.length])
 
     React.useEffect(() => {
@@ -109,6 +111,8 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
     if (!open || typeof document === "undefined") return <div aria-hidden="true" style={{ width: 1, height: 1 }} />
 
     const film = list[index]
+    const fmt = (sec: number) => { const s = Math.round(sec); return s > 0 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "" }
+    const lengthText = [lengthLabel, fmt(length)].filter(Boolean).join(" · ")
     const src = embed(film.url)
     const label: React.CSSProperties = { fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif', fontSize: 12, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1 }
     const btn: React.CSSProperties = { ...label, background: "none", border: "none", color: textColor, cursor: "pointer", padding: "12px 0", position: "relative" }
@@ -129,7 +133,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
             }}
         >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
-                <span style={{ ...label, color: mutedColor }}>{film.title}{film.runtime ? ` · ${film.runtime}` : ""}</span>
+                <span style={{ ...label, color: mutedColor, lineHeight: 1.5 }}>{film.title}{lengthText ? ` · ${lengthText}` : ""}</span>
                 <button ref={closeBtn} type="button" onClick={close} style={btn}>{closeLabel}</button>
             </div>
             <div style={{ flex: "1 1 auto", display: "flex", alignItems: "center", justifyContent: "center", minHeight: 0 }}>
@@ -143,7 +147,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
                     {src.kind === "iframe" ? (
                         <iframe src={src.src} title={film.title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen style={{ width: "100%", height: "100%", border: 0, display: "block" }} />
                     ) : (
-                        <video src={src.src} controls autoPlay playsInline style={{ width: "100%", height: "100%", display: "block", background: "#000" }} />
+                        <video src={src.src} controls autoPlay playsInline onLoadedMetadata={(e) => setLength(e.currentTarget.duration || 0)} style={{ width: "100%", height: "100%", display: "block", background: "#000" }} />
                     )}
                 </div>
             </div>
@@ -159,7 +163,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
 
 CinemaLightbox.defaultProps = {
     backdrop: "rgba(0,0,0,0.96)", textColor: "#F2EEE7", mutedColor: "rgba(242,238,231,0.6)", lineColor: "rgba(242,238,231,0.14)",
-    closeLabel: "Close", prevLabel: "Previous", nextLabel: "Next", bottomSpace: 92,
+    closeLabel: "Close", prevLabel: "Previous", nextLabel: "Next", bottomSpace: 92, lengthLabel: "Film preview",
 }
 
 addPropertyControls(CinemaLightbox, {
@@ -170,5 +174,6 @@ addPropertyControls(CinemaLightbox, {
     closeLabel: { type: ControlType.String, title: "Close", defaultValue: "Close" },
     prevLabel: { type: ControlType.String, title: "Previous", defaultValue: "Previous" },
     nextLabel: { type: ControlType.String, title: "Next", defaultValue: "Next" },
+    lengthLabel: { type: ControlType.String, title: "Length label", defaultValue: "Film preview", description: "Shown before the clip's real length, e.g. Film preview · 0:08. Use \"Full film\" when you link full films." },
     bottomSpace: { type: ControlType.Number, title: "Bottom space", min: 0, max: 120, step: 4, defaultValue: 92, description: "Keeps Previous / Next clear of the Framer badge on free plans." },
 })

@@ -5,14 +5,14 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 /**
  * Film Preview: sits on top of a film still.
  * - Hover (mouse only): plays a short muted loop, other cards in the same group dim.
- * - A small "Watch · 06:42" tag follows the pointer.
+ * - A small "Watch · 0:08" tag follows the pointer (the real length of the linked film file).
  * - Click opens the Cinema lightbox (add one Cinema Lightbox to the page or layout).
  * Off for touch screens and reduced motion: the still stays, a tap still opens the film.
  * @framerSupportedLayoutWidth fixed
  * @framerSupportedLayoutHeight fixed
  */
 
-type Film = { id: string; title: string; url: string; runtime: string; el: HTMLElement }
+type Film = { id: string; title: string; url: string; el: HTMLElement }
 
 declare global {
     interface Window {
@@ -22,6 +22,30 @@ declare global {
 }
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)"
+
+// Real length of the linked film file, read from its metadata (not the CMS runtime).
+const lengthCache = new Map<string, Promise<number>>()
+export function fmtLength(sec: number) {
+    if (!isFinite(sec) || sec <= 0) return ""
+    const s = Math.round(sec)
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
+}
+export function filmLength(url: string): Promise<number> {
+    if (!url || /vimeo\.com|youtu\.?be/.test(url)) return Promise.resolve(0)
+    if (!lengthCache.has(url))
+        lengthCache.set(
+            url,
+            new Promise((resolve) => {
+                const v = document.createElement("video")
+                v.preload = "metadata"
+                v.muted = true
+                v.onloadedmetadata = () => resolve(v.duration || 0)
+                v.onerror = () => resolve(0)
+                v.src = url
+            })
+        )
+    return lengthCache.get(url)!
+}
 
 export function filmsInOrder(): Film[] {
     const all = Array.from((window.__flFilms || new Map()).values()).filter(
@@ -51,7 +75,8 @@ function cardOf(el: HTMLElement, group: string) {
 }
 
 export default function FilmPreview(props) {
-    const { video, poster, title, runtime, filmUrl, label, group, dim, fade, tagColor, tagFill, tagLine, openOnClick, style } = props
+    const { video, poster, title, filmUrl, label, group, dim, fade, tagColor, tagFill, tagLine, openOnClick, style } = props
+    const [length, setLength] = React.useState("")
     const ref = React.useRef<HTMLDivElement>(null)
     const vid = React.useRef<HTMLVideoElement>(null)
     const tag = React.useRef<HTMLDivElement>(null)
@@ -72,11 +97,11 @@ export default function FilmPreview(props) {
         const el = ref.current
         if (!el || isCanvas) return
         window.__flFilms = window.__flFilms || new Map()
-        if (filmUrl) window.__flFilms.set(id, { id, title: title || "", url: filmUrl, runtime: runtime || "", el })
+        if (filmUrl) window.__flFilms.set(id, { id, title: title || "", url: filmUrl, el })
         return () => {
             window.__flFilms?.delete(id)
         }
-    }, [id, title, filmUrl, runtime, isCanvas])
+    }, [id, title, filmUrl, isCanvas])
 
     const setDim = (active: boolean) => {
         const el = ref.current
@@ -98,6 +123,7 @@ export default function FilmPreview(props) {
     const enter = () => {
         if (!canHover) return
         setOn(true)
+        if (filmUrl && !length) filmLength(filmUrl).then((d) => setLength(fmtLength(d)))
         setDim(true)
         const v = vid.current
         if (v) {
@@ -126,8 +152,8 @@ export default function FilmPreview(props) {
     }
 
     // Listen on the parent frame, so text or shades layered above the preview still trigger it.
-    const handlers = React.useRef({ enter, leave, move })
-    handlers.current = { enter, leave, move }
+    const handlers = React.useRef({ enter, leave, move, click })
+    handlers.current = { enter, leave, move, click }
     React.useEffect(() => {
         // Framer wraps code components in a "-container" div; listen on the frame around it.
         let host = ref.current?.parentElement || null
@@ -136,26 +162,28 @@ export default function FilmPreview(props) {
         const en = () => handlers.current.enter()
         const lv = () => handlers.current.leave()
         const mv = (e: MouseEvent) => handlers.current.move(e as any)
+        const ck = (e: MouseEvent) => handlers.current.click(e as any)
+        host.addEventListener("click", ck)
         host.addEventListener("mouseenter", en)
         host.addEventListener("mouseleave", lv)
         host.addEventListener("mousemove", mv)
         return () => {
+            host.removeEventListener("click", ck)
             host.removeEventListener("mouseenter", en)
             host.removeEventListener("mouseleave", lv)
             host.removeEventListener("mousemove", mv)
         }
     }, [isCanvas])
 
-    const tagText = runtime ? `${label} · ${runtime}` : label
+    const tagText = length ? `${label} · ${length}` : label
     return (
         <div
             ref={ref}
             data-fl-film={filmUrl ? "1" : undefined}
             data-fl-group={group || undefined}
-            onClick={click}
             role={openOnClick && filmUrl ? "button" : undefined}
             tabIndex={openOnClick && filmUrl ? 0 : undefined}
-            aria-label={openOnClick && filmUrl ? `Watch ${title || "the film"}${runtime ? `, ${runtime}` : ""}` : undefined}
+            aria-label={openOnClick && filmUrl ? `Watch ${title || "the film"}` : undefined}
             onKeyDown={(e) => {
                 if ((e.key === "Enter" || e.key === " ") && openOnClick && filmUrl && openCinemaFor(ref.current)) e.preventDefault()
             }}
@@ -241,7 +269,6 @@ addPropertyControls(FilmPreview, {
     video: { type: ControlType.File, title: "Preview video", allowedFileTypes: ["mp4", "webm", "mov"], description: "Muted 4–6s loop." },
     poster: { type: ControlType.ResponsiveImage, title: "Poster" },
     title: { type: ControlType.String, title: "Title" },
-    runtime: { type: ControlType.String, title: "Runtime", placeholder: "06:42" },
     filmUrl: { type: ControlType.Link, title: "Film URL", description: "Vimeo, YouTube or an MP4 link. Opens in the Cinema lightbox." },
     openOnClick: { type: ControlType.Boolean, title: "Open film", defaultValue: true },
     label: { type: ControlType.String, title: "Cursor label", defaultValue: "Watch" },
