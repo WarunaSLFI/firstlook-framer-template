@@ -21,3 +21,6 @@
 - 2026-12-13: Live QA fixes: showreel overlay now sits fully above the header with its close button showing, the vows player shows the full duration, the inquiry form redirects to the thank-you page, and the site has a real title and description.
 - 2026-12-13: SEO and sharing: a unique title and description on every page and CMS page, alt text on every image, a calm 1200x630 share image, per-film and per-post share images from the cover, and an H&W favicon for light and dark tabs.
 - 2026-12-13: Four project skills for Framer AI: /design-system, /add-film, /rebrand and /calm-check.
+- 2026-12-13: Calm check fixes: removed leftover numbered section labels, moved every colour on video and photos to new fixed "On Media" tokens (plus Error tokens for the form button), aligned the Vows and Venues spacing to the 240 / 176 / 136 rhythm.
+- 2026-12-13: Reduced motion: the site respects the visitor setting; tickers, the Rec dot and the scroll cue swap to still copies (ReducedMotion.tsx: hideOnReducedMotion / showOnReducedMotion), the hero shows its poster and the Film Wall stops drifting. Heading spaces now survive the reduced-motion text rendering.
+- 2026-12-13: /calm-check knows the wordmark's italic "&" is part of the logo.
