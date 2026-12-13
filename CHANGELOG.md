@@ -36,3 +36,4 @@
 - 2026-12-13: Sharper films. The Home hero and the lightbox films are re-encoded near source quality (fine grain kept), the hero poster is now the film's first frame at full retina width, and the planning post has a new cover photo.
 - 2026-12-13: Smoother loading. Photos and videos no longer fade in from transparent (no washed-out cards in light mode), the saved theme applies before the first paint (no light/dark flash), every clip's poster is its first frame, and the serif heading reveal no longer clips accents.
 - 2026-12-13: Photo hero. The Home hero is now a full-screen photo with a slow Ken Burns drift and its own tablet and phone crops. The hero video and Pause film control are gone; Watch the film opens the cinema lightbox. New share image.
+- 2026-12-13: Hero tidy-up. Removed the red recording dot, and the scroll hint now reads "Scroll to see the films" and jumps to Recent films (also shown on phone).
