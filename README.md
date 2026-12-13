@@ -35,11 +35,12 @@ Full details: [`docs/spec.md`](docs/spec.md).
 
 - **Framer** is where the design, CMS and pages live. Framer canvas designs can't be stored in git, so this repo holds everything around them.
 - **Framer MCP** is used to build and edit the project from the terminal, with visual checks in the Framer editor.
-- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, a small audio player with a waveform (VowsPlayer), plus one tiny code override that swaps the hero video for its poster when a visitor prefers reduced motion.
+- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, a small audio player with a waveform and tracks (VowsPlayer), hover film previews (FilmPreview), a cinema lightbox (CinemaLightbox), a Films / Index switch (FilmsView), plus one tiny code override that swaps the hero video for its poster when a visitor prefers reduced motion.
 - **CMS content** is kept as JSON so it can be reviewed and re-imported.
 - **Images** are demo content made for this template, with one shared film grade. Buyers replace them with their own films and photos.
 - **Hero video:** a free stock clip from [Mixkit](https://mixkit.co/) under the [Mixkit Stock Video Free License](https://mixkit.co/license/) (clips 40627, 5206 and 5217), cut together and graded to match the stills.
-- **Vows audio:** the demo clip is a short instrumental placeholder made for this template (no voices). Replace it with your own couple's vows.
+- **Vows audio:** the demo Vows, Toast and Ambience clips are short placeholders made for this template (no voices). Replace them with your own couple's audio.
+- **Preview and social clips:** short muted loops cut from the same Mixkit hero clip as placeholders. Replace them with your own film previews.
 
 ## Edit once: studio details
 
