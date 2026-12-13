@@ -38,9 +38,9 @@ Full details: [`docs/spec.md`](docs/spec.md).
 - **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, a small audio player with a waveform and tracks (VowsPlayer), hover film previews (FilmPreview), a cinema lightbox (CinemaLightbox), a Films / Index switch (FilmsView), plus one tiny code override that swaps the hero video for its poster when a visitor prefers reduced motion.
 - **CMS content** is kept as JSON so it can be reviewed and re-imported.
 - **Images** are demo content made for this template, with one shared film grade. Buyers replace them with their own films and photos.
-- **Hero video:** a free stock clip from [Mixkit](https://mixkit.co/) under the [Mixkit Stock Video Free License](https://mixkit.co/license/) (clips 40627, 5206 and 5217), cut together and graded to match the stills.
+- **Demo photos and films:** the six demo couples, their stills, film clips and social clips are made for this template. Replace them with your own work (Films collection: Cover, Gallery, Preview Video, Film URL).
 - **Vows audio:** the demo Vows, Toast and Ambience clips are short placeholders made for this template (no voices). Replace them with your own couple's audio.
-- **Preview and social clips:** short muted loops cut from the same Mixkit hero clip as placeholders. Replace them with your own film previews.
+- **Video tips:** H.264 MP4 with fast start, under 5 MB each. Hover previews are 5 second muted loops; social clips are 9:16.
 
 ## Edit once: studio details
 

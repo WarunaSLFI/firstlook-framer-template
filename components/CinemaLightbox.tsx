@@ -31,7 +31,7 @@ function embed(url: string) {
     return { kind: "video", src: url }
 }
 
-export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineColor, closeLabel, prevLabel, nextLabel }) {
+export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineColor, closeLabel, prevLabel, nextLabel, bottomSpace }) {
     const [list, setList] = React.useState<Film[]>([])
     const [index, setIndex] = React.useState(-1)
     const [shown, setShown] = React.useState(false)
@@ -53,7 +53,17 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
         return () => window.removeEventListener("fl-cinema", onOpen)
     }, [])
 
+    // Hide the page behind (header, nav, CTA) once the curtain is down, so nothing shows through the 96% black.
+    const hidePage = (hide: boolean) => {
+        const main = document.getElementById("main")
+        if (!main) return
+        main.style.visibility = hide ? "hidden" : ""
+        if (hide) main.setAttribute("inert", "")
+        else main.removeAttribute("inert")
+    }
+
     const close = React.useCallback(() => {
+        hidePage(false)
         setShown(false)
         setTimeout(() => {
             setIndex(-1)
@@ -71,6 +81,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
             setShown(true)
             closeBtn.current?.focus()
         })
+        const hideTimer = setTimeout(() => hidePage(true), reduce ? 0 : 400)
         const onKey = (e: KeyboardEvent) => {
             if (e.key === "Escape") { e.preventDefault(); close() }
             else if (e.key === "ArrowRight") { e.preventDefault(); go(1) }
@@ -87,9 +98,11 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
         document.addEventListener("keydown", onKey)
         return () => {
             document.removeEventListener("keydown", onKey)
+            clearTimeout(hideTimer)
+            hidePage(false)
             html.style.overflow = prev
         }
-    }, [open, close, go])
+    }, [open, close, go, reduce])
 
     if (RenderTarget.current() === RenderTarget.canvas)
         return <div style={{ width: "100%", height: "100%", border: `1px dashed ${lineColor}`, color: mutedColor, font: "12px Instrument Sans, sans-serif", display: "flex", alignItems: "center", justifyContent: "center", letterSpacing: "0.15em", textTransform: "uppercase" }}>Cinema lightbox</div>
@@ -111,7 +124,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
             style={{
                 position: "fixed", inset: 0, zIndex: 9999, background: backdrop,
                 display: "flex", flexDirection: "column", justifyContent: "space-between",
-                padding: "clamp(16px, 3vw, 40px)", boxSizing: "border-box", gap: 20,
+                padding: "clamp(16px, 3vw, 40px)", paddingBottom: `max(clamp(16px, 3vw, 40px), ${bottomSpace ?? 92}px)`, boxSizing: "border-box", gap: 20,
                 opacity: shown ? 1 : 0, transition: reduce ? "none" : `opacity 400ms ${CURTAIN}`,
             }}
         >
@@ -146,7 +159,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
 
 CinemaLightbox.defaultProps = {
     backdrop: "rgba(0,0,0,0.96)", textColor: "#F2EEE7", mutedColor: "rgba(242,238,231,0.6)", lineColor: "rgba(242,238,231,0.14)",
-    closeLabel: "Close", prevLabel: "Previous", nextLabel: "Next",
+    closeLabel: "Close", prevLabel: "Previous", nextLabel: "Next", bottomSpace: 92,
 }
 
 addPropertyControls(CinemaLightbox, {
@@ -157,4 +170,5 @@ addPropertyControls(CinemaLightbox, {
     closeLabel: { type: ControlType.String, title: "Close", defaultValue: "Close" },
     prevLabel: { type: ControlType.String, title: "Previous", defaultValue: "Previous" },
     nextLabel: { type: ControlType.String, title: "Next", defaultValue: "Next" },
+    bottomSpace: { type: ControlType.Number, title: "Bottom space", min: 0, max: 120, step: 4, defaultValue: 92, description: "Keeps Previous / Next clear of the Framer badge on free plans." },
 })
