@@ -22,6 +22,8 @@ export default function SmoothScroll({ smoothness }) {
         document.head.appendChild(style)
 
         const lenis = new Lenis({ lerp: smoothness, smoothWheel: true, syncTouch: false })
+        // Shared so other parts (Back to top) can scroll with Lenis.
+        ;(window as any).__lenis = lenis
         let raf = 0
         const loop = (t: number) => {
             lenis.raf(t)
@@ -42,13 +44,18 @@ export default function SmoothScroll({ smoothness }) {
         mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "aria-modal", "open"] })
         mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style"] })
 
-        const onMq = () => mq.matches && lenis.destroy()
+        const onMq = () => {
+            if (!mq.matches) return
+            lenis.destroy()
+            if ((window as any).__lenis === lenis) delete (window as any).__lenis
+        }
         mq.addEventListener("change", onMq)
         return () => {
             cancelAnimationFrame(raf)
             mo.disconnect()
             mq.removeEventListener("change", onMq)
             lenis.destroy()
+            if ((window as any).__lenis === lenis) delete (window as any).__lenis
             style.remove()
         }
     }, [smoothness])
