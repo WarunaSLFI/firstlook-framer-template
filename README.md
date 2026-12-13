@@ -14,6 +14,8 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 - **Letterbox showreel player:** black bars slide in, then the reel plays full screen
 - **Light and dark mode:** one toggle, every color has both modes
 - **Gold-foil wordmark:** a soft champagne-gold gradient on the header and footer wordmark in dark mode, plain ink in light mode. It stays editable text.
+- **Film rows:** big full-width stills with the couple's names, venue, a short quote and "Watch the film". The Films page switches to a grid on phones.
+- **Hear the vows:** a small audio player with a bar waveform for a clip of the vows, plus one soft cream section on the dark Home page.
 - **Inquiry form:** date, venue, guest count and package, ready for real leads
 - **Agent Template:** Framer Agent skills (`/rebrand`, `/add-film`, `/packages`, `/design-system`, `/launch-check`) and a design system page
 
@@ -33,10 +35,11 @@ Full details: [`docs/spec.md`](docs/spec.md).
 
 - **Framer** is where the design, CMS and pages live. Framer canvas designs can't be stored in git, so this repo holds everything around them.
 - **Framer MCP** is used to build and edit the project from the terminal, with visual checks in the Framer editor.
-- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, plus one tiny code override that swaps the hero video for its poster when a visitor prefers reduced motion.
+- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, a small audio player with a waveform (VowsPlayer), plus one tiny code override that swaps the hero video for its poster when a visitor prefers reduced motion.
 - **CMS content** is kept as JSON so it can be reviewed and re-imported.
 - **Images** are demo content made for this template, with one shared film grade. Buyers replace them with their own films and photos.
 - **Hero video:** a free stock clip from [Mixkit](https://mixkit.co/) under the [Mixkit Stock Video Free License](https://mixkit.co/license/) (clips 40627, 5206 and 5217), cut together and graded to match the stills.
+- **Vows audio:** the demo clip is a short instrumental placeholder made for this template (no voices). Replace it with your own couple's vows.
 
 ## Repo layout
 

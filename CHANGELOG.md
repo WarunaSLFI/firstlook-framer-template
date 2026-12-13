@@ -15,3 +15,6 @@
 - 2026-12-13: Video hero on Home: a muted, looping, film-graded clip (Mixkit free license, 3.8 MB, 1080p) behind the headline, with a still poster. A small code override (components/ReducedMotion.tsx) hides the video for visitors who prefer reduced motion.
 - 2026-12-13: Gold-foil wordmark in the header and footer (three Foil colour tokens; plain ink in light mode).
 - 2026-12-13: Same calm spacing on every page: about 240px between sections on desktop, 176 on tablet, 136 on phone.
+- 2026-12-13: Film rows on Home and the Films page: a big still, couple names, venue, a short quote and "Watch the film". The Films grid stays on phone.
+- 2026-12-13: "Hear the vows" block with a small audio player and bar waveform (components/VowsPlayer.tsx). Bars stay still for visitors who prefer reduced motion.
+- 2026-12-13: One cream band on the dark Home page (five Band colour tokens, works in light mode too).
