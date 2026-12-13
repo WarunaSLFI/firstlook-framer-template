@@ -192,7 +192,7 @@ A CMS detail page counts as one page, not one per item. We should still verify t
 **6 demo items** (fictional couples and real public venues; we use venue names only, with no logos or photos of the real places):
 1. **Inês & Daniel**: Quinta da Regaleira, Sintra, PT. Wedding. 12:48. Featured.
 2. **Maya & Jonah**: Lake Como (villa), IT. Destination. 14:05. Featured.
-3. **Lukas & Jonas**: Copenhagen City Hall, DK. Elopement. 05:32.
+3. **Sofia & Rui**: Bussaco Forest, PT. Elopement. 05:32.
 4. **Clara & Amir**: Douro Valley vineyard, PT. Wedding. 11:20.
 5. **Elena & Marta**: Mallorca finca, ES. Destination. 09:47.
 6. **Hannah & Theo**: Isle of Skye, UK. Elopement. 04:58.
@@ -375,7 +375,7 @@ All components are named by purpose, and each has variants for hover, active and
   - documentary candids: couples not posing, hands, laughter, wind, rain
   - light film grain and lifted blacks
   - warm highlights with slightly muted greens
-- **People:** mixed couples (different ages, backgrounds, two same-sex couples), all fictional. No faces of real people we don't have rights to.
+- **People:** mixed couples (different ages, backgrounds, including a same-sex couple), all fictional names. Demo footage is free-licensed (Pexels) or original; no faces we have no rights to.
 - **Places:** generic European scenes (vineyard, coast, old town, garden, mountain, city hall steps). Real venue names appear in text only, never as "real" photos of them.
 - **Grade:** one consistent film look for every asset, stills and video.
 

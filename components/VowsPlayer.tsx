@@ -42,12 +42,23 @@ export default function VowsPlayer(props) {
     const [shape, setShape] = React.useState<number[]>(() => parsePeaks(peaks, bars))
     const track = all[Math.min(current, Math.max(0, all.length - 1))]
     const src = track?.audio
+    // Load nothing until the player is close to the screen (keeps first page load light).
+    const rootRef = React.useRef<HTMLDivElement>(null)
+    const [near, setNear] = React.useState(false)
+    React.useEffect(() => {
+        const el = rootRef.current
+        if (!el || near) return
+        if (typeof IntersectionObserver === "undefined") return setNear(true)
+        const io = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && setNear(true), { rootMargin: "400px 0px" })
+        io.observe(el)
+        return () => io.disconnect()
+    }, [near])
 
     React.useEffect(() => setShape(parsePeaks(peaks, bars)), [peaks, bars])
 
     // Read the real waveform from the file when possible.
     React.useEffect(() => {
-        if (!src || typeof window === "undefined") return
+        if (!src || !near || typeof window === "undefined") return
         const Ctx = (window as any).AudioContext || (window as any).webkitAudioContext
         if (!Ctx) return
         let cancelled = false
@@ -77,7 +88,7 @@ export default function VowsPlayer(props) {
         return () => {
             cancelled = true
         }
-    }, [src, bars])
+    }, [src, bars, near])
 
     React.useEffect(() => {
         const el = audioRef.current
@@ -133,7 +144,7 @@ export default function VowsPlayer(props) {
     const labelFont: React.CSSProperties = { fontFamily: '"Instrument Sans", sans-serif', fontSize: 12, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1, ...font }
 
     return (
-        <div style={{ ...style, display: "flex", flexDirection: "column", gap: 18, width: "100%" }}>
+        <div ref={rootRef} style={{ ...style, display: "flex", flexDirection: "column", gap: 18, width: "100%" }}>
             {all.length > 1 ? (
                 <div role="tablist" aria-label="Audio tracks" style={{ display: "flex", gap: 24 }}>
                     {all.map((tr, i) => {
@@ -155,7 +166,7 @@ export default function VowsPlayer(props) {
                 </div>
             ) : null}
             <div style={{ display: "flex", alignItems: "center", gap: 20, width: "100%" }}>
-                {src ? (
+                {src && near ? (
                     <audio
                         ref={audioRef}
                         src={src}
