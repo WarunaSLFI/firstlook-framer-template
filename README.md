@@ -13,7 +13,7 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 - **Looping film hero:** a muted, film-graded video behind the headline, with a still poster for slow connections and reduced motion
 - **Letterbox showreel player:** black bars slide in, then the reel plays full screen
 - **Light and dark mode:** one toggle, every color has both modes
-- **Gold-foil wordmark:** a soft champagne-gold gradient on the header and footer wordmark in dark mode, plain ink in light mode. It stays editable text.
+- **Wordmark:** HOLLIS & WREN in Italiana caps with its swash ampersand, soft champagne foil in dark mode and warm ink in light mode, with a CINEMATIC WEDDING FILMS line in the footer. It stays live text, so you just type your own studio name.
 - **Film rows:** big full-width stills with the couple's names, venue, a short quote and "Watch the film". The Films page switches to a grid on phones.
 - **Hear the vows:** a small audio player with a bar waveform for a clip of the vows, plus one soft cream section on the dark Home page.
 - **Inquiry form:** date, venue, guest count and package, ready for real leads
@@ -57,7 +57,7 @@ Ask Framer AI with these project skills (texts in `skills/`):
 - `/design-system`: explains the tokens, text styles and calm rules.
 - `/add-film`: adds a film to the CMS with every field, alt text and SEO line.
 - `/rebrand`: swaps name, colours, fonts and contact details safely.
-- `/calm-check`: checks a page for 2 fonts, few labels, 4/6px corners and no pills.
+- `/calm-check`: checks a page for the 2 fonts (plus Italiana for the wordmark only), few labels, 4/6px corners and no pills.
 
 ## Repo layout
 

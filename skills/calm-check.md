@@ -7,11 +7,12 @@ trigger: on-demand
 # Calm check
 Check the page (or the whole site) and reply with a short list: OK or Fix, with the layer name. Change things only when the user asks.
 
-- **Fonts:** only Instrument Serif (headings) and Instrument Sans (the rest). No mono font, no third font.
+- **Fonts:** Instrument Serif (headings) and Instrument Sans (the rest). The only third font is Italiana, and only for the HOLLIS & WREN wordmark (Header, Footer, Design System). Flag Italiana anywhere else. No mono font.
 - **Styles:** text uses the text styles, colours use the tokens. Text and lines on video or photos use the fixed On Media tokens (same in light and dark).
-- **Allowed literal colours:** the wordmark's gold gradient, transparent fills, and the dark gradient shades that sit over images. Everything else is a token.
+- **Allowed literal colours:** the wordmark's foil gradient (built from the Foil tokens), transparent fills, and the dark gradient shades that sit over images. Everything else is a token.
 - **Labels:** 12px uppercase, +0.15em tracking, and only a few. No section numbers or "(01)" tags. The nav has no numbers.
-- **Italic:** one italic word per page, only in the main heading. Exception: the italic "&" in the Header and Footer wordmark is part of the logo. Do not flag it.
+- **Italic:** one italic word per page, only in the main heading. The wordmark's swash "&" is Italiana's own glyph, not italic, so do not flag it.
+- **Wordmark:** live text in all caps, Italiana, about +0.15em tracking, champagne foil in dark mode and warm ink in light mode. The footer has the CINEMATIC WEDDING FILMS line under it (Instrument Sans 12px caps, +0.4em). Never an image.
 - **Headings:** H1 84 / H2 52 / H3 30 on desktop, never bigger.
 - **Corners:** buttons 4px, cards 6px, full-bleed images, hero, ticker and CTA band 0. No pill shapes on buttons or chips.
 - **Shadows:** only the one overlay shadow, on overlays and menus. Cards are flat.
