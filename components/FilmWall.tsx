@@ -45,7 +45,7 @@ export default function FilmWall(props: Props) {
         draggable = true,
         radius = 6,
         showCaptions = true,
-        captionColor = "#F4EFE6",
+        captionColor = "#E8E2D6",
         fadeEdges = true,
         style,
     } = props
@@ -230,9 +230,9 @@ export default function FilmWall(props: Props) {
                                         padding: "28px 14px 12px",
                                         background: "linear-gradient(180deg, rgba(11,10,9,0) 0%, rgba(11,10,9,0.72) 100%)",
                                         color: captionColor,
-                                        fontFamily: '"Geist Mono", ui-monospace, monospace',
+                                        fontFamily: '"Instrument Sans", system-ui, sans-serif',
                                         fontSize: 11,
-                                        letterSpacing: "0.08em",
+                                        letterSpacing: "0.15em",
                                         textTransform: "uppercase",
                                         whiteSpace: "nowrap",
                                         overflow: "hidden",
@@ -311,6 +311,6 @@ addPropertyControls(FilmWall, {
     draggable: { type: ControlType.Boolean, title: "Draggable", defaultValue: true },
     radius: { type: ControlType.Number, title: "Radius", defaultValue: 6, min: 0, max: 40, step: 1, unit: "px" },
     showCaptions: { type: ControlType.Boolean, title: "Captions", defaultValue: true },
-    captionColor: { type: ControlType.Color, title: "Caption", defaultValue: "#F4EFE6", hidden: (p: Props) => !p.showCaptions },
+    captionColor: { type: ControlType.Color, title: "Caption", defaultValue: "#E8E2D6", hidden: (p: Props) => !p.showCaptions },
     fadeEdges: { type: ControlType.Boolean, title: "Fade Edges", defaultValue: true },
 })
