@@ -19,3 +19,5 @@
 - 2026-12-13: "Hear the vows" block with a small audio player and bar waveform (components/VowsPlayer.tsx). Bars stay still for visitors who prefer reduced motion.
 - 2026-12-13: One cream band on the dark Home page (five Band colour tokens, works in light mode too).
 - 2026-12-13: Live QA fixes: showreel overlay now sits fully above the header with its close button showing, the vows player shows the full duration, the inquiry form redirects to the thank-you page, and the site has a real title and description.
+- 2026-12-13: SEO and sharing: a unique title and description on every page and CMS page, alt text on every image, a calm 1200x630 share image, per-film and per-post share images from the cover, and an H&W favicon for light and dark tabs.
+- 2026-12-13: Four project skills for Framer AI: /design-system, /add-film, /rebrand and /calm-check.

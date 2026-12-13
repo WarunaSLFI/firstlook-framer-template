@@ -41,6 +41,20 @@ Full details: [`docs/spec.md`](docs/spec.md).
 - **Hero video:** a free stock clip from [Mixkit](https://mixkit.co/) under the [Mixkit Stock Video Free License](https://mixkit.co/license/) (clips 40627, 5206 and 5217), cut together and graded to match the stills.
 - **Vows audio:** the demo clip is a short instrumental placeholder made for this template (no voices). Replace it with your own couple's vows.
 
+## SEO and sharing
+
+- Every page has its own title and description. Film and Journal pages build theirs from the CMS (Title + SEO description) and use the Cover as the share image.
+- Default share image: `assets/og-default.jpg`. Favicon: an H&W monogram that reads on light and dark browser tabs.
+- Design System, Components, How to edit, thank-you and 404 pages are set to noindex and stay out of the sitemap.
+
+## Agent skills
+
+Ask Framer AI with these project skills (texts in `skills/`):
+- `/design-system`: explains the tokens, text styles and calm rules.
+- `/add-film`: adds a film to the CMS with every field, alt text and SEO line.
+- `/rebrand`: swaps name, colours, fonts and contact details safely.
+- `/calm-check`: checks a page for 2 fonts, few labels, 4/6px corners and no pills.
+
 ## Repo layout
 
 ```
@@ -48,7 +62,8 @@ docs/
   spec.md                      Template spec: pages, sections, CMS, design system, motion, SEO, listing
 copy/                          Page copy (added during the build)
 cms/                           CMS seed data as JSON (added during the build)
-skills/                        Framer Agent skill texts (added during the build)
+skills/                        Framer project skills: /design-system, /add-film, /rebrand, /calm-check
+assets/                        Default share image (1200x630), favicon and Apple touch icon
 components/                    Code components (.tsx) (added during the build)
 listing/                       Marketplace cover, previews and description (added at launch)
 CHANGELOG.md
