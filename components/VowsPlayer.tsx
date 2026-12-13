@@ -109,12 +109,21 @@ export default function VowsPlayer(props: Props) {
         }
     }, [audio, bars])
 
+    // Metadata can load before the page is interactive, so read it once on mount too.
+    React.useEffect(() => {
+        const el = audioRef.current
+        if (el && el.readyState >= 1 && isFinite(el.duration)) setDuration(el.duration)
+    }, [audio])
+
     // Smooth progress while playing.
     React.useEffect(() => {
         if (!playing) return
         const loop = () => {
             const el = audioRef.current
-            if (el) setTime(el.currentTime)
+            if (el) {
+                setTime(el.currentTime)
+                if (isFinite(el.duration) && el.duration > 0) setDuration(el.duration)
+            }
             if (!reduce) setTick((t) => t + 1)
             frame.current = requestAnimationFrame(loop)
         }

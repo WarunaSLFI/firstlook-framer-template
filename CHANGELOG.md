@@ -18,3 +18,4 @@
 - 2026-12-13: Film rows on Home and the Films page: a big still, couple names, venue, a short quote and "Watch the film". The Films grid stays on phone.
 - 2026-12-13: "Hear the vows" block with a small audio player and bar waveform (components/VowsPlayer.tsx). Bars stay still for visitors who prefer reduced motion.
 - 2026-12-13: One cream band on the dark Home page (five Band colour tokens, works in light mode too).
+- 2026-12-13: Live QA fixes: showreel overlay now sits fully above the header with its close button showing, the vows player shows the full duration, the inquiry form redirects to the thank-you page, and the site has a real title and description.
