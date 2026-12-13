@@ -248,8 +248,7 @@ A CMS detail page counts as one page, not one per item. We should still verify t
 ### 5.2 Fonts and text styles
 **Fonts:**
 - Display: **Instrument Serif** (Google, roman + italic, built into Framer). Picked from a 6-font test, Dec 2026.
-- Body/UI: **Geist**.
-- Labels: **Geist Mono**.
+- Body, UI and labels: **Instrument Sans** (labels 12px caps, +0.15em). Only one italic word per page.
 - Backup display font: Gambetta Light (Fontshare).
 
 | Text style | Font | Desktop | Tablet | Phone | Weight | Letter-spacing | Line-height |
