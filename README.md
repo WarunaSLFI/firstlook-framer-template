@@ -35,13 +35,13 @@ Full details: [`docs/spec.md`](docs/spec.md).
 
 - **Framer** is where the design, CMS and pages live. Framer canvas designs can't be stored in git, so this repo holds everything around them.
 - **Framer MCP** is used to build and edit the project from the terminal, with visual checks in the Framer editor.
-- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, a small audio player with a waveform and tracks (VowsPlayer), hover film previews (FilmPreview), a cinema lightbox (CinemaLightbox), the hero film strip (VideoStrip), a Films / Index switch (FilmsView). A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes.
+- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, a small audio player with a waveform and tracks (VowsPlayer), hover film previews (FilmPreview), a cinema lightbox (CinemaLightbox), the hero photo strip (PhotoStrip), a Films / Index switch (FilmsView). A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes.
 - **CMS content** is kept as JSON so it can be reviewed and re-imported.
 - **Images** are demo content made for this template, with one shared film grade. Buyers replace them with their own films and photos.
 - **Demo photos and films:** the six demo couples, their stills, film clips and social clips are made for this template. Replace them with your own work (Films collection: Cover, Gallery, Preview Video, Film URL).
 - **Vows audio:** the demo Vows, Toast and Ambience clips are short placeholders made for this template (no voices). Replace them with your own couple's audio.
 - **Video tips:** H.264 MP4 with fast start. Keep hover previews (5 second muted loops) and 9:16 social clips under 5 MB; lightbox films can be larger (about 10–12 MB) since they only load when opened. Use each clip's first frame as its poster.
-- **Hero strip tips:** select Video Strip in the hero and edit its Panels (video, poster, focus) on Desktop, Tablet and Phone. Use vertical 9:16 loops of 6–8 s, about 3 MB each (smaller for phone), and each clip's first frame as its poster.
+- **Hero strip tips:** select Photo Strip in the hero and edit its Panels: up to 4 panels with 3 photos each, plus a Focus X per photo so faces and hands stay in frame. Use vertical 9:16 photos about 1080 × 1920. Fade, Hold, Zoom and Stagger set the pace; Show picks which panels appear per breakpoint (e.g. 1,3 on Phone).
 - **Licenses:** the demo uses free Pexels clips, listed on Legal → Licenses with the fonts. Update that page when you swap in your own media.
 
 ## Edit once: studio details
