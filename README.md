@@ -10,7 +10,7 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 
 - **14 pages:** Home, Films, Film detail (CMS), Packages, About, Inquire, Thank-you, Journal, Journal post (CMS), Privacy, Terms, 404, How to edit, Design system
 - **2 CMS collections:** Films and Journal, so it fits Framer's Basic plan
-- **Looping film hero:** a muted, film-graded video behind the headline, with a still poster for slow connections and reduced motion
+- **Photo hero:** a full-screen, film-graded photo behind the headline with a very slow Ken Burns drift (off for reduced motion), separate crops for tablet and phone, and a Watch the film button that opens the cinema lightbox
 - **Letterbox showreel player:** black bars slide in, then the reel plays full screen
 - **Light and dark mode:** one toggle, every color has both modes
 - **Wordmark:** HOLLIS & WREN in Italiana caps with its swash ampersand, soft champagne foil in dark mode and warm ink in light mode, with a CINEMATIC WEDDING FILMS line in the footer. It stays live text, so you just type your own studio name.
@@ -26,7 +26,7 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 | Look | Dark, warm, filmic. One champagne accent. Real-looking wedding imagery with film grain. |
 | Type | Instrument Serif (headings), Instrument Sans (everything else) |
 | Corners | 4px on buttons, inputs and chips, 6px on cards. No pill shapes. |
-| Motion | Framer's built-in effects first (appear with stagger, page transition, scroll, hover, overlay, carousel), plus small code pieces for smooth scroll, image reveal and parallax, masked heading lines and the hero Pause film control. All of it switches off for visitors who prefer reduced motion. |
+| Motion | Framer's built-in effects first (appear with stagger, page transition, scroll, hover, overlay, carousel), plus small code pieces for smooth scroll, image reveal and parallax, masked heading lines and a slow Ken Burns on the hero photo. All of it switches off for visitors who prefer reduced motion. |
 | Breakpoints | Desktop 1200+, tablet 810–1199, phone up to 809 |
 
 Full details: [`docs/spec.md`](docs/spec.md).
@@ -35,12 +35,13 @@ Full details: [`docs/spec.md`](docs/spec.md).
 
 - **Framer** is where the design, CMS and pages live. Framer canvas designs can't be stored in git, so this repo holds everything around them.
 - **Framer MCP** is used to build and edit the project from the terminal, with visual checks in the Framer editor.
-- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, a small audio player with a waveform and tracks (VowsPlayer), hover film previews (FilmPreview), a cinema lightbox (CinemaLightbox), a Films / Index switch (FilmsView), plus one tiny code override that swaps the hero video for its poster when a visitor prefers reduced motion.
+- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, a small audio player with a waveform and tracks (VowsPlayer), hover film previews (FilmPreview), a cinema lightbox (CinemaLightbox), a Films / Index switch (FilmsView). A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes.
 - **CMS content** is kept as JSON so it can be reviewed and re-imported.
 - **Images** are demo content made for this template, with one shared film grade. Buyers replace them with their own films and photos.
 - **Demo photos and films:** the six demo couples, their stills, film clips and social clips are made for this template. Replace them with your own work (Films collection: Cover, Gallery, Preview Video, Film URL).
 - **Vows audio:** the demo Vows, Toast and Ambience clips are short placeholders made for this template (no voices). Replace them with your own couple's audio.
-- **Video tips:** H.264 MP4 with fast start. Keep hover previews (5 second muted loops) and 9:16 social clips under 5 MB; the hero and the lightbox films can be larger (about 10–14 MB) so the grain stays crisp. Use the film's first frame as the hero poster.
+- **Video tips:** H.264 MP4 with fast start. Keep hover previews (5 second muted loops) and 9:16 social clips under 5 MB; lightbox films can be larger (about 10–12 MB) since they only load when opened. Use each clip's first frame as its poster.
+- **Hero photo tips:** use at least 2560 px wide. Replace the photo on Desktop, Tablet and Phone (each has its own crop), and keep the faces on the right so the headline has room.
 
 ## Edit once: studio details
 

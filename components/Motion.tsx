@@ -96,7 +96,7 @@ export function imageDrift(Component: any): ComponentType<any> {
 // 3. Masked line reveal for serif headings.
 // Each word rises out of its own mask; words on one line move together,
 // and each new line starts 80ms after the one above.
-const LINES_CSS = `@media ${MOTION_OK}{.fl-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}.fl-word{display:inline-block;transform:translateY(108%);transition:transform 1000ms ${EASE_OUT}}.fl-in .fl-word{transform:none}}`
+const LINES_CSS = `@media ${MOTION_OK}{.fl-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .2em;margin:-.14em -.04em -.2em}.fl-word{display:inline-block;transform:translateY(108%);transition:transform 1000ms ${EASE_OUT}}.fl-in .fl-word{transform:none}}`
 
 export function maskedLines(Component: any): ComponentType<any> {
     return (props: any) => {
