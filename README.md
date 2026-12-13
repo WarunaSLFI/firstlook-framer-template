@@ -41,6 +41,10 @@ Full details: [`docs/spec.md`](docs/spec.md).
 - **Hero video:** a free stock clip from [Mixkit](https://mixkit.co/) under the [Mixkit Stock Video Free License](https://mixkit.co/license/) (clips 40627, 5206 and 5217), cut together and graded to match the stills.
 - **Vows audio:** the demo clip is a short instrumental placeholder made for this template (no voices). Replace it with your own couple's vows.
 
+## Edit once: studio details
+
+Your studio name, email and city live in three tiny components: **Studio Name**, **Studio Email** and **Studio City**. Change each one once and the header, footer, hero, contact band, showreel label and inquire page all update. The booking year sits in the CTA Band component.
+
 ## SEO and sharing
 
 - Every page has its own title and description. Film and Journal pages build theirs from the CMS (Title + SEO description) and use the Cover as the share image.

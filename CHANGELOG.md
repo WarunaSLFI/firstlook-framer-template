@@ -24,3 +24,7 @@
 - 2026-12-13: Calm check fixes: removed leftover numbered section labels, moved every colour on video and photos to new fixed "On Media" tokens (plus Error tokens for the form button), aligned the Vows and Venues spacing to the 240 / 176 / 136 rhythm.
 - 2026-12-13: Reduced motion: the site respects the visitor setting; tickers, the Rec dot and the scroll cue swap to still copies (ReducedMotion.tsx: hideOnReducedMotion / showOnReducedMotion), the hero shows its poster and the Film Wall stops drifting. Heading spaces now survive the reduced-motion text rendering.
 - 2026-12-13: /calm-check knows the wordmark's italic "&" is part of the logo.
+- 2026-12-13: Calm Home: Home is now Hero, statement, film rows, cream band (vows + one planner quote), reels, a quiet packages teaser and the closing CTA. Removed the stat counters, both tickers, the approach cards and the testimonial carousel from Home. The 6-step process and 4 general FAQs moved to /packages (merged into one "Good to know." list, duplicate travel and deposit questions dropped).
+- 2026-12-13: "Ask about your date" on Home only in the nav, hero and closing CTA. Each couple quote is used once across the site.
+- 2026-12-13: New Studio Name, Studio Email and Studio City components: edit once, used in the header, footer, hero, CTA band, showreel label and inquire page. The rolling button label copy is aria-hidden. Hidden leftover layers (menu numbers, step numbers, unused slider) deleted.
+
