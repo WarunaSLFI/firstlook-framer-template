@@ -10,7 +10,7 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 
 - **14 pages:** Home, Films, Film detail (CMS), Packages, About, Inquire, Thank-you, Journal, Journal post (CMS), Privacy, Terms, 404, How to edit, Design system
 - **2 CMS collections:** Films and Journal, so it fits Framer's Basic plan
-- **Film strip hero:** vertical films side by side (4 on desktop, 3 on tablet, 2 on phone), each with an instant first-frame poster, staggered starts and lazy loading; posters only for reduced motion. Watch the film opens the cinema lightbox
+- **Photo strip hero:** tall photo panels side by side (4 on desktop, 2 on tablet and phone), each slowly crossfading through 3 photos with a gentle zoom, staggered so they never change together; the first photo only for reduced motion. View the story opens the story lightbox.
 - **Letterbox showreel player:** black bars slide in, then the reel plays full screen
 - **Light and dark mode:** one toggle, every color has both modes
 - **Wordmark:** HOLLIS & WREN in Italiana caps with its swash ampersand, soft champagne foil in dark mode and warm ink in light mode, with a CINEMATIC WEDDING FILMS line in the footer. It stays live text, so you just type your own studio name.
@@ -35,14 +35,14 @@ Full details: [`docs/spec.md`](docs/spec.md).
 
 - **Framer** is where the design, CMS and pages live. Framer canvas designs can't be stored in git, so this repo holds everything around them.
 - **Framer MCP** is used to build and edit the project from the terminal, with visual checks in the Framer editor.
-- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, a small audio player with a waveform and tracks (VowsPlayer), hover film previews (FilmPreview), a cinema lightbox (CinemaLightbox), the hero photo strip (PhotoStrip), a Films / Index switch (FilmsView). A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes.
+- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, a small audio player with a waveform and tracks (VowsPlayer), photo story previews that crossfade on hover or on a loop (FilmPreview), a story lightbox slideshow (CinemaLightbox), the hero photo strip (PhotoStrip), a Films / Index switch (FilmsView). A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes.
 - **CMS content** is kept as JSON so it can be reviewed and re-imported.
 - **Images** are demo content made for this template, with one shared film grade. Buyers replace them with their own films and photos.
-- **Demo photos and films:** the six demo couples, their stills, film clips and social clips are made for this template. Replace them with your own work (Films collection: Cover, Gallery, Preview Video, Film URL).
+- **Demo photos:** the six demo couples and the social strip photos are made for this template. Replace them with your own work (Films collection: Cover, Photo 2, Photo 3, Photo 4 and Gallery; Reel Card: Still). The site uses no video at all, so it stays light and fast.
 - **Vows audio:** the demo Vows, Toast and Ambience clips are short placeholders made for this template (no voices). Replace them with your own couple's audio.
-- **Video tips:** H.264 MP4 with fast start. Keep hover previews (5 second muted loops) and 9:16 social clips under 5 MB; lightbox films can be larger (about 10–12 MB) since they only load when opened. Use each clip's first frame as its poster.
+- **Photo tips:** 16:9 photos about 2400 px wide (social photos 1080 × 1920), JPG around 80–85 quality. Framer serves smaller AVIF/WebP copies automatically. Give every photo real alt text.
 - **Hero strip tips:** select Photo Strip in the hero and edit its Panels: up to 4 panels with 3 photos each, plus a Focus X per photo so faces and hands stay in frame. Use vertical 9:16 photos about 1080 × 1920. Fade, Hold, Zoom and Stagger set the pace; Show picks which panels appear per breakpoint (e.g. 1,3 on Phone).
-- **Licenses:** the demo uses free Pexels clips, listed on Legal → Licenses with the fonts. Update that page when you swap in your own media.
+- **Licenses:** the demo imagery is original to this template; Legal → Licenses also lists the fonts. Update that page if you add stock photos.
 
 ## Edit once: studio details
 

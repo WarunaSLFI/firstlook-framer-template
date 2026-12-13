@@ -3,57 +3,44 @@ import type { ComponentType } from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
 /**
- * Film Preview: sits on top of a film still.
- * - Hover (mouse only): plays a short muted loop, other cards in the same group dim.
- * - A small "Watch · 0:08" tag follows the pointer (the real length of the linked film file).
- * - Click opens the Cinema lightbox (add one Cinema Lightbox to the page or layout).
- * Off for touch screens and reduced motion: the still stays, a tap still opens the film.
+ * Story Preview (file name kept as FilmPreview so existing layers stay linked).
+ * Up to 4 photos of one wedding, shown with a calm crossfade and a slow zoom.
+ * - Mode "Hover": photo 1 stays still; while a mouse hovers the card it crossfades 2 → 3 → 4 → 1.
+ *   Touch screens and reduced motion keep photo 1, still.
+ * - Mode "Loop": always crossfades with a slow Ken Burns (film page tops, social tiles).
+ *   One photo only: a slow zoom. Reduced motion: photo 1, still.
+ * - Mode "Trigger": draws nothing, only opens the story (put it over a button or link).
+ * Click opens the Story lightbox (add one Cinema Lightbox to the page or layout).
  * @framerSupportedLayoutWidth fixed
  * @framerSupportedLayoutHeight fixed
  */
 
-type Film = { id: string; title: string; url: string; el: HTMLElement }
+type Img = { src?: string; srcSet?: string; alt?: string }
+export type Story = { id: string; title: string; photos: Img[]; el: HTMLElement }
 
 declare global {
     interface Window {
-        __flFilms?: Map<string, Film>
-        __flPreviews?: Set<HTMLElement>
+        __flFilms?: Map<string, Story>
     }
 }
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)"
+const FADE_EASE = "cubic-bezier(0.45, 0, 0.55, 1)"
+const KEYFRAMES =
+    "@keyframes fpKbA{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--fp-z)) translate(var(--fp-dx),var(--fp-dy))}}" +
+    "@keyframes fpKbB{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--fp-z)) translate(var(--fp-dx),var(--fp-dy))}}" +
+    "@keyframes fpBreath{from{transform:scale(1)}to{transform:scale(var(--fp-z))}}"
 
-// Real length of the linked film file, read from its metadata (not the CMS runtime).
-const lengthCache = new Map<string, Promise<number>>()
-export function fmtLength(sec: number) {
-    if (!isFinite(sec) || sec <= 0) return ""
-    const s = Math.round(sec)
-    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
-}
-export function filmLength(url: string): Promise<number> {
-    if (!url || /vimeo\.com|youtu\.?be/.test(url)) return Promise.resolve(0)
-    if (!lengthCache.has(url))
-        lengthCache.set(
-            url,
-            new Promise((resolve) => {
-                const v = document.createElement("video")
-                v.preload = "metadata"
-                v.muted = true
-                v.onloadedmetadata = () => resolve(v.duration || 0)
-                v.onerror = () => resolve(0)
-                v.src = url
-            })
-        )
-    return lengthCache.get(url)!
-}
-
-export function filmsInOrder(): Film[] {
+export function filmsInOrder(): Story[] {
     const all = Array.from((window.__flFilms || new Map()).values()).filter(
-        (f) => f.url && f.el.isConnected && f.el.getClientRects().length > 0
+        (f) => f.photos.length && f.el.isConnected && f.el.getClientRects().length > 0
     )
     all.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
     const seen = new Set<string>()
-    return all.filter((f) => (seen.has(f.title + f.url) ? false : (seen.add(f.title + f.url), true)))
+    return all.filter((f) => {
+        const key = f.title + (f.photos[0]?.src || "")
+        return seen.has(key) ? false : (seen.add(key), true)
+    })
 }
 
 export function openCinemaFor(el: HTMLElement | null) {
@@ -63,6 +50,18 @@ export function openCinemaFor(el: HTMLElement | null) {
     if (i < 0) return false
     window.dispatchEvent(new CustomEvent("fl-cinema", { detail: { index: i, opener: document.activeElement } }))
     return true
+}
+
+function useReducedMotion() {
+    const [reduce, setReduce] = React.useState(false)
+    React.useEffect(() => {
+        const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+        const on = () => setReduce(mq.matches)
+        on()
+        mq.addEventListener("change", on)
+        return () => mq.removeEventListener("change", on)
+    }, [])
+    return reduce
 }
 
 // The card to dim: climb from the preview until the parent also holds another preview of the same group.
@@ -75,46 +74,124 @@ function cardOf(el: HTMLElement, group: string) {
 }
 
 export default function FilmPreview(props) {
-    const { video, poster, title, filmUrl, label, group, dim, fade, tagColor, tagFill, tagLine, openOnClick, style } = props
-    const [length, setLength] = React.useState("")
-    const ref = React.useRef<HTMLDivElement>(null)
-    const vid = React.useRef<HTMLVideoElement>(null)
-    const tag = React.useRef<HTMLDivElement>(null)
-    const id = React.useId()
-    const [on, setOn] = React.useState(false)
-    const [canHover, setCanHover] = React.useState(false)
+    const { photo1, photo2, photo3, photo4, focus, mode, title, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, style } = props
+    const photos: Img[] = [photo1, photo2, photo3, photo4].filter((p) => p && p.src)
+    const n = photos.length
+    const loopMode = mode === "loop"
+    const reduce = useReducedMotion()
     const isCanvas = RenderTarget.current() === RenderTarget.canvas
+    const ref = React.useRef<HTMLDivElement>(null)
+    const tag = React.useRef<HTMLDivElement>(null)
+    const imgs = React.useRef<(HTMLImageElement | null)[]>([])
+    const id = React.useId()
+    const [canHover, setCanHover] = React.useState(false)
+    const [hovering, setHovering] = React.useState(false)
+    const [ready, setReady] = React.useState(false) // photos 2-4 mounted
+    const [cur, setCur] = React.useState(0)
+    const [prev, setPrev] = React.useState(-1)
+    const [runs, setRuns] = React.useState<number[]>([0, 0, 0, 0])
+    const onScreen = React.useRef(true)
+    const opens = openOnClick && n > 0
 
     React.useEffect(() => {
-        const ok =
-            window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        setCanHover(ok)
+        setCanHover(window.matchMedia("(hover: hover) and (pointer: fine)").matches)
     }, [])
 
-    // Register for the lightbox (Prev / Film 1 of 6 / Next).
+    const animate = !reduce && !isCanvas
+    const trigger = mode === "trigger"
+    const cycling = !trigger && animate && n > 1 && (loopMode || (canHover && hovering))
+
+    // Loop mode: mount photos 2-4 after the page has loaded. Hover mode: on first hover.
+    React.useEffect(() => {
+        if (!animate || n < 2 || ready) return
+        if (loopMode) {
+            const go = () => {
+                const idle = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 300))
+                idle(() => setReady(true))
+            }
+            if (document.readyState === "complete") go()
+            else window.addEventListener("load", go, { once: true })
+            return () => window.removeEventListener("load", go)
+        }
+        if (hovering) setReady(true)
+    }, [animate, n, loopMode, hovering, ready])
+
+    // Zoom on photo 1 from the start in loop mode.
+    React.useEffect(() => {
+        if (animate && loopMode) setRuns((r) => (r[0] ? r : [1, 0, 0, 0]))
+    }, [animate, loopMode])
+
     React.useEffect(() => {
         const el = ref.current
-        if (!el || isCanvas) return
+        if (!el || typeof IntersectionObserver === "undefined") return
+        const io = new IntersectionObserver((e) => (onScreen.current = e[0].isIntersecting))
+        io.observe(el)
+        return () => io.disconnect()
+    }, [])
+
+    // Register for the lightbox (Previous / Next / Story 1 of 6).
+    React.useEffect(() => {
+        const el = ref.current
+        if (!el || isCanvas || !opens) return
         window.__flFilms = window.__flFilms || new Map()
-        if (filmUrl) window.__flFilms.set(id, { id, title: title || "", url: filmUrl, el })
+        window.__flFilms.set(id, { id, title: title || "", photos: photos.map((p) => ({ src: p.src, srcSet: p.srcSet, alt: p.alt })), el })
         return () => {
             window.__flFilms?.delete(id)
         }
-    }, [id, title, filmUrl, isCanvas])
+    }, [id, title, opens, isCanvas, photos.map((p) => p.src).join("|")])
+
+    // Crossfade loop.
+    const hHold = loopMode ? hold : Math.min(hold, 1.6)
+    const hFade = loopMode ? fade : Math.min(fade, 0.7)
+    React.useEffect(() => {
+        if (!cycling || !ready) {
+            // Hover mode: fade back to the card's own still when the pointer leaves.
+            if (!loopMode && !hovering && cur !== 0) {
+                setPrev(-1)
+                setCur(0)
+            }
+            return
+        }
+        let i = cur
+        let alive = true
+        let timer: any
+        const step = async () => {
+            const next = (i + 1) % n
+            const el = next === 0 && !loopMode ? null : imgs.current[next]
+            const waiting = next === 0 && !loopMode ? false : !el || !el.complete || !el.naturalWidth
+            if (waiting || document.hidden || !onScreen.current) {
+                timer = setTimeout(step, 400)
+                return
+            }
+            try {
+                if (el) await el.decode()
+            } catch (e) {}
+            if (!alive) return
+            setPrev(i)
+            setCur(next)
+            setRuns((r) => r.map((v, k) => (k === next ? v + 1 : v)))
+            i = next
+            setTimeout(() => alive && setPrev(-1), hFade * 1000 + 50)
+            timer = setTimeout(() => alive && step(), hHold * 1000)
+        }
+        timer = setTimeout(step, loopMode ? (hold + delay) * 1000 : 450)
+        return () => {
+            alive = false
+            clearTimeout(timer)
+        }
+    }, [cycling, ready, n, hHold, hFade, delay])
 
     const setDim = (active: boolean) => {
         const el = ref.current
-        if (!el || !group) return
+        if (!el || !group || dim >= 1) return
         const mine = cardOf(el, group)
         document.querySelectorAll<HTMLElement>(`[data-fl-group="${group}"]`).forEach((o) => {
             if (o === el) return
             const card = cardOf(o, group)
             if (card === mine || card.contains(mine)) return
-            // Dim the card's children, so Framer's own appear opacity on the card is left alone.
             Array.from(card.children).forEach((c) => {
                 const h = c as HTMLElement
-                h.style.transition = `opacity ${fade}ms ${EASE}`
+                h.style.transition = `opacity 380ms ${EASE}`
                 h.style.opacity = active ? String(dim) : ""
             })
         })
@@ -122,47 +199,39 @@ export default function FilmPreview(props) {
 
     const enter = () => {
         if (!canHover) return
-        setOn(true)
-        if (filmUrl && !length) filmLength(filmUrl).then((d) => setLength(fmtLength(d)))
+        setHovering(true)
         setDim(true)
-        const v = vid.current
-        if (v) {
-            v.currentTime = 0
-            v.play().catch(() => {})
-        }
     }
     const leave = () => {
-        setOn(false)
+        setHovering(false)
         setDim(false)
-        vid.current?.pause()
     }
-    const move = (e: React.MouseEvent) => {
+    const move = (e: MouseEvent) => {
         const t = tag.current
         const el = ref.current
         if (!t || !el) return
         const r = el.getBoundingClientRect()
         t.style.transform = `translate3d(${e.clientX - r.left + 14}px, ${e.clientY - r.top + 18}px, 0)`
     }
-    const click = (e: React.MouseEvent) => {
-        if (!openOnClick || !filmUrl) return
+    const click = (e: MouseEvent) => {
+        if (!opens) return
         if (openCinemaFor(ref.current)) {
             e.preventDefault()
             e.stopPropagation()
         }
     }
 
-    // Listen on the parent frame, so text or shades layered above the preview still trigger it.
+    // Listen on the parent frame, so text or shades layered above still trigger it.
     const handlers = React.useRef({ enter, leave, move, click })
     handlers.current = { enter, leave, move, click }
     React.useEffect(() => {
-        // Framer wraps code components in a "-container" div; listen on the frame around it.
         let host = ref.current?.parentElement || null
         if (host && /-container/.test(String(host.className)) && host.parentElement) host = host.parentElement
         if (!host || isCanvas) return
         const en = () => handlers.current.enter()
         const lv = () => handlers.current.leave()
-        const mv = (e: MouseEvent) => handlers.current.move(e as any)
-        const ck = (e: MouseEvent) => handlers.current.click(e as any)
+        const mv = (e: MouseEvent) => handlers.current.move(e)
+        const ck = (e: MouseEvent) => handlers.current.click(e)
         host.addEventListener("click", ck)
         host.addEventListener("mouseenter", en)
         host.addEventListener("mouseleave", lv)
@@ -175,17 +244,17 @@ export default function FilmPreview(props) {
         }
     }, [isCanvas])
 
-    const tagText = length ? `${label} · ${length}` : label
+    const single = n === 1 && loopMode && animate
     return (
         <div
             ref={ref}
-            data-fl-film={filmUrl ? "1" : undefined}
+            data-fl-film={opens ? "1" : undefined}
             data-fl-group={group || undefined}
-            role={openOnClick && filmUrl ? "button" : undefined}
-            tabIndex={openOnClick && filmUrl ? 0 : undefined}
-            aria-label={openOnClick && filmUrl ? `Watch ${title || "the film"}` : undefined}
+            role={opens ? "button" : undefined}
+            tabIndex={opens ? 0 : undefined}
+            aria-label={opens ? `View the story of ${title || "this wedding"}` : undefined}
             onKeyDown={(e) => {
-                if ((e.key === "Enter" || e.key === " ") && openOnClick && filmUrl && openCinemaFor(ref.current)) e.preventDefault()
+                if ((e.key === "Enter" || e.key === " ") && opens && openCinemaFor(ref.current)) e.preventDefault()
             }}
             style={{
                 ...style,
@@ -193,33 +262,65 @@ export default function FilmPreview(props) {
                 width: "100%",
                 height: "100%",
                 overflow: "hidden",
-                cursor: canHover && label ? "none" : openOnClick && filmUrl ? "pointer" : "default",
+                isolation: "isolate",
+                cursor: canHover && label ? "none" : opens ? "pointer" : "default",
                 outlineOffset: -2,
             }}
         >
-            {video && (canHover || isCanvas) ? (
-                <video
-                    ref={vid}
-                    src={video}
-                    poster={poster?.src || poster}
-                    muted
-                    loop
-                    playsInline
-                    preload="none"
-                    aria-hidden="true"
-                    style={{
-                        position: "absolute",
-                        inset: 0,
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        opacity: on ? 1 : 0,
-                        transition: `opacity ${fade}ms ${EASE}`,
-                        pointerEvents: "none",
-                    }}
-                />
-            ) : null}
-            {label && canHover ? (
+            <style>{KEYFRAMES}</style>
+            {photos.map((p, k) => {
+                if (k > 0 && (!ready || !animate)) return null
+                if (k === 0 && !loopMode) return null
+                if (trigger) return null
+                const active = k === cur
+                const leaving = k === prev
+                const run = runs[k]
+                const moving = animate && (loopMode ? run > 0 : hovering) && (active || leaving)
+                const dir = k % 2 ? -1 : 1
+                const anim = single
+                    ? `fpBreath ${hold * 2.4}s ease-in-out ${delay}s infinite alternate`
+                    : moving
+                      ? `${run % 2 ? "fpKbA" : "fpKbB"} ${hHold + hFade}s linear forwards`
+                      : "none"
+                return (
+                    <img
+                        key={k}
+                        ref={(el) => {
+                            imgs.current[k] = el
+                        }}
+                        src={p.src}
+                        srcSet={p.srcSet}
+                        sizes={loopMode ? "100vw" : "(max-width: 809px) 100vw, 60vw"}
+                        alt={k === 0 ? p.alt || "" : ""}
+                        aria-hidden={k === 0 ? undefined : true}
+                        loading="lazy"
+                        decoding="async"
+                        draggable={false}
+                        style={
+                            {
+                                position: "absolute",
+                                inset: 0,
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "cover",
+                                objectPosition: `${focus}% 50%`,
+                                transformOrigin: `${focus}% 50%`,
+                                zIndex: active ? 2 : leaving ? 1 : 0,
+                                opacity: active || leaving ? 1 : 0,
+                                transition: active && (k > 0 || run > 1 || !loopMode) ? `opacity ${hFade}s ${FADE_EASE}` : "none",
+                                animation: anim,
+                                "--fp-z": String(single ? Math.min(zoom, 1.06) : loopMode ? zoom : 1 + (zoom - 1) * 0.6),
+                                "--fp-dx": `${dir * 1.2}%`,
+                                "--fp-dy": "-0.8%",
+                                willChange: moving || single ? "transform, opacity" : undefined,
+                                userSelect: "none",
+                                pointerEvents: "none",
+                            } as React.CSSProperties
+                        }
+                    />
+                )
+            })}
+            {label && canHover && opens ? (
                 <div
                     ref={tag}
                     aria-hidden="true"
@@ -227,6 +328,7 @@ export default function FilmPreview(props) {
                         position: "absolute",
                         left: 0,
                         top: 0,
+                        zIndex: 3,
                         pointerEvents: "none",
                         padding: "9px 12px",
                         borderRadius: 4,
@@ -241,13 +343,12 @@ export default function FilmPreview(props) {
                         letterSpacing: "0.15em",
                         textTransform: "uppercase",
                         whiteSpace: "nowrap",
-                        fontVariantNumeric: "tabular-nums",
-                        opacity: on ? 1 : 0,
+                        opacity: hovering ? 1 : 0,
                         transition: `opacity 250ms ${EASE}`,
                         willChange: "transform",
                     }}
                 >
-                    {tagText}
+                    {label}
                 </div>
             ) : null}
         </div>
@@ -255,10 +356,15 @@ export default function FilmPreview(props) {
 }
 
 FilmPreview.defaultProps = {
-    label: "Watch",
+    mode: "hover",
+    focus: 50,
+    label: "View",
     group: "films",
     dim: 0.5,
-    fade: 380,
+    fade: 1.2,
+    hold: 5,
+    zoom: 1.06,
+    delay: 0,
     openOnClick: true,
     tagColor: "#F2EEE7",
     tagFill: "rgba(14,14,13,0.35)",
@@ -266,21 +372,27 @@ FilmPreview.defaultProps = {
 }
 
 addPropertyControls(FilmPreview, {
-    video: { type: ControlType.File, title: "Preview video", allowedFileTypes: ["mp4", "webm", "mov"], description: "Muted 4–6s loop." },
-    poster: { type: ControlType.ResponsiveImage, title: "Poster" },
+    photo1: { type: ControlType.ResponsiveImage, title: "Photo 1", description: "The cover. Shown still on touch screens and with reduced motion." },
+    photo2: { type: ControlType.ResponsiveImage, title: "Photo 2" },
+    photo3: { type: ControlType.ResponsiveImage, title: "Photo 3" },
+    photo4: { type: ControlType.ResponsiveImage, title: "Photo 4" },
+    focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50 },
+    mode: { type: ControlType.Enum, title: "Mode", options: ["hover", "loop", "trigger"], optionTitles: ["Hover", "Loop", "Trigger"], displaySegmentedControl: true, defaultValue: "hover" },
     title: { type: ControlType.String, title: "Title" },
-    filmUrl: { type: ControlType.Link, title: "Film URL", description: "Vimeo, YouTube or an MP4 link. Opens in the Cinema lightbox." },
-    openOnClick: { type: ControlType.Boolean, title: "Open film", defaultValue: true },
-    label: { type: ControlType.String, title: "Cursor label", defaultValue: "Watch" },
+    openOnClick: { type: ControlType.Boolean, title: "Open story", defaultValue: true },
+    label: { type: ControlType.String, title: "Cursor label", defaultValue: "View" },
     group: { type: ControlType.String, title: "Dim group", defaultValue: "films", description: "Cards with the same group dim each other." },
     dim: { type: ControlType.Number, title: "Dim to", min: 0.2, max: 1, step: 0.05, defaultValue: 0.5 },
-    fade: { type: ControlType.Number, title: "Fade (ms)", min: 150, max: 800, step: 10, defaultValue: 380 },
+    fade: { type: ControlType.Number, title: "Fade", min: 0.3, max: 4, step: 0.1, unit: "s", defaultValue: 1.2 },
+    hold: { type: ControlType.Number, title: "Hold", min: 2, max: 15, step: 0.5, unit: "s", defaultValue: 5 },
+    zoom: { type: ControlType.Number, title: "Zoom", min: 1, max: 1.2, step: 0.01, defaultValue: 1.06 },
+    delay: { type: ControlType.Number, title: "Delay", min: 0, max: 10, step: 0.1, unit: "s", defaultValue: 0, description: "Stagger tiles so they never move together." },
     tagColor: { type: ControlType.Color, title: "Tag text", defaultValue: "#F2EEE7" },
     tagFill: { type: ControlType.Color, title: "Tag fill", defaultValue: "rgba(14,14,13,0.35)" },
     tagLine: { type: ControlType.Color, title: "Tag line", defaultValue: "rgba(242,238,231,0.28)" },
 })
 
-// Put on a "Watch the film" link inside a card: opens the card's film in the Cinema lightbox.
+// Put on a "View the story" link inside a card: opens the card's story in the lightbox.
 export function openCinema(Component: any): ComponentType<any> {
     return (props: any) => {
         const onClick = (e) => {

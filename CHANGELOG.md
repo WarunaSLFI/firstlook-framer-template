@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 · No video
+
+- Every video is gone: film covers, hover previews, film pages, the lightbox and the social strip now use photos.
+- Film cards crossfade through 4 photos while hovered (still cover on touch screens); the film page header photo crossfades through all 4 with a slow zoom and opens the story.
+- The lightbox is a calm photo slideshow (Previous / Next, Esc, arrow keys, focus kept inside). Labels say "View the story".
+- Social strip: 5 vertical photos with a slow, staggered zoom (still with reduced motion).
+- Films collection: new Photo 2–4 fields; Preview Video and Film URL removed. Licenses page simplified.
+
 ## Unreleased
 
 - 2026-12-11: Template spec written (pages, CMS, design system, motion, SEO, listing).
