@@ -9,3 +9,5 @@
 - 2026-12-12: Home page finished: hero, films, process, packages, kind words carousel, venues ticker, reels, FAQ, CTA and footer. The showreel overlay now covers the header.
 - 2026-12-12: Films page (draggable film-still wall, type filters, film grid), film detail page (meta, story, stills, quote, credits, next film) and Packages page (cards, compare table, add-ons, travel, FAQ).
 - 2026-12-13: Film Wall code component added (components/FilmWall.tsx): a curved, draggable, slowly drifting wall of film stills on the Films page.
+- 2026-12-13: About, Inquire (native form with sending / sent / error button states), Inquiry sent, Journal list and post (CMS, category · date · read time, more stories), Privacy, Terms, 404 (film-leader countdown) and How to edit pages. Every "Ask about your date" button and the header and footer links now point to the right pages.
+- 2026-12-13: Design system page now shows components with their states, form fields, motion rules and Agent prompt tips.
