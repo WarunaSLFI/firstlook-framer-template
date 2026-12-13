@@ -10,9 +10,10 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 
 - **14 pages:** Home, Films, Film detail (CMS), Packages, About, Inquire, Thank-you, Journal, Journal post (CMS), Privacy, Terms, 404, How to edit, Design system
 - **2 CMS collections:** Films and Journal, so it fits Framer's Basic plan
-- **Looping film hero:** a 16:9 video on desktop and its own 9:16 file on phones
+- **Looping film hero:** a muted, film-graded video behind the headline, with a still poster for slow connections and reduced motion
 - **Letterbox showreel player:** black bars slide in, then the reel plays full screen
 - **Light and dark mode:** one toggle, every color has both modes
+- **Gold-foil wordmark:** a soft champagne-gold gradient on the header and footer wordmark in dark mode, plain ink in light mode. It stays editable text.
 - **Inquiry form:** date, venue, guest count and package, ready for real leads
 - **Agent Template:** Framer Agent skills (`/rebrand`, `/add-film`, `/packages`, `/design-system`, `/launch-check`) and a design system page
 
@@ -32,9 +33,10 @@ Full details: [`docs/spec.md`](docs/spec.md).
 
 - **Framer** is where the design, CMS and pages live. Framer canvas designs can't be stored in git, so this repo holds everything around them.
 - **Framer MCP** is used to build and edit the project from the terminal, with visual checks in the Framer editor.
-- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle.
+- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, plus one tiny code override that swaps the hero video for its poster when a visitor prefers reduced motion.
 - **CMS content** is kept as JSON so it can be reviewed and re-imported.
-- **Images and video** are demo content made for this template, with one shared film grade. Buyers replace them with their own films and photos.
+- **Images** are demo content made for this template, with one shared film grade. Buyers replace them with their own films and photos.
+- **Hero video:** a free stock clip from [Mixkit](https://mixkit.co/) under the [Mixkit Stock Video Free License](https://mixkit.co/license/) (clips 40627, 5206 and 5217), cut together and graded to match the stills.
 
 ## Repo layout
 

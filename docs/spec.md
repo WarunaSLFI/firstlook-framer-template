@@ -20,7 +20,7 @@ Status: **in planning, nothing built yet.** This spec describes what the templat
 "First look" is the wedding moment when the couple first sees each other, and it is also a film word.
 
 **Key features:**
-1. A looping film hero, with a separate 9:16 video file on phone.
+1. A looping, muted film hero (one 16:9 clip, cropped on phone) with a poster image fallback.
 2. A full-screen **showreel player** with letterbox bars.
 3. Packages, process, FAQ and an **inquiry form with a wedding date and budget choices**.
 4. A **light/dark toggle**.

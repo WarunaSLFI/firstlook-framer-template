@@ -12,3 +12,6 @@
 - 2026-12-13: About, Inquire (native form with sending / sent / error button states), Inquiry sent, Journal list and post (CMS, category · date · read time, more stories), Privacy, Terms, 404 (film-leader countdown) and How to edit pages. Every "Ask about your date" button and the header and footer links now point to the right pages.
 - 2026-12-13: Design system page now shows components with their states, form fields, motion rules and Agent prompt tips.
 - 2026-12-13: Calmer typography: two fonts only (Instrument Serif headings, Instrument Sans for everything else), smaller headings, more space between sections, softer bone text colours, fewer small labels and one italic word per page. Film Wall captions use Instrument Sans.
+- 2026-12-13: Video hero on Home: a muted, looping, film-graded clip (Mixkit free license, 3.8 MB, 1080p) behind the headline, with a still poster. A small code override (components/ReducedMotion.tsx) hides the video for visitors who prefer reduced motion.
+- 2026-12-13: Gold-foil wordmark in the header and footer (three Foil colour tokens; plain ink in light mode).
+- 2026-12-13: Same calm spacing on every page: about 240px between sections on desktop, 176 on tablet, 136 on phone.
