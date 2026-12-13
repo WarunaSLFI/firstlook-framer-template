@@ -40,7 +40,7 @@ Full details: [`docs/spec.md`](docs/spec.md).
 - **Images** are demo content made for this template, with one shared film grade. Buyers replace them with their own films and photos.
 - **Demo photos and films:** the six demo couples, their stills, film clips and social clips are made for this template. Replace them with your own work (Films collection: Cover, Gallery, Preview Video, Film URL).
 - **Vows audio:** the demo Vows, Toast and Ambience clips are short placeholders made for this template (no voices). Replace them with your own couple's audio.
-- **Video tips:** H.264 MP4 with fast start, under 5 MB each. Hover previews are 5 second muted loops; social clips are 9:16.
+- **Video tips:** H.264 MP4 with fast start. Keep hover previews (5 second muted loops) and 9:16 social clips under 5 MB; the hero and the lightbox films can be larger (about 10–14 MB) so the grain stays crisp. Use the film's first frame as the hero poster.
 
 ## Edit once: studio details
 
