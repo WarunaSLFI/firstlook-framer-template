@@ -37,3 +37,4 @@
 - 2026-12-13: Smoother loading. Photos and videos no longer fade in from transparent (no washed-out cards in light mode), the saved theme applies before the first paint (no light/dark flash), every clip's poster is its first frame, and the serif heading reveal no longer clips accents.
 - 2026-12-13: Photo hero. The Home hero is now a full-screen photo with a slow Ken Burns drift and its own tablet and phone crops. The hero video and Pause film control are gone; Watch the film opens the cinema lightbox. New share image.
 - 2026-12-13: Hero tidy-up. Removed the red recording dot, and the scroll hint now reads "Scroll to see the films" and jumps to Recent films (also shown on phone).
+- 2026-12-13: Film strip hero. The Home hero is now a row of vertical films (4 / 3 / 2 by screen size) with first-frame posters, staggered starts, lazy loading and pause off screen (new VideoStrip component). Two social clips replaced with real footage. New Licenses page in the footer.
