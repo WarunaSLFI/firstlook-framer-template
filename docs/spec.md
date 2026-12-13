@@ -313,6 +313,7 @@ All components are named by purpose, and each has variants for hover, active and
 | **CTA Band** | Dark band with letterbox bars, a big line and a button (in the layout). |
 | **Ticker** | Native Ticker effect with text items. |
 | **Theme Toggle** | Sun/moon icon button (4px radius). ⚠️ A manual toggle **needs a small code component**: native light/dark color styles follow the device setting, and a click-to-switch override isn't native. This is the one planned exception to "no code" (open question #3). |
+| **Film Wall** | Code component (components/FilmWall.tsx). A truly curved 3D wall of film stills: drag or swipe to look around, slow drift, soft edge fades. You can edit the stills (image, caption, link), size, gap, curve, tilt, drift speed and corner radius. Holds still for reduce-motion and works in light/dark and on phone. Used on /films. |
 | **Showreel Player** | Opens as a native **Overlay**. Variants: Closed → Opening (letterbox bars slide in from top and bottom) → Playing (native Video with controls, sound on, 16:9 centered, 6px radius) → Closing. ✕ button top-right. |
 | **Form fields** | Input, Select, Textarea, Date, Radio chips, Checkbox: Default / Focus / Error. |
 | **Meta Grid** | A cell grid with hairlines for film details. |
