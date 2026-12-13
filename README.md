@@ -26,7 +26,7 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 | Look | Dark, warm, filmic. One champagne accent. Real-looking wedding imagery with film grain. |
 | Type | Instrument Serif (headings), Instrument Sans (everything else) |
 | Corners | 4px on buttons, inputs and chips, 6px on cards. No pill shapes. |
-| Motion | Framer's built-in effects first: appear, scroll, hover, overlay, ticker, carousel |
+| Motion | Framer's built-in effects first (appear with stagger, page transition, scroll, hover, overlay, carousel), plus small code pieces for smooth scroll, image reveal and parallax, masked heading lines and the hero Pause film control. All of it switches off for visitors who prefer reduced motion. |
 | Breakpoints | Desktop 1200+, tablet 810–1199, phone up to 809 |
 
 Full details: [`docs/spec.md`](docs/spec.md).

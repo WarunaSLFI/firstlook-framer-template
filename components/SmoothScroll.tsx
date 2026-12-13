@@ -1,0 +1,63 @@
+import { useEffect } from "react"
+import { addPropertyControls, ControlType, RenderTarget } from "framer"
+// @ts-ignore URL import is resolved by Framer at runtime
+import Lenis from "https://esm.sh/lenis@1.3.4"
+
+/**
+ * Smooth Scroll (Lenis). Drop one instance on the layout template.
+ * Off when the visitor prefers reduced motion, paused while an overlay or modal is open,
+ * and native scrolling stays on touch devices.
+ * @framerSupportedLayoutWidth fixed
+ * @framerSupportedLayoutHeight fixed
+ */
+export default function SmoothScroll({ smoothness }) {
+    useEffect(() => {
+        if (typeof window === "undefined" || RenderTarget.current() === RenderTarget.canvas) return
+        const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+        if (mq.matches) return
+
+        const style = document.createElement("style")
+        style.textContent =
+            "html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}"
+        document.head.appendChild(style)
+
+        const lenis = new Lenis({ lerp: smoothness, smoothWheel: true, syncTouch: false })
+        let raf = 0
+        const loop = (t: number) => {
+            lenis.raf(t)
+            raf = requestAnimationFrame(loop)
+        }
+        raf = requestAnimationFrame(loop)
+
+        // Pause while a Framer overlay (lightbox, menu, modal) is open.
+        const isModalOpen = () => {
+            const overlay = document.getElementById("overlay")
+            if (overlay && overlay.childElementCount > 0) return true
+            if (document.querySelector('[aria-modal="true"], dialog[open]')) return true
+            const o = (document.body.style.overflow || "") + (document.documentElement.style.overflow || "")
+            return o.includes("hidden") && !document.documentElement.classList.contains("lenis-stopped")
+        }
+        const sync = () => (isModalOpen() ? lenis.stop() : lenis.start())
+        const mo = new MutationObserver(sync)
+        mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "aria-modal", "open"] })
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style"] })
+
+        const onMq = () => mq.matches && lenis.destroy()
+        mq.addEventListener("change", onMq)
+        return () => {
+            cancelAnimationFrame(raf)
+            mo.disconnect()
+            mq.removeEventListener("change", onMq)
+            lenis.destroy()
+            style.remove()
+        }
+    }, [smoothness])
+
+    return <div aria-hidden="true" style={{ width: 1, height: 1, pointerEvents: "none" }} />
+}
+
+SmoothScroll.defaultProps = { smoothness: 0.09 }
+
+addPropertyControls(SmoothScroll, {
+    smoothness: { type: ControlType.Number, title: "Smoothness", min: 0.04, max: 0.2, step: 0.01, defaultValue: 0.09, description: "Lower is smoother. 0.08–0.1 feels cinematic." },
+})

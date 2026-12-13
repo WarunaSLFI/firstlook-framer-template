@@ -23,5 +23,6 @@ Check the page (or the whole site) and reply with a short list: OK or Fix, with 
 - **Calm Home:** about 8 blocks: Hero, short statement, film rows, one cream band (vows + one quote), reels strip, quiet packages teaser (one line per package, link to /packages), closing CTA, footer. No stat counters, tickers or marquees on Home. The process steps and FAQ live on /packages.
 - **One ask:** on Home, "Ask about your date" appears only in the nav, the hero and the closing CTA.
 - **Quotes:** each couple quote is used in one place only across the site (film rows and film pages show the film's own CMS quote).
-- **Accessibility:** a hidden duplicate label used for a hover roll has aria-hidden on.
+- **Accessibility:** buttons use the 1px sliding underline on hover (no rolling label copies). Any decorative duplicate text has aria-hidden on.
+- **Easing:** every transition uses cubic-bezier(0.22, 1, 0.36, 1); curtains, the menu and overlays use cubic-bezier(0.76, 0, 0.24, 1). No springs or bounce, except the cursor follow.
 - **Studio details:** studio name, email and city come from the Studio Name, Studio Email and Studio City components, never typed again in the header, footer, hero, CTA band or inquire page.

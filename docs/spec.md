@@ -230,15 +230,15 @@ A CMS detail page counts as one page, not one per item. We should still verify t
 
 | Style | Dark | Light | Use |
 |---|---|---|---|
-| Color/Background | #0B0A09 | #F6F1E9 | Page |
+| Color/Background | #0E0E0D | #F6F1E9 | Page |
 | Color/Surface | #141210 | #EFE8DC | Cards, inputs |
 | Color/Surface-2 | #1C1A17 | #E6DDCF | Hover, table header |
 | Color/Text | #F3EEE6 | #161412 | Headings + body |
 | Color/Text-muted | #9A938A | #6B645B | Meta, labels |
 | Color/Line | #F3EEE6 @ 14% | #161412 @ 14% | Hairlines, card borders |
 | Color/Line-strong | #F3EEE6 @ 32% | #161412 @ 32% | Inputs, active borders |
-| Color/Accent | #C9A46A | #9C7A43 | Primary button, highlights, ticks |
-| Color/On-accent | #0B0A09 | #FFFFFF | Text on accent |
+| Color/Accent | #C6B299 | #9C7A43 | Primary button, highlights, ticks |
+| Color/On-accent | #0E0E0D | #FFFFFF | Text on accent |
 | Color/Rec | #E5412D | #D23A27 | REC dot only |
 | Color/Overlay | #0B0A09 @ 60% | #0B0A09 @ 45% | Video shade, scroll header |
 
@@ -297,7 +297,7 @@ All components are named by purpose, and each has variants for hover, active and
 | **Header** | Desktop-Transparent (over the hero) · Desktop-Solid (on scroll: Overlay bg + 16px blur + bottom hairline) · Tablet · Phone-Closed · Phone-Open. Left: wordmark. Center: 4 numbered links. Right: theme toggle + "Ask about your date". |
 | **Mobile menu** | A full-screen overlay. Links at 40px Instrument Serif with mono numbers, then email, socials and CTA at the bottom. Slides down in 0.4s. Closes with ✕. |
 | **Footer** | CTA band + 4 cols (**Studio**: city, "Travels worldwide" · **Explore**: page links · **Social**: Instagram, Vimeo, YouTube, TikTok · **Newsletter**: email input + button, native form) + a giant "Hollis & Wren" wordmark (Display, fits the width) + bottom bar (© 2026 · Privacy · Terms · "Fictional studio, demo content" · Back to top ↑). |
-| **Button** | Primary (accent fill) · Secondary (1px line) · Ghost (text + arrow) · each with Default / Hover / Pressed / Disabled. 4px radius. Padding 14×22. Hover: the label rolls up and the arrow nudges 4px. |
+| **Button** | Primary (accent fill) · Secondary (1px line) · Ghost (text + arrow) · each with Default / Hover / Pressed / Disabled. 4px radius. Padding 14×22. Hover: a 1px underline slides in under the label (250ms). |
 | **Link/Arrow** | Text + "→". Hover underlines and moves the arrow. |
 | **Label/Rec** | Red dot (blinks via a loop effect) + mono timecode. |
 | **Chip** | Filter + form chips: Default / Selected / Hover. 4px radius, 1px border. |
@@ -329,7 +329,7 @@ All components are named by purpose, and each has variants for hover, active and
 | Header | **Scroll variant**: Transparent → Solid after 80px | 0.3s |
 | Process | **Scroll** trigger switches the Step active variant + counter | |
 | Film cards | **Hover variant**: video opacity 0→1, scale 1.02 | 0.4s |
-| Buttons | Hover variant: label roll + arrow | 0.25s |
+| Buttons | Hover variant: 1px sliding underline | 0.25s |
 | Venues | Native **Ticker** | Slow, pauses on hover |
 | Reels row (tablet/phone) | Native **Carousel** (Dec 3, 2026 feature) | Snap, swipe |
 | Page change | Native page **transition**: fade 0.3s | |
