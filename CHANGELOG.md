@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-14 · Final fixes
+
+- Pause motion shows a pause icon while motion runs and a play icon when paused, with matching "Pause motion" / "Play motion" labels.
+- The story lightbox has a "Read the full story" link when opened from Home or a film card.
+- Film Wall images no longer repeat their caption as alt text.
+- Copy pass: package wording ("4–5 min highlight film", "Ceremony and speech films"), deposit, travel and delivery lines match across cards, FAQ, terms and thank-you page.
+- Story pages: no generic gear row; music credits only show when a film link is set. Story texts now describe the photos shown.
+- The Sintra journal post is a photo story with a link to its story page; journal posts show a "Fictional demo" label and new read times.
+- Demo enquiry form shows a small "Demo form" note; the privacy sample lists the fields the form asks for.
+- One date style everywhere (19 September 2026).
+- Phone header has more room between the wordmark and the theme switch; the hero scroll line has stronger contrast.
+- Navigation and footer say "Enquire"; Components page has a proper H1.
+
 ## 2026-12-14 · Final sweep
 
 - Copy proofread in UK English: "enquiry" and "Licences" throughout, hyphenated "60-second teaser" and "30-minute call", curly apostrophes everywhere, small numbers written as words in sentences.

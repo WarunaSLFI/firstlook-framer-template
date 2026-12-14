@@ -230,7 +230,7 @@ export default function FilmWall(props: Props) {
                                 <img
                                     src={img.src}
                                     srcSet={img.srcSet}
-                                    alt={img.alt || still?.caption || ""}
+                                    alt={showCaptions && still?.caption && still?.link ? "" : img.alt || still?.caption || ""}
                                     draggable={false}
                                     loading="lazy"
                                     style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", pointerEvents: "none" }}

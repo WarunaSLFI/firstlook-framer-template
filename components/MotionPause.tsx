@@ -3,8 +3,9 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
 // Site-wide "Pause motion" switch. It remembers the choice for this visit (sessionStorage),
 // sets html[data-firstlook-motion="paused"] and tells PhotoStrip, FilmPreview, FilmWall and the
-// small looping hints to hold still. Visitors who prefer reduced motion already get a still site,
-// so for them the button shows as pressed and does nothing.
+// small looping hints to hold still. While motion runs it shows a pause icon and "Pause motion";
+// when paused it shows a play icon and "Play motion". Visitors who prefer reduced motion already
+// get a still site, so for them it shows the play icon and does nothing.
 const KEY = "firstlook-motion"
 const EVENT = "firstlook-motion"
 const STYLE_ID = "firstlook-motion-style"
@@ -32,6 +33,7 @@ function apply(paused: boolean) {
 
 interface Props {
     label: string
+    playLabel: string
     iconColor: string
     borderColor: string
     hoverColor: string
@@ -45,7 +47,7 @@ interface Props {
  * @framerSupportedLayoutHeight fixed
  */
 export default function MotionPause(props: Props) {
-    const { label, iconColor, borderColor, hoverColor, size, showText, style } = props
+    const { label, playLabel, iconColor, borderColor, hoverColor, size, showText, style } = props
     const [paused, setPaused] = useState(false)
     const [reduce, setReduce] = useState(false)
     const [hover, setHover] = useState(false)
@@ -80,8 +82,9 @@ export default function MotionPause(props: Props) {
         apply(next)
     }
 
-    const pressed = paused || reduce
-    const tip = reduce ? "Motion is off (your device prefers reduced motion)" : paused ? "Motion paused. Press to play again" : label
+    // Running: pause icon + "Pause motion". Paused (or reduced motion): play icon + "Play motion".
+    const stopped = paused || reduce
+    const current = reduce ? "Motion is off on this device" : paused ? playLabel : label
 
     return (
         <button
@@ -89,10 +92,9 @@ export default function MotionPause(props: Props) {
             onClick={toggle}
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
-            aria-pressed={pressed}
             aria-disabled={reduce || undefined}
-            aria-label={label}
-            title={tip}
+            aria-label={current}
+            title={current}
             style={{
                 ...style,
                 width: "100%",
@@ -118,15 +120,16 @@ export default function MotionPause(props: Props) {
             }}
         >
             <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                {pressed ? <path d="M8 5.5v13l10.5-6.5L8 5.5Z" /> : <path d="M9 5.5v13M15 5.5v13" />}
+                {stopped ? <path d="M8 5.5v13l10.5-6.5L8 5.5Z" /> : <path d="M9 5.5v13M15 5.5v13" />}
             </svg>
-            {showText ? <span>{label}</span> : null}
+            {showText ? <span>{current}</span> : null}
         </button>
     )
 }
 
 MotionPause.defaultProps = {
     label: "Pause motion",
+    playLabel: "Play motion",
     iconColor: "rgb(243, 238, 230)",
     borderColor: "rgba(243, 238, 230, 0.32)",
     hoverColor: "rgb(243, 238, 230)",
@@ -135,7 +138,8 @@ MotionPause.defaultProps = {
 }
 
 addPropertyControls(MotionPause, {
-    label: { type: ControlType.String, title: "Label", defaultValue: "Pause motion" },
+    label: { type: ControlType.String, title: "Pause label", defaultValue: "Pause motion" },
+    playLabel: { type: ControlType.String, title: "Play label", defaultValue: "Play motion" },
     iconColor: { type: ControlType.Color, title: "Icon", defaultValue: "rgb(243, 238, 230)" },
     borderColor: { type: ControlType.Color, title: "Border", defaultValue: "rgba(243, 238, 230, 0.32)" },
     hoverColor: { type: ControlType.Color, title: "Hover", defaultValue: "rgb(243, 238, 230)" },

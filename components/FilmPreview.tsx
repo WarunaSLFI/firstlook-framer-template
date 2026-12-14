@@ -11,12 +11,13 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  *   One photo only: a slow zoom. Reduced motion: photo 1, still.
  * - Mode "Trigger": draws nothing, only opens the story (put it over a button or link).
  * Click opens the Story lightbox (add one Cinema Lightbox to the page or layout).
+ * The lightbox links to the full story: the Story link, or the link around the card.
  * @framerSupportedLayoutWidth fixed
  * @framerSupportedLayoutHeight fixed
  */
 
 type Img = { src?: string; srcSet?: string; alt?: string }
-export type Story = { id: string; title: string; photos: Img[]; el: HTMLElement }
+export type Story = { id: string; title: string; photos: Img[]; el: HTMLElement; href?: string }
 
 declare global {
     interface Window {
@@ -87,7 +88,7 @@ function cardOf(el: HTMLElement, group: string) {
 }
 
 export default function FilmPreview(props) {
-    const { photo1, photo2, photo3, photo4, focus, mode, title, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style } = props
+    const { photo1, photo2, photo3, photo4, focus, mode, title, storyLink, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style } = props
     const photos: Img[] = [photo1, photo2, photo3, photo4].filter((p) => p && p.src)
     const n = photos.length
     const loopMode = mode === "loop"
@@ -156,11 +157,11 @@ export default function FilmPreview(props) {
         const el = ref.current
         if (!el || isCanvas || !opens) return
         window.__flFilms = window.__flFilms || new Map()
-        window.__flFilms.set(id, { id, title: title || "", photos: photos.map((p) => ({ src: p.src, srcSet: p.srcSet, alt: p.alt })), el })
+        window.__flFilms.set(id, { id, title: title || "", photos: photos.map((p) => ({ src: p.src, srcSet: p.srcSet, alt: p.alt })), el, href: storyLink || undefined })
         return () => {
             window.__flFilms?.delete(id)
         }
-    }, [id, title, opens, isCanvas, photos.map((p) => p.src).join("|")])
+    }, [id, title, storyLink, opens, isCanvas, photos.map((p) => p.src).join("|")])
 
     // Crossfade loop.
     const hHold = loopMode ? hold : Math.min(hold, 1.6)
@@ -402,6 +403,7 @@ addPropertyControls(FilmPreview, {
     focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50 },
     mode: { type: ControlType.Enum, title: "Mode", options: ["hover", "loop", "trigger"], optionTitles: ["Hover", "Loop", "Trigger"], displaySegmentedControl: true, defaultValue: "hover" },
     title: { type: ControlType.String, title: "Title" },
+    storyLink: { type: ControlType.Link, title: "Story link", description: "The full story page. The lightbox shows a “Read the full story” link to it. Cards inside a link use that link automatically." },
     openOnClick: { type: ControlType.Boolean, title: "Open story", defaultValue: true },
     label: { type: ControlType.String, title: "Cursor label", defaultValue: "View" },
     group: { type: ControlType.String, title: "Dim group", defaultValue: "films", description: "Cards with the same group dim each other." },

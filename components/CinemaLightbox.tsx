@@ -13,7 +13,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  */
 
 type Img = { src?: string; srcSet?: string; alt?: string }
-type Story = { id: string; title: string; photos: Img[]; el: HTMLElement }
+type Story = { id: string; title: string; photos: Img[]; el: HTMLElement; href?: string }
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)"
 const CURTAIN = "cubic-bezier(0.76, 0, 0.24, 1)"
 const FADE_EASE = "cubic-bezier(0.45, 0, 0.55, 1)"
@@ -30,7 +30,7 @@ function storiesInOrder(): Story[] {
     })
 }
 
-export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineColor, closeLabel, prevLabel, nextLabel, bottomSpace, hold, fade, zoom, gap, autoplay }) {
+export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineColor, closeLabel, prevLabel, nextLabel, storyLabel, bottomSpace, hold, fade, zoom, gap, autoplay }) {
     const [list, setList] = React.useState<Story[]>([])
     const [story, setStory] = React.useState(-1)
     const [photo, setPhoto] = React.useState(0)
@@ -192,6 +192,16 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
 
     const cur = list[story]
     const label: React.CSSProperties = { fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif', fontSize: 12, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1 }
+    // Link to the full story page: the Story link set on the preview, or the link around the card.
+    // Hidden when the visitor is already on that page.
+    let storyHref: string | null = null
+    try {
+        const raw = cur.href || cur.el.closest("a[href]")?.getAttribute("href") || ""
+        if (raw) {
+            const u = new URL(raw, window.location.href)
+            if (u.pathname.replace(/\/$/, "") !== window.location.pathname.replace(/\/$/, "")) storyHref = u.pathname + u.search + u.hash
+        }
+    } catch {}
     const btn: React.CSSProperties = { ...label, background: "none", border: "none", color: textColor, cursor: "pointer", padding: "12px 0", minHeight: 44, minWidth: 44, position: "relative", whiteSpace: "nowrap" }
     const slides: { key: string; img: Img; active: boolean }[] = []
     if (prevKey) {
@@ -218,7 +228,14 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
         >
             <style>{"@keyframes slbKb{from{transform:scale(1)}to{transform:scale(var(--slb-z))}}.slb-short{display:none}@media (max-width:600px){.slb-long{display:none}.slb-short{display:inline}}"}</style>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
-                <span style={{ ...label, color: mutedColor, lineHeight: 1.5 }}>{cur.title}</span>
+                <span style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", minWidth: 0 }}>
+                    <span style={{ ...label, color: mutedColor, lineHeight: 1.5 }}>{cur.title}</span>
+                    {storyHref ? (
+                        <a href={storyHref} onClick={() => hidePage(false)} style={{ ...btn, textDecoration: "underline", textUnderlineOffset: 4, display: "inline-flex", alignItems: "center" }}>
+                            {storyLabel || "Read the full story"} →
+                        </a>
+                    ) : null}
+                </span>
                 <button ref={closeBtn} type="button" onClick={close} style={btn}>{closeLabel}</button>
             </div>
             <div ref={stage} style={{ flex: phone ? "0 0 auto" : "1 1 auto", display: "flex", alignItems: "center", justifyContent: "center", minHeight: 0, margin: `${gap}px 0`, overflow: "hidden" }}>
@@ -268,7 +285,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
 
 CinemaLightbox.defaultProps = {
     backdrop: "rgba(0,0,0,0.96)", textColor: "#F2EEE7", mutedColor: "rgba(242,238,231,0.6)", lineColor: "rgba(242,238,231,0.14)",
-    closeLabel: "Close", prevLabel: "Previous", nextLabel: "Next", bottomSpace: 92, hold: 4.5, fade: 1.2, zoom: 1.05, gap: 24, autoplay: false,
+    closeLabel: "Close", prevLabel: "Previous", nextLabel: "Next", storyLabel: "Read the full story", bottomSpace: 92, hold: 4.5, fade: 1.2, zoom: 1.05, gap: 24, autoplay: false,
 }
 
 addPropertyControls(CinemaLightbox, {
@@ -279,6 +296,7 @@ addPropertyControls(CinemaLightbox, {
     closeLabel: { type: ControlType.String, title: "Close", defaultValue: "Close" },
     prevLabel: { type: ControlType.String, title: "Previous", defaultValue: "Previous" },
     nextLabel: { type: ControlType.String, title: "Next", defaultValue: "Next" },
+    storyLabel: { type: ControlType.String, title: "Story link", defaultValue: "Read the full story" },
     autoplay: { type: ControlType.Boolean, title: "Autoplay", defaultValue: false, description: "Off: visitors step through photos themselves." },
     hold: { type: ControlType.Number, title: "Hold", min: 2, max: 12, step: 0.5, unit: "s", defaultValue: 4.5 },
     fade: { type: ControlType.Number, title: "Fade", min: 0.3, max: 3, step: 0.1, unit: "s", defaultValue: 1.2 },
