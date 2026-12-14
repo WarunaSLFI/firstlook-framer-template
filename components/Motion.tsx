@@ -93,10 +93,11 @@ export function imageDrift(Component: any): ComponentType<any> {
     }
 }
 
-// 3. Masked line reveal for serif headings.
-// Each word rises out of its own mask; words on one line move together,
-// and each new line starts 80ms after the one above.
-const LINES_CSS = `@media ${MOTION_OK}{.fl-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .2em;margin:-.14em -.04em -.2em}.fl-word{display:inline-block;transform:translateY(108%);transition:transform 1000ms ${EASE_OUT}}.fl-in .fl-word{transform:none}}`
+// 3. Masked line reveal for serif headings (not the hero headline, so it paints at once).
+// Each line rises 14px and fades in inside its mask over 700ms, once, when it scrolls into view;
+// each new line starts 80ms after the one above. Pause motion shows the heading in place.
+const PAUSED = 'html[data-firstlook-motion="paused"]'
+const LINES_CSS = `@media ${MOTION_OK}{.fl-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .2em;margin:-.14em -.04em -.2em}.fl-word{display:inline-block;transform:translateY(14px);opacity:0;transition:transform 700ms ${EASE_OUT},opacity 700ms ${EASE_OUT}}.fl-in .fl-word{transform:none;opacity:1}${PAUSED} .fl-word{transform:none;opacity:1;transition:none}}`
 
 export function maskedLines(Component: any): ComponentType<any> {
     return (props: any) => {
@@ -143,6 +144,119 @@ export function maskedLines(Component: any): ComponentType<any> {
         return (
             <>
                 <style>{css}</style>
+                <Component {...withMark(props, mark)} />
+            </>
+        )
+    }
+}
+
+
+// 4. Photo-only hover zoom: put on the frame that clips a card's photo.
+// While the pointer is over the card (the nearest link around the frame), the photo inside
+// scales 1.00 to 1.04 over 800ms. The frame, title and buttons never move.
+// storyZoom also shows a cream "View story" label that follows the pointer (desktop only).
+// Off on touch screens; reduced motion and Pause motion keep the photo still (the label still shows).
+const CURSOR_LABEL_CSS = "position:absolute;left:0;top:0;z-index:5;pointer-events:none;padding:7px 12px;border-radius:4px;background:#F3EFE8;color:#24201C;font:500 12px/1.4 'Instrument Sans','Instrument Sans Placeholder',sans-serif;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity 250ms " + EASE_OUT
+
+function makeZoom(Component: any, label: string): ComponentType<any> {
+    return (props: any) => {
+        const mark = useMarker("fl-zoom-")
+        useEffect(() => {
+            if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return
+            const offs: Array<() => void> = []
+            all(mark).forEach((frame) => {
+                const card = (frame.closest("a") as HTMLElement) || frame
+                let tag: HTMLDivElement | null = null
+                if (label) {
+                    tag = document.createElement("div")
+                    tag.setAttribute("aria-hidden", "true")
+                    tag.style.cssText = CURSOR_LABEL_CSS
+                    tag.textContent = label
+                    frame.appendChild(tag)
+                    frame.style.cursor = "none"
+                }
+                const still = () => !motionOk() || document.documentElement.getAttribute("data-firstlook-motion") === "paused"
+                const on = () => {
+                    if (!still()) frame.classList.add("fl-zoomed")
+                    if (tag) tag.style.opacity = "1"
+                }
+                const off = () => {
+                    frame.classList.remove("fl-zoomed")
+                    if (tag) tag.style.opacity = "0"
+                }
+                const move = (e: MouseEvent) => {
+                    if (!tag) return
+                    const r = frame.getBoundingClientRect()
+                    tag.style.transform = `translate3d(${e.clientX - r.left + 14}px, ${e.clientY - r.top + 18}px, 0)`
+                }
+                card.addEventListener("mouseenter", on)
+                card.addEventListener("mouseleave", off)
+                frame.addEventListener("mousemove", move)
+                offs.push(() => {
+                    card.removeEventListener("mouseenter", on)
+                    card.removeEventListener("mouseleave", off)
+                    frame.removeEventListener("mousemove", move)
+                    tag?.remove()
+                })
+            })
+            return () => offs.forEach((o) => o())
+        }, [mark])
+        const css = `.${mark}{overflow:hidden}@media ${MOTION_OK}{.${mark} img:not([data-fl-film] img){transform:scale(1);transition:transform 800ms ${EASE_OUT}}.${mark}.fl-zoomed img:not([data-fl-film] img){transform:scale(1.04)}}`
+        return (
+            <>
+                <style>{css}</style>
+                <Component {...withMark(props, mark)} />
+            </>
+        )
+    }
+}
+
+export function hoverZoom(Component: any): ComponentType<any> {
+    return makeZoom(Component, "")
+}
+
+export function storyZoom(Component: any): ComponentType<any> {
+    return makeZoom(Component, "View story")
+}
+
+// 5. Touch only: hide this layer where a mouse can hover (the cursor label does the job there).
+export function touchOnly(Component: any): ComponentType<any> {
+    return (props: any) => {
+        const mark = useMarker("fl-touch-")
+        return (
+            <>
+                <style>{`@media (hover: hover) and (pointer: fine){.${mark}{display:none!important}}`}</style>
+                <Component {...withMark(props, mark)} />
+            </>
+        )
+    }
+}
+
+// 6. Fonts first: put on the hero headline. It stays hidden only until its own serif font has
+// loaded, then shows at once, with no movement. A CSS timer shows it after 1.2s at the latest,
+// even before the page script runs. The fallback font wraps the headline differently, so showing
+// it earlier would make the hero jump when the font swaps in. Pause motion shows it at once.
+export function fontsFirst(Component: any): ComponentType<any> {
+    return (props: any) => {
+        const mark = useMarker("fl-font-")
+        useEffect(() => {
+            let done = false
+            const show = () => {
+                if (done) return
+                done = true
+                all(mark).forEach((el) => el.classList.add("fl-font-ok"))
+            }
+            const timer = setTimeout(show, 1200)
+            const fonts = (document as any).fonts
+            if (!fonts) show()
+            else
+                Promise.all([fonts.load('400 1em "Instrument Serif"'), fonts.load('italic 400 1em "Instrument Serif"')])
+                    .then(show, show)
+            return () => clearTimeout(timer)
+        }, [mark])
+        return (
+            <>
+                <style>{`@keyframes flFontShow{to{visibility:visible}}.${mark}:not(.fl-font-ok){visibility:hidden;animation:flFontShow 0s linear 1.2s forwards}html[data-firstlook-motion] .${mark}{visibility:visible}`}</style>
                 <Component {...withMark(props, mark)} />
             </>
         )

@@ -11,7 +11,7 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 - **14 pages:** Home, Films, Film detail (CMS), Packages, About, Inquire, Thank-you, Journal, Journal post (CMS), Privacy, Terms, 404, How to edit, Design system
 - **2 CMS collections:** Films and Journal, so it fits Framer's Basic plan
 - **Photo strip hero:** tall photo panels side by side (4 on desktop, 2 on tablet and phone), each slowly crossfading through 3 photos with a gentle zoom, staggered so they never change together; the first photo only for reduced motion. View the story opens the story lightbox.
-- **Photo stories:** each wedding is four photos that crossfade on the story page and on card hover, with an optional click-to-load Vimeo or YouTube film when you add a link
+- **Photo stories:** each wedding is four photos that crossfade on the story page (cards zoom their cover gently on hover), with an optional click-to-load Vimeo or YouTube film when you add a link
 - **Light and dark mode:** one toggle, every color has both modes
 - **Wordmark:** HOLLIS & WREN in Italiana caps with its swash ampersand, soft champagne foil in dark mode and warm ink in light mode, with a CINEMATIC WEDDING FILMS line in the footer. It stays live text, so you just type your own studio name.
 - **Film rows:** big full-width stills with the couple's names, venue, a short quote and "View the story". The Films page switches to a grid on phones.
@@ -26,7 +26,7 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 | Look | Dark, warm, filmic. One champagne accent. Real-looking wedding imagery with film grain. |
 | Type | Instrument Serif (headings), Instrument Sans (everything else) |
 | Corners | 4px on buttons, inputs and chips, 6px on cards. No pill shapes. |
-| Motion | Framer's built-in effects first (appear with stagger, page transition, scroll, hover, overlay, carousel), plus small code pieces for smooth scroll, image reveal and parallax, masked heading lines and the hero film strip. All of it switches off for visitors who prefer reduced motion. |
+| Motion | Framer's built-in effects first (appear with stagger, page transition, scroll, hover, overlay, carousel), plus small code pieces for smooth scroll, image reveal and parallax, masked heading lines, a photo-only card zoom, a reading line on story and journal pages and the hero photo strip. All of it switches off for visitors who prefer reduced motion. |
 | Breakpoints | Desktop 1200+, tablet 810–1199, phone up to 809 |
 
 Full details: [`docs/spec.md`](docs/spec.md).

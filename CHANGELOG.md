@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-14 · Calm motion
+
+- Section headings rise 14px line by line (0.7s, 80ms per line, once). The hero headline shows at once.
+- Story and journal cards: only the photo zooms gently (1.00 to 1.04) inside its frame on hover; the card, title and buttons stay put. Story cards show a cream "View story" label instead of the cursor on desktop, and a "View story →" link on touch screens.
+- Story rows no longer crossfade extra photos on hover (Story Preview has a new "Hover photos" switch if you want it back).
+- Pages crossfade in 0.4s.
+- New Reading Line component: a 1px line at the top of story and journal pages that fills as you read.
+- The hero headline waits for its own font (1.2s at most) so the hero never jumps when the font loads.
+- Story row names are now level-2 headings on /films and Home (same look).
+- Reduced motion keeps everything still; Pause motion stops the heading rise and the photo zoom.
+
 ## 2026-12-14 · Pre-launch, part 2
 
 - Footer: Instagram and Vimeo icons (new Social Link component, 20px line icons, accent on hover). They link to placeholders until you add your own; /rebrand and /launch-check remind you.

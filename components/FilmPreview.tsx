@@ -5,7 +5,8 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 /**
  * Story Preview (file name kept as FilmPreview so existing layers stay linked).
  * Up to 4 photos of one wedding, shown with a calm crossfade and a slow zoom.
- * - Mode "Hover": photo 1 stays still; while a mouse hovers the card it crossfades 2 → 3 → 4 → 1.
+ * - Mode "Hover": photo 1 stays still; while a mouse hovers the card it crossfades 2 → 3 → 4 → 1
+ *   (turn "Hover photos" off to keep photo 1 and only show the cursor label, e.g. with a photo zoom).
  *   Touch screens and reduced motion keep photo 1, still.
  * - Mode "Loop": always crossfades with a slow Ken Burns (film page tops, social tiles).
  *   One photo only: a slow zoom. Reduced motion: photo 1, still.
@@ -88,7 +89,7 @@ function cardOf(el: HTMLElement, group: string) {
 }
 
 export default function FilmPreview(props) {
-    const { photo1, photo2, photo3, photo4, focus, mode, title, storyLink, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style } = props
+    const { photo1, photo2, photo3, photo4, focus, mode, hoverPhotos, title, storyLink, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style } = props
     const photos: Img[] = [photo1, photo2, photo3, photo4].filter((p) => p && p.src)
     const n = photos.length
     const loopMode = mode === "loop"
@@ -122,7 +123,7 @@ export default function FilmPreview(props) {
 
     const animate = !reduce && !isCanvas
     const trigger = mode === "trigger"
-    const cycling = !trigger && animate && n > 1 && (loopMode || (canHover && hovering))
+    const cycling = !trigger && animate && n > 1 && (loopMode || (hoverPhotos !== false && canHover && hovering))
 
     // Loop mode: mount photos 2-4 after the page has loaded. Hover mode: on first hover.
     React.useEffect(() => {
@@ -136,7 +137,7 @@ export default function FilmPreview(props) {
             else window.addEventListener("load", go, { once: true })
             return () => window.removeEventListener("load", go)
         }
-        if (hovering) setReady(true)
+        if (hovering && hoverPhotos !== false) setReady(true)
     }, [animate, n, loopMode, hovering, ready])
 
     // Zoom on photo 1 from the start in loop mode.
@@ -381,6 +382,7 @@ export default function FilmPreview(props) {
 
 FilmPreview.defaultProps = {
     mode: "hover",
+    hoverPhotos: true,
     focus: 50,
     label: "View",
     group: "films",
@@ -403,6 +405,7 @@ addPropertyControls(FilmPreview, {
     imageSizes: { type: ControlType.String, title: "Image sizes", placeholder: "auto", description: "How wide the photos show, e.g. 320px. Leave empty to measure automatically." },
     focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50 },
     mode: { type: ControlType.Enum, title: "Mode", options: ["hover", "loop", "trigger"], optionTitles: ["Hover", "Loop", "Trigger"], displaySegmentedControl: true, defaultValue: "hover" },
+    hoverPhotos: { type: ControlType.Boolean, title: "Hover photos", defaultValue: true, description: "Hover mode: crossfade photos 2–4 while hovered. Off: photo 1 stays; only the cursor label shows.", hidden: (p: any) => p.mode !== "hover" },
     title: { type: ControlType.String, title: "Title" },
     storyLink: { type: ControlType.Link, title: "Story link", description: "The full story page. The lightbox shows a “Read the full story” link to it. Cards inside a link use that link automatically." },
     openOnClick: { type: ControlType.Boolean, title: "Open story", defaultValue: true },
