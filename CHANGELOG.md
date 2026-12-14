@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 · Steady hover
+
+- Buttons keep the same size on hover: the arrow nudges inside a fixed slot and the underline slides in. Nothing around a button moves.
+- "All stories", "More questions on packages" and "See packages" links fade on hover instead of sliding.
+
 ## 2026-12-14 · Polish
 
 - Package row icons line up with the first line of text, also when a row wraps.
