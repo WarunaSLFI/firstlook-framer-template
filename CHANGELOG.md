@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 · Final sweep
+
+- Copy proofread in UK English: "enquiry" and "Licences" throughout, hyphenated "60-second teaser" and "30-minute call", curly apostrophes everywhere, small numbers written as words in sentences.
+- Dates on story pages, film cards and the journal now use the UK format (19 September 2026).
+- The About quote now matches on phone and tablet, and the Sofia & Rui story has its own quote.
+- Heading order fixed on the phone Films grid and the thank-you page.
+- How to edit is now a 10-minute quick start (7 steps), followed by 6 optional extras.
+
 ## 2026-12-14 · Last polish
 
 - Phone menu: when closed, the menu panel is removed from the page, so Tab and screen readers never reach hidden links. Esc and Close still return focus to the menu button.
