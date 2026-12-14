@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 · Polish
+
+- Package row icons line up with the first line of text, also when a row wraps.
+- Stronger shade behind the hero text and a soft fill behind "View the story".
+- Site language set to English (United Kingdom).
+- Small copy fixes on Enquire, Home, Privacy and the Maya & Jonah story.
+
 ## 2026-12-14 · Final fixes
 
 - Pause motion shows a pause icon while motion runs and a play icon when paused, with matching "Pause motion" / "Play motion" labels.
