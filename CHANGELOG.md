@@ -5,6 +5,7 @@
 - Package row icons line up with the first line of text, also when a row wraps.
 - Stronger shade behind the hero text and a soft fill behind "View the story".
 - Site language set to English (United Kingdom).
+- On very small phones (under 341px) the header wordmark is a little smaller, so the menu button always fits.
 - Small copy fixes on Enquire, Home, Privacy and the Maya & Jonah story.
 
 ## 2026-12-14 · Final fixes
