@@ -68,15 +68,29 @@ export default function FilmWall(props: Props) {
     const dragging = useRef<{ x: number; last: number; t: number; moved: number } | null>(null)
     const movedRef = useRef(false)
     const [reduced, setReduced] = useState(false)
+    // The wall holds still while keyboard focus is inside it, so a focused link never drifts away.
+    const focused = useRef(false)
     const perspective = ringRadius * 1.25
 
     useEffect(() => {
         if (typeof window === "undefined" || !window.matchMedia) return
         const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
-        const update = () => setReduced(mq.matches)
+        // Also still after "Pause motion" (MotionPause.tsx, kept for the visit).
+        const paused = () => {
+            try {
+                return sessionStorage.getItem("firstlook-motion") === "paused"
+            } catch {
+                return false
+            }
+        }
+        const update = () => setReduced(mq.matches || paused())
         update()
         mq.addEventListener?.("change", update)
-        return () => mq.removeEventListener?.("change", update)
+        window.addEventListener("firstlook-motion", update)
+        return () => {
+            mq.removeEventListener?.("change", update)
+            window.removeEventListener("firstlook-motion", update)
+        }
     }, [])
 
     const layout = () => {
@@ -109,7 +123,7 @@ export default function FilmWall(props: Props) {
                     offset.current += velocity.current * dt
                     velocity.current *= Math.pow(0.04, dt)
                 }
-                if (!reduced) offset.current -= drift * dt
+                if (!reduced && !focused.current) offset.current -= drift * dt
             }
             layout()
             raf = requestAnimationFrame(tick)
@@ -175,6 +189,10 @@ export default function FilmWall(props: Props) {
             onPointerUp={endDrag}
             onPointerCancel={endDrag}
             onKeyDown={onKeyDown}
+            onFocus={() => (focused.current = true)}
+            onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) focused.current = false
+            }}
             style={{
                 position: "relative",
                 width: "100%",

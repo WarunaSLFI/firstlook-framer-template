@@ -52,14 +52,27 @@ export function openCinemaFor(el: HTMLElement | null) {
     return true
 }
 
+// Still when the visitor prefers reduced motion OR pressed "Pause motion" (MotionPause.tsx, kept for the visit).
+function motionPaused() {
+    try {
+        return sessionStorage.getItem("firstlook-motion") === "paused"
+    } catch {
+        return false
+    }
+}
+
 function useReducedMotion() {
     const [reduce, setReduce] = React.useState(false)
     React.useEffect(() => {
         const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
-        const on = () => setReduce(mq.matches)
+        const on = () => setReduce(mq.matches || motionPaused())
         on()
         mq.addEventListener("change", on)
-        return () => mq.removeEventListener("change", on)
+        window.addEventListener("firstlook-motion", on)
+        return () => {
+            mq.removeEventListener("change", on)
+            window.removeEventListener("firstlook-motion", on)
+        }
     }, [])
     return reduce
 }

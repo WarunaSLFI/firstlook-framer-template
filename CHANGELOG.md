@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14 · Final round
+
+- New "Pause motion" button (components/MotionPause.tsx) in the header, and in the phone menu. It stops the hero crossfade, the gentle zooms, the Film Wall drift and the small looping hints across the site, and remembers the choice for the visit. Visitors who prefer reduced motion get a still site as before.
+- Small looping hints (scroll cue, 404 sweep) are now light CSS loops that the pause can freeze (components/AmbientLoops.tsx).
+- The Film Wall holds still while keyboard focus is inside it.
+- FAQ items are real buttons with aria-expanded and aria-controls; Enter and Space both open and close them (components/Accordion.tsx).
+- Footer: new "Signup enabled" switch (off in the demo, with a short note) and "Phone link" switch, so placeholder numbers are not clickable. Studio Email has an "Email link" switch.
+- Packages, How it works and the FAQs now promise the same things (filmmakers, delivery times, gallery, travel). "Show prices" on Package Cards is now called "Show card prices".
+- How to edit explains the new switches and how to connect a newsletter tool.
+
 ## 2026-12-14 · Polish
 
 - Package rows now show one of three states, with matching icons and words: Included, Optional add-on or Where venue allows. Cards, the comparison table and the add-ons use the same wording.
