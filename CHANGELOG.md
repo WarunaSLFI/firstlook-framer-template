@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-14 · Last polish
+
+- Phone menu: when closed, the menu panel is removed from the page, so Tab and screen readers never reach hidden links. Esc and Close still return focus to the menu button.
+- Phone hero: the headline and both buttons fit on a 390×700 screen, with better crops for the couple photos and a slightly stronger shade behind the text.
+- Testimonial cards show the couple's initials in a small 4px square instead of a photo.
+- Packages FAQ trimmed to six questions (payments, custom packages, travel, VAT, moving the date, music). Home keeps four different ones.
+- "Now booking 2027 & 2028" now appears only in the closing call-to-action. Other section openers have their own short lines.
+- "Little moments" carousel: a soft fade on the right edge shows there is more to scroll. The 48px previous/next buttons have labels.
+- Packages intro reads well with prices on or off. How to edit mentions it beside the price switch, and tells you to update the Runtime when you change a Film URL.
+- Licenses page rewritten: fonts, photos and sample sound listed separately.
+
 ## 2026-12-14 · Final round
 
 - New "Pause motion" button (components/MotionPause.tsx) in the header, and in the phone menu. It stops the hero crossfade, the gentle zooms, the Film Wall drift and the small looping hints across the site, and remembers the choice for the visit. Visitors who prefer reduced motion get a still site as before.
