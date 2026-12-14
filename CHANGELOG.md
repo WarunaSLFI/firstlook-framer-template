@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-14 · Pre-launch, part 2
+
+- Footer: Instagram and Vimeo icons (new Social Link component, 20px line icons, accent on hover). They link to placeholders until you add your own; /rebrand and /launch-check remind you.
+- One label style everywhere: 12px, 500, +0.15em, 1.4 line height, also inside the photo wall, audio player, lightbox, story preview tag, Films/Index switch and Pause motion. Photo wall captions use the On Media colour.
+- One muted text colour (#625B52 in light mode), readable on the cream band too.
+- Clear heading scale: 84 / 52 / 30 / 24 (new Heading 4 for press names and card quotes). Story names in lists use Heading 3.
+- Page intros on Packages, Films and Journal use Body Large, like About and Enquire.
+- New Button text style shared by every button, including "Send enquiry" (still 52px tall) and "View the story" on story pages.
+- Form fields and checkboxes use a new Control Border colour with at least 3:1 contrast in both themes.
+- The Feature package card uses the same muted description colour as the other cards.
+- Phone: testimonial and package cards have 24px side padding.
+- Audio player track tabs have a 44px tap area.
+- Journal cards all show category, date and reading time.
+- The enquiry page now lives at /enquire. /inquire forwards there and keeps the package choice.
+
 ## 2026-12-14 · Pre-launch
 
 - Skills: /add-film is now /add-story (four photos, optional film link); new /launch-check; /rebrand, /design-system and /calm-check updated. Rebrand names every component variant.

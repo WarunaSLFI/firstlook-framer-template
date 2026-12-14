@@ -2,8 +2,8 @@ import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
 // Package Prefill: picks the right option in the inquiry form's "Package" select
-// when the visitor arrives from a package button, e.g. /inquire#package-feature
-// (also works with /inquire?package=Feature). Invisible on the live site.
+// when the visitor arrives from a package button, e.g. /enquire#package-feature
+// (also works with /enquire?package=Feature). Invisible on the live site.
 
 /**
  * @framerSupportedLayoutWidth fixed
@@ -41,5 +41,5 @@ PackagePrefill.displayName = "Package Prefill"
 PackagePrefill.defaultProps = { fieldName: "Package" }
 
 addPropertyControls(PackagePrefill, {
-    fieldName: { type: ControlType.String, title: "Field name", defaultValue: "Package", description: "Name of the select in the form. Package buttons link to /inquire#package-<option>." },
+    fieldName: { type: ControlType.String, title: "Field name", defaultValue: "Package", description: "Name of the select in the form. Package buttons link to /enquire#package-<option>." },
 })

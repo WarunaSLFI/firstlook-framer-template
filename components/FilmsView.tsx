@@ -46,7 +46,7 @@ export default function ViewToggle({ filmsLabel, indexLabel, color, activeColor 
                 style={{
                     background: "none", border: "none", padding: "6px 0", cursor: "pointer", position: "relative",
                     color: active ? activeColor : color, fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif',
-                    fontSize: 12, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1,
+                    fontSize: 12, fontWeight: 500, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1.4,
                     transition: `color 250ms ${EASE}`,
                 }}
             >

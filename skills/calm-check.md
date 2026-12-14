@@ -12,8 +12,8 @@ Check the page (or the whole site) and reply with a short list: OK or Fix, with 
 - **Allowed literal colours:** the wordmark's foil gradient (built from the Foil tokens), transparent fills, and the dark gradient shades that sit over images. Everything else is a token.
 - **Labels:** 12px uppercase, +0.15em tracking, and only a few. No section numbers or "(01)" tags. The nav has no numbers.
 - **Italic:** one italic word per page, only in the main heading. The wordmark's swash "&" is Italiana's own glyph, not italic, so do not flag it.
-- **Wordmark:** live text in all caps, Italiana, about +0.15em tracking, champagne foil in dark mode and warm ink in light mode. The footer has the CINEMATIC WEDDING FILMS line under it (Instrument Sans 12px caps, +0.4em). Never an image.
-- **Headings:** H1 84 / H2 52 / H3 30 on desktop, never bigger.
+- **Wordmark:** live text in all caps, Italiana, about +0.15em tracking, champagne foil in dark mode and warm ink in light mode. The footer has the CINEMATIC WEDDING FILMS line under it (Label style). Never an image.
+- **Headings:** H1 84 / H2 52 / H3 30 / H4 24 on desktop (Display 144 only for the big hero words), always through the text styles. Flag any other serif size.
 - **Corners:** buttons 4px, cards 6px, full-bleed images and CTA band 0. No pill shapes on buttons or chips.
 - **Shadows:** only the one overlay shadow, on overlays and menus. Cards are flat.
 - **Colour:** one champagne accent, used sparingly. At most one cream band per page.
@@ -26,6 +26,6 @@ Check the page (or the whole site) and reply with a short list: OK or Fix, with 
 - **Quotes:** each couple quote is used in one place only across the site (film rows and film pages show the film's own CMS quote).
 - **Buttons and links:** hover never moves or resizes the box or pushes neighbours: 1px sliding underline plus an arrow nudge inside the fixed Arrow Slot; text links fade. No rolling label copies. Decorative duplicate text has aria-hidden on.
 - **Easing:** cubic-bezier(0.22, 1, 0.36, 1) everywhere; cubic-bezier(0.76, 0, 0.24, 1) for curtains, the menu and overlays. No bounce.
-- **Studio details:** studio name, email and city come from the Studio Name, Studio Email and Studio City components, never typed again in the header, footer, hero, CTA band or inquire page.
+- **Studio details:** studio name, email and city come from the Studio Name, Studio Email and Studio City components, never typed again in the header, footer, hero, CTA band or Enquire page.
 - **Honest demo:** fictional press, testimonials, availability and stories carry their demo labels until replaced. Labels say "View the story"; never "Watch", "Play" or a runtime unless the story has a Film URL.
-- Allowances: the 01/02/03 numbers in "What happens next" on /inquire are the only numbered list. One quiet Booking Line per page at most. Hover previews dim other cards gently, never bounce.
+- Allowances: the 01/02/03 numbers in "What happens next" on /enquire are the only numbered list. One quiet Booking Line per page at most. Hover previews dim other cards gently, never bounce.

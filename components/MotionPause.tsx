@@ -108,6 +108,8 @@ export default function MotionPause(props: Props) {
                 whiteSpace: "nowrap",
                 fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif',
                 fontSize: 12,
+                fontWeight: 500,
+                lineHeight: 1.4,
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
                 margin: 0,

@@ -141,10 +141,10 @@ export default function VowsPlayer(props) {
 
     const progress = duration ? time / duration : 0
     const t = tick / 60
-    const labelFont: React.CSSProperties = { fontFamily: '"Instrument Sans", sans-serif', fontSize: 12, fontWeight: 500, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1, ...font }
+    const labelFont: React.CSSProperties = { fontFamily: '"Instrument Sans", sans-serif', fontSize: 12, fontWeight: 500, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1.4, ...font }
 
     return (
-        <div ref={rootRef} style={{ ...style, display: "flex", flexDirection: "column", gap: 18, width: "100%" }}>
+        <div ref={rootRef} style={{ ...style, display: "flex", flexDirection: "column", gap: 6, width: "100%" }}>
             {all.length > 1 ? (
                 <div role="tablist" aria-label="Audio tracks" style={{ display: "flex", gap: 24 }}>
                     {all.map((tr, i) => {
@@ -156,10 +156,10 @@ export default function VowsPlayer(props) {
                                 role="tab"
                                 aria-selected={active}
                                 onClick={() => pick(i)}
-                                style={{ ...labelFont, background: "none", border: "none", padding: "4px 0 6px", cursor: "pointer", color: active ? iconColor : timeColor, position: "relative", transition: `color 250ms ${EASE}` }}
+                                style={{ ...labelFont, background: "none", border: "none", padding: 0, minHeight: 44, display: "inline-flex", alignItems: "center", cursor: "pointer", color: active ? iconColor : timeColor, position: "relative", transition: `color 250ms ${EASE}` }}
                             >
                                 {tr.label}
-                                <span aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 1, background: "currentColor", transform: `scaleX(${active ? 1 : 0})`, transformOrigin: "left", transition: `transform 250ms ${EASE}` }} />
+                                <span aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 9, height: 1, background: "currentColor", transform: `scaleX(${active ? 1 : 0})`, transformOrigin: "left", transition: `transform 250ms ${EASE}` }} />
                             </button>
                         )
                     })}

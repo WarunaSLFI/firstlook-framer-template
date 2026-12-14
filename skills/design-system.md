@@ -19,9 +19,9 @@ Every colour is a token with a light and a dark value. Never put raw hex on laye
 - Band: the one cream section per page. Text on it uses On Band, On Band Muted, On Band Accent, On Band Line.
 
 ## Type
-- Instrument Serif for headings, Instrument Sans for everything else. Italiana is the one extra font, only for the wordmark: HOLLIS & WREN, all caps, +0.15em, live text so buyers can type their own studio name. The footer adds CINEMATIC WEDDING FILMS in Instrument Sans 12px caps, +0.4em.
-- Styles: Display, Heading 1 (84), Heading 2 (52), Heading 3 (30), Body Large, Body, Small, Label (12px uppercase, +0.15em), Wordmark, Header Wordmark (phone) (22px, 15px below 341px).
-- Instrument Sans body text uses weight 450 and labels 500, for clear small text in both themes.
+- Instrument Serif for headings, Instrument Sans for everything else. Italiana is the one extra font, only for the wordmark: HOLLIS & WREN, all caps, +0.15em, live text so buyers can type their own studio name. The footer adds CINEMATIC WEDDING FILMS in the Label style.
+- Styles: Display, Heading 1 (84), Heading 2 (52), Heading 3 (30), Heading 4 (24, press names and card quotes), Body Large, Body, Small, Label (12px uppercase, +0.15em), Button (15px, 500, every button label), Wordmark, Header Wordmark (phone) (22px, 15px below 341px).
+- Instrument Sans body text uses weight 450 and labels 500, for clear small text in both themes. Form fields and checkboxes use the Control Border colour (3:1 or more in both themes). Every small uppercase label, including the code components, is 12px / 500 / +0.15em / 1.4 line height. Serif sizes stay on the scale 144 (Display) / 84 / 52 / 30 / 24; use the presets, never a loose size.
 - One italic word per page, in the main heading, as its own text run in Instrument Serif italic. The wordmark's swash "&" is Italiana's own glyph, not an italic.
 
 ## Layout

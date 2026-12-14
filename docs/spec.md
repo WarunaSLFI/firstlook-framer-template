@@ -40,8 +40,8 @@ These are within Framer Basic limits: **13 pages and 2 CMS collections**. Basic 
 | 3 | Film detail | `/films/:slug` | CMS page for one wedding film and its story |
 | 4 | Packages | `/packages` | Full package details, add-ons, travel, FAQ. Answers "how much?" |
 | 5 | About | `/about` | Builds trust: the people, approach, gear, awards |
-| 6 | Inquire | `/inquire` | The money page: date check + inquiry form |
-| 7 | Inquiry sent | `/inquire/thank-you` | Form success page: what happens next |
+| 6 | Enquire | `/enquire` | The money page: date check + inquiry form |
+| 7 | Enquiry sent | `/enquire/thank-you` | Form success page: what happens next |
 | 8 | Journal | `/journal` | CMS list of tips and stories (helps SEO for the buyer) |
 | 9 | Journal post | `/journal/:slug` | CMS article page |
 | 10 | Privacy | `/legal/privacy` | Legal; buyers need it for the form |
@@ -123,7 +123,7 @@ A CMS detail page counts as one page, not one per item. We should still verify t
 7. **Kind words:** 1 big quote.
 8. CTA band.
 
-### 3.6 Inquire (`/inquire`)
+### 3.6 Enquire (`/enquire`)
 1. **2 cols.** Left (sticky): H1 "Ask about your date" + lead + a "What happens next" timeline of 3 steps:
    1. "We reply in 2 working days"
    2. "30 min video call"
@@ -141,10 +141,10 @@ A CMS detail page counts as one page, not one per item. We should still verify t
    - Tell us about your day*
    - Consent checkbox
    - Button: "Send inquiry"
-   - Success redirects to `/inquire/thank-you`. Error state: a message line.
+   - Success redirects to `/enquire/thank-you`. Error state: a message line.
 3. **Below:** contact cards for email, Instagram and WhatsApp.
 
-### 3.7 Inquiry sent (`/inquire/thank-you`)
+### 3.7 Enquiry sent (`/enquire/thank-you`)
 - H1 "Thank you. We'll be in touch."
 - The 3-step timeline again.
 - "While you wait, watch a film →" with 2 Film cards.

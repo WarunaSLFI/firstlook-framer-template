@@ -46,7 +46,7 @@ Full details: [`docs/spec.md`](docs/spec.md).
 
 ## Edit once: studio details
 
-Your studio name, email and city live in three tiny components: **Studio Name**, **Studio Email** and **Studio City**. Change each one once and the header, footer, hero, contact band and inquire page all update. The booking year sits in the CTA Band component.
+Your studio name, email and city live in three tiny components: **Studio Name**, **Studio Email** and **Studio City**. Change each one once and the header, footer, hero, contact band and Enquire page all update. The booking year sits in the CTA Band component.
 
 ## SEO and sharing
 

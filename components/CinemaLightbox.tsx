@@ -191,7 +191,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
     if (!open || typeof document === "undefined") return <div aria-hidden="true" style={{ width: 1, height: 1 }} />
 
     const cur = list[story]
-    const label: React.CSSProperties = { fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif', fontSize: 12, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1 }
+    const label: React.CSSProperties = { fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif', fontSize: 12, fontWeight: 500, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1.4 }
     // Link to the full story page: the Story link set on the preview, or the link around the card.
     // Hidden when the visitor is already on that page.
     let storyHref: string | null = null

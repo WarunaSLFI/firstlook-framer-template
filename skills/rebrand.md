@@ -13,7 +13,7 @@ Turn Hollis & Wren into the user's own studio without breaking the structure. As
 4. **Fonts:** change the text styles, not single layers. Two fonts at most plus the wordmark font. Re-check heading line breaks on phone.
 5. **Titles:** site title and description (Site Settings), page titles and descriptions, and the Film and Journal Post templates. Replace "Hollis & Wren" on Privacy, Terms and Licences, in the consent line and the Instagram handle on Enquire, and "Ana & Tom" and "Lisbon" on Home and About.
 6. **Photos:** the **Photo Strip** in the Home hero (up to 4 panels of 3 photos, focus X per photo), About portrait, social strip, favicon and share image. Light daytime photos, one colour grade.
-7. **Contact and links:** footer phone and address, then turn on "Phone link" (Footer) and "Email link" (Studio Email). Social rows stay hidden until real links are added.
+7. **Contact and links:** footer phone and address, then turn on "Phone link" (Footer) and "Email link" (Studio Email). Replace the placeholder links (instagram.com, vimeo.com) on the two **Social Link** icons in the Footer with the studio's own profiles, or delete an icon the studio does not use.
 8. **Leave for the user:** the Enquire form's Send To destination and the footer newsletter. Say so in the summary.
 9. **Demo labels:** keep "Fictional demo", "Fictional testimonials", "Fictional press examples" and "Example availability" until that content is replaced, then delete them.
 10. **Finish:** run /launch-check.
