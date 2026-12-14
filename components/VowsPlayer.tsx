@@ -141,7 +141,7 @@ export default function VowsPlayer(props) {
 
     const progress = duration ? time / duration : 0
     const t = tick / 60
-    const labelFont: React.CSSProperties = { fontFamily: '"Instrument Sans", sans-serif', fontSize: 12, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1, ...font }
+    const labelFont: React.CSSProperties = { fontFamily: '"Instrument Sans", sans-serif', fontSize: 12, fontWeight: 500, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1, ...font }
 
     return (
         <div ref={rootRef} style={{ ...style, display: "flex", flexDirection: "column", gap: 18, width: "100%" }}>

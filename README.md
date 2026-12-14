@@ -6,18 +6,18 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 
 > Status: **Planning.** Nothing is built in Framer yet. The live preview link and Marketplace link will go here once it ships.
 
-## What's in the template (planned)
+## What's in the template
 
 - **14 pages:** Home, Films, Film detail (CMS), Packages, About, Inquire, Thank-you, Journal, Journal post (CMS), Privacy, Terms, 404, How to edit, Design system
 - **2 CMS collections:** Films and Journal, so it fits Framer's Basic plan
 - **Photo strip hero:** tall photo panels side by side (4 on desktop, 2 on tablet and phone), each slowly crossfading through 3 photos with a gentle zoom, staggered so they never change together; the first photo only for reduced motion. View the story opens the story lightbox.
-- **Letterbox showreel player:** black bars slide in, then the reel plays full screen
+- **Photo stories:** each wedding is four photos that crossfade on the story page and on card hover, with an optional click-to-load Vimeo or YouTube film when you add a link
 - **Light and dark mode:** one toggle, every color has both modes
 - **Wordmark:** HOLLIS & WREN in Italiana caps with its swash ampersand, soft champagne foil in dark mode and warm ink in light mode, with a CINEMATIC WEDDING FILMS line in the footer. It stays live text, so you just type your own studio name.
-- **Film rows:** big full-width stills with the couple's names, venue, a short quote and "Watch the film". The Films page switches to a grid on phones.
+- **Film rows:** big full-width stills with the couple's names, venue, a short quote and "View the story". The Films page switches to a grid on phones.
 - **Hear the vows:** a small audio player with a bar waveform for a clip of the vows, plus one soft cream section on the dark Home page.
 - **Inquiry form:** date, venue, guest count and package, ready for real leads
-- **Agent Template:** Framer Agent skills (`/rebrand`, `/add-film`, `/packages`, `/design-system`, `/launch-check`) and a design system page
+- **Agent Template:** five Framer Agent skills (`/rebrand`, `/add-story`, `/launch-check`, `/design-system`, `/calm-check`) and a design system page
 
 ## Design
 
@@ -46,7 +46,7 @@ Full details: [`docs/spec.md`](docs/spec.md).
 
 ## Edit once: studio details
 
-Your studio name, email and city live in three tiny components: **Studio Name**, **Studio Email** and **Studio City**. Change each one once and the header, footer, hero, contact band, showreel label and inquire page all update. The booking year sits in the CTA Band component.
+Your studio name, email and city live in three tiny components: **Studio Name**, **Studio Email** and **Studio City**. Change each one once and the header, footer, hero, contact band and inquire page all update. The booking year sits in the CTA Band component.
 
 ## SEO and sharing
 
@@ -57,10 +57,11 @@ Your studio name, email and city live in three tiny components: **Studio Name**,
 ## Agent skills
 
 Ask Framer AI with these project skills (texts in `skills/`):
-- `/design-system`: explains the tokens, text styles and calm rules.
-- `/add-film`: adds a film to the CMS with every field, alt text and SEO line.
-- `/rebrand`: swaps name, colours, fonts and contact details safely.
-- `/calm-check`: checks a page for the 2 fonts (plus Italiana for the wordmark only), few labels, 4/6px corners and no pills.
+- `/rebrand`: turns the template into your studio: name, wordmark, colours, fonts, photos, contact details and demo labels.
+- `/add-story`: adds a wedding story (four photos, optional film link) with every field, alt text and SEO line.
+- `/launch-check`: checks placeholders, form recipient, film links, SEO, share image, prices and small phones before you go live.
+- `/design-system`: explains the tokens, text styles and components, and builds new sections that match.
+- `/calm-check`: checks a page for the 2 fonts (plus Italiana for the wordmark only), few labels, 4/6px corners, no pills and steady hovers.
 
 ## Repo layout
 
@@ -69,7 +70,7 @@ docs/
   spec.md                      Template spec: pages, sections, CMS, design system, motion, SEO, listing
 copy/                          Page copy (added during the build)
 cms/                           CMS seed data as JSON (added during the build)
-skills/                        Framer project skills: /design-system, /add-film, /rebrand, /calm-check
+skills/                        Framer project skills: /rebrand, /add-story, /launch-check, /design-system, /calm-check
 assets/                        Default share image (1200x630), favicon and Apple touch icon
 components/                    Code components (.tsx) (added during the build)
 listing/                       Marketplace cover, previews and description (added at launch)

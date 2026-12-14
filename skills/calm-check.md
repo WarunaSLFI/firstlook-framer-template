@@ -1,6 +1,6 @@
 ---
 name: calm-check
-description: Audit a page or the whole site against this template's calm rules: fonts, labels, italics, corners, pills, shadows, accent, spacing and alt text. Use when the user asks to check, review or polish a page, or after adding a new section.
+description: Audit a page or the whole site against this template’s calm rules: fonts, labels, italics, corners, pills, shadows, accent, spacing and alt text. Use when the user asks to check, review or polish a page, or after adding a new section.
 trigger: on-demand
 ---
 
@@ -14,16 +14,18 @@ Check the page (or the whole site) and reply with a short list: OK or Fix, with 
 - **Italic:** one italic word per page, only in the main heading. The wordmark's swash "&" is Italiana's own glyph, not italic, so do not flag it.
 - **Wordmark:** live text in all caps, Italiana, about +0.15em tracking, champagne foil in dark mode and warm ink in light mode. The footer has the CINEMATIC WEDDING FILMS line under it (Instrument Sans 12px caps, +0.4em). Never an image.
 - **Headings:** H1 84 / H2 52 / H3 30 on desktop, never bigger.
-- **Corners:** buttons 4px, cards 6px, full-bleed images, hero, ticker and CTA band 0. No pill shapes on buttons or chips.
+- **Corners:** buttons 4px, cards 6px, full-bleed images and CTA band 0. No pill shapes on buttons or chips.
 - **Shadows:** only the one overlay shadow, on overlays and menus. Cards are flat.
 - **Colour:** one champagne accent, used sparingly. At most one cream band per page.
 - **Spacing:** about 240 / 176 / 136px between sections. Sections without a background use 0 top padding and 240 / 176 / 136 bottom; a cream band uses 240 / 176 / 136 on both sides, and the section right after a cream band also gets that top padding.
-- **Motion:** soft and slow. With reduced motion on (Site Settings keeps "respect reduced motion" on), loops, tickers, the Rec dot, the scroll cue and the Film Wall drift stop, and the hero video is replaced by its poster.
+- **Motion:** soft and slow. With reduced motion on (Site Settings keeps "respect reduced motion" on), the hero Photo Strip shows its first photos still, card crossfades, the social strip zoom, the scroll cue and the Film Wall drift stop. "Pause motion" stops the same loops. No video files anywhere; stories are photos unless a Film URL is set.
 - **Clean file:** no layers or sections hidden on every breakpoint. Delete what is not used, never just hide it (hiding on one breakpoint for a phone layout is fine).
 - **Images:** real-looking photos with the same film grade, and every image has alt text.
-- **Calm Home:** about 8 blocks: Hero, short statement, film rows, one cream band (vows + one quote), reels strip, quiet packages teaser (one line per package, link to /packages), closing CTA, footer. No stat counters, tickers or marquees on Home. The process steps and FAQ live on /packages.
-- **One ask:** on Home, "Ask about your date" appears only in the nav, the hero and the closing CTA.
+- **Calm Home:** Hero, Meet the studio, sample press titles, Recent stories, Package Cards (full card details), one cream band (vows), Kind words, How it works, social strip, short FAQ, closing CTA. No stat counters or marquees on Home.
+- **One ask:** on Home, "Ask about your date" appears only in the nav, the hero, the package card buttons and the closing CTA.
 - **Quotes:** each couple quote is used in one place only across the site (film rows and film pages show the film's own CMS quote).
-- **Accessibility:** buttons use the 1px sliding underline on hover (no rolling label copies). Any decorative duplicate text has aria-hidden on.
-- **Easing:** every transition uses cubic-bezier(0.22, 1, 0.36, 1); curtains, the menu and overlays use cubic-bezier(0.76, 0, 0.24, 1). No springs or bounce, except the cursor follow.
+- **Buttons and links:** hover never moves or resizes the box or pushes neighbours: 1px sliding underline plus an arrow nudge inside the fixed Arrow Slot; text links fade. No rolling label copies. Decorative duplicate text has aria-hidden on.
+- **Easing:** cubic-bezier(0.22, 1, 0.36, 1) everywhere; cubic-bezier(0.76, 0, 0.24, 1) for curtains, the menu and overlays. No bounce.
 - **Studio details:** studio name, email and city come from the Studio Name, Studio Email and Studio City components, never typed again in the header, footer, hero, CTA band or inquire page.
+- **Honest demo:** fictional press, testimonials, availability and stories carry their demo labels until replaced. Labels say "View the story"; never "Watch", "Play" or a runtime unless the story has a Film URL.
+- Allowances: the 01/02/03 numbers in "What happens next" on /inquire are the only numbered list. One quiet Booking Line per page at most. Hover previews dim other cards gently, never bounce.

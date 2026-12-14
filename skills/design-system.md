@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Explain this template's design system: colour tokens, text styles, spacing, corners and motion rules. Use when the user asks how the design works, which token or style to use, or before restyling anything.
+description: Use this template’s design system to explain or build: colour tokens, text styles, spacing, corners, motion and components. Use when the user asks how the design works, which style to use, before restyling, or to build a new page or section that matches the site.
 trigger: on-demand
 ---
 
@@ -14,20 +14,26 @@ Every colour is a token with a light and a dark value. Never put raw hex on laye
 - Accent: the one champagne accent. Use it sparingly. On Accent for text on it.
 - Line and Line Strong for borders. Rec only for the small record dot.
 - Foil / Shadow, Foil / Mid, Foil / Light: only the wordmark: champagne foil in dark mode, warm ink (#3C2E1E to #765C3E) in light mode.
-- On Media, On Media Muted, On Media Faint, On Media Line, Media Scrim, Media Shade: fixed light-on-dark colours for text, lines and scrims over video and photos (hero, showreel, reel cards). They do not change with the theme.
+- On Media, On Media Muted, On Media Faint, On Media Line, Media Scrim, Media Shade: fixed light-on-dark colours for text, lines and scrims over photos (hero, story headers, social strip). They do not change with the theme.
 - Error Fill and Error Line: the form button's error state.
 - Band: the one cream section per page. Text on it uses On Band, On Band Muted, On Band Accent, On Band Line.
 
 ## Type
 - Instrument Serif for headings, Instrument Sans for everything else. Italiana is the one extra font, only for the wordmark: HOLLIS & WREN, all caps, +0.15em, live text so buyers can type their own studio name. The footer adds CINEMATIC WEDDING FILMS in Instrument Sans 12px caps, +0.4em.
-- Styles: Display, Heading 1 (84), Heading 2 (52), Heading 3 (30), Body Large, Body, Small, Label (12px uppercase, +0.15em), Wordmark.
+- Styles: Display, Heading 1 (84), Heading 2 (52), Heading 3 (30), Body Large, Body, Small, Label (12px uppercase, +0.15em), Wordmark, Header Wordmark (phone) (22px, 15px below 341px).
+- Instrument Sans body text uses weight 450 and labels 500, for clear small text in both themes.
 - One italic word per page, in the main heading, as its own text run in Instrument Serif italic. The wordmark's swash "&" is Italiana's own glyph, not an italic.
 
 ## Layout
 - About 240 / 176 / 136px between sections (desktop / tablet / phone).
-- Corners: 4px buttons, 6px cards, 0 for full-bleed images, hero, ticker and CTA band. No pill shapes.
+- Corners: 4px buttons, 6px cards, 0 for full-bleed images and the CTA band. No pill shapes.
+- Hover never moves or resizes a button or link: buttons show the 1px underline and nudge the arrow inside its fixed Arrow Slot; text links fade. Photos may zoom only inside a clipped frame.
 - One shadow only (0 24px 64px rgba(0,0,0,.45)) for overlays and menus. Cards are flat.
 
 ## Motion and code
 - Soft enters, Lenis smooth scroll, clip-path image reveals with a 1.07 to 1.0 settle and gentle inner parallax, masked line reveals on serif headings, 0.1s card stagger, 0.45s page fade with a 12px rise. Easing cubic-bezier(0.22, 1, 0.36, 1), and (0.76, 0, 0.24, 1) for curtains and overlays. Always respect reduced motion.
-- Code components: ThemeToggle, FilmWall, VowsPlayer, ReducedMotion override, Motion overrides, SmoothScroll, PauseFilm.
+- Photo-first: every story is four photos (F1–F4). The hero is a Photo Strip of crossfading photos. A film player appears only when a story has a Film URL. No video files.
+- Code components: ThemeToggle (light/dark), PhotoStrip (hero), FilmPreview (card photo crossfade, opens the story lightbox), CinemaLightbox (one on the layout), FilmWall (curved, draggable wall on /films), FilmsView (Films / Index toggle), FilmEmbed (click-to-load Vimeo/YouTube), VowsPlayer (sample audio), PackagePrefill (package buttons prefill the Enquire form), MotionPause and AmbientLoops ("Pause motion"), MenuHelper (phone menu), Accordion (FAQ), SmoothScroll, Motion and ReducedMotion overrides, BackToTop. Change them through their property controls, not their code.
+
+## Build a new page or section
+When asked for a new page or section (for example "a Destination weddings section"), reuse what exists: the page layout, a section from Home or Packages as the starting structure, the text styles and colour tokens above, the Button component, Film Card or Film Row for stories, Package Cards for prices and the CTA Band to close. Keep the section spacing and one italic word per page. Check desktop, tablet and phone in light and dark mode, then run /calm-check.

@@ -1,17 +1,21 @@
 ---
 name: rebrand
-description: Safely rebrand the template: studio name, wordmark, colours, fonts, contact details and demo content. Use when the user wants to make the template their own business or change brand basics.
+description: Turn the template into the user’s own studio: name, wordmark, colours, fonts, photos, contact details and demo labels. Use when the user wants to make the template their own business or change brand basics.
 trigger: on-demand
 ---
 
-# Rebrand safely
-Change brand basics without breaking the structure. Work in this order:
+# Rebrand
+Turn Hollis & Wren into the user's own studio without breaking the structure. Ask for the studio name, email, city, accent colour and any fonts first. Work in this order and report each step as Done or Skipped.
 
-1. **Name:** replace "Hollis & Wren" and "Hollis & Wren Films" everywhere: wordmark, nav, footer, site and page titles and descriptions (including the Film and Journal Post page templates), legal pages. If the new name has an ampersand, keep it as its own italic run.
-2. **Colours:** change token values only (light and dark), never raw colours on layers. Keep one accent. Keep text contrast at least 4.5:1 (Text on Background, On Band on Band). Change the three Foil tokens together for the wordmark.
-3. **Fonts:** change the text styles, not single layers. Keep two fonts at most: one serif or display font for headings, one sans for the rest. Re-check heading line breaks on phone.
-4. **Contact:** email, WhatsApp, Instagram and other links, footer city. Set the Inquire form's email destination in the form settings; the template ships without one.
-5. **Content:** replace the Films and Journal CMS items, the hero video and poster, the vows audio, the About portrait, the share image and the favicon (Site Settings).
-6. **Finish:** run /calm-check, then check light mode, dark mode and phone.
+1. **Name, email, city:** edit the three small components **Studio Name**, **Studio Email** and **Studio City**, in every variant of each (styled text keeps its own copy per variant). Header, footer, hero, CTA band and Enquire follow.
+2. **Wordmark:** type the new name in the **Header** wordmark in all four variants (Desktop, Desktop Solid, Phone Closed, Phone Open) and in the **Footer** wordmark (live text, all caps, Italiana, +0.15em). Keep its text style; never turn it into an image. Check the phone header at 320px: the menu button must fit.
+3. **Colours:** change token values only (light and dark) on the Design System page. One accent. Keep text contrast at least 4.5:1 (Text and Muted on Background, On Band on Band). Change the three Foil tokens together.
+4. **Fonts:** change the text styles, not single layers. Two fonts at most plus the wordmark font. Re-check heading line breaks on phone.
+5. **Titles:** site title and description (Site Settings), page titles and descriptions, and the Film and Journal Post templates. Replace "Hollis & Wren" on Privacy, Terms and Licences, in the consent line and the Instagram handle on Enquire, and "Ana & Tom" and "Lisbon" on Home and About.
+6. **Photos:** the **Photo Strip** in the Home hero (up to 4 panels of 3 photos, focus X per photo), About portrait, social strip, favicon and share image. Light daytime photos, one colour grade.
+7. **Contact and links:** footer phone and address, then turn on "Phone link" (Footer) and "Email link" (Studio Email). Social rows stay hidden until real links are added.
+8. **Leave for the user:** the Enquire form's Send To destination and the footer newsletter. Say so in the summary.
+9. **Demo labels:** keep "Fictional demo", "Fictional testimonials", "Fictional press examples" and "Example availability" until that content is replaced, then delete them.
+10. **Finish:** run /launch-check.
 
 Never delete the Design System page, the colour tokens or the code components.

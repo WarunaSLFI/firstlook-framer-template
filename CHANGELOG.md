@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-14 · Pre-launch
+
+- Skills: /add-film is now /add-story (four photos, optional film link); new /launch-check; /rebrand, /design-system and /calm-check updated. Rebrand names every component variant.
+- Type: Instrument Sans body text at weight 450, labels 500 (same sizes). Vows player track labels 500.
+- Enquiry button states (Sending / Sent / Error) use Instrument Sans.
+- Story pages hide empty Camera and Vendors rows.
+- Small labels wrap at 320px (hero line, About awards, story demo note).
+- README: skills list, photo stories, no showreel wording.
+
 ## 2026-12-14 · Steady hover
 
 - Buttons keep the same size on hover: the arrow nudges inside a fixed slot and the underline slides in. Nothing around a button moves.
