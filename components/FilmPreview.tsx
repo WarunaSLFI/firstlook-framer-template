@@ -74,7 +74,7 @@ function cardOf(el: HTMLElement, group: string) {
 }
 
 export default function FilmPreview(props) {
-    const { photo1, photo2, photo3, photo4, focus, mode, title, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, style } = props
+    const { photo1, photo2, photo3, photo4, focus, mode, title, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style } = props
     const photos: Img[] = [photo1, photo2, photo3, photo4].filter((p) => p && p.src)
     const n = photos.length
     const loopMode = mode === "loop"
@@ -91,6 +91,15 @@ export default function FilmPreview(props) {
     const [prev, setPrev] = React.useState(-1)
     const [runs, setRuns] = React.useState<number[]>([0, 0, 0, 0])
     const onScreen = React.useRef(true)
+    // Ask the browser for an image as wide as this element (not the whole screen).
+    const [boxW, setBoxW] = React.useState(0)
+    React.useEffect(() => {
+        const el = ref.current
+        if (!el || typeof ResizeObserver === "undefined") return
+        const ro = new ResizeObserver(() => setBoxW(Math.ceil(el.getBoundingClientRect().width)))
+        ro.observe(el)
+        return () => ro.disconnect()
+    }, [])
     const opens = openOnClick && n > 0
 
     React.useEffect(() => {
@@ -290,7 +299,7 @@ export default function FilmPreview(props) {
                         }}
                         src={p.src}
                         srcSet={p.srcSet}
-                        sizes={loopMode ? "100vw" : "(max-width: 809px) 100vw, 60vw"}
+                        sizes={imageSizes || (boxW ? `${boxW}px` : loopMode ? "100vw" : "(max-width: 809px) 100vw, 60vw")}
                         alt={k === 0 ? p.alt || "" : ""}
                         aria-hidden={k === 0 ? undefined : true}
                         loading="lazy"
@@ -376,6 +385,7 @@ addPropertyControls(FilmPreview, {
     photo2: { type: ControlType.ResponsiveImage, title: "Photo 2" },
     photo3: { type: ControlType.ResponsiveImage, title: "Photo 3" },
     photo4: { type: ControlType.ResponsiveImage, title: "Photo 4" },
+    imageSizes: { type: ControlType.String, title: "Image sizes", placeholder: "auto", description: "How wide the photos show, e.g. 320px. Leave empty to measure automatically." },
     focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50 },
     mode: { type: ControlType.Enum, title: "Mode", options: ["hover", "loop", "trigger"], optionTitles: ["Hover", "Loop", "Trigger"], displaySegmentedControl: true, defaultValue: "hover" },
     title: { type: ControlType.String, title: "Title" },

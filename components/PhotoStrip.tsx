@@ -21,13 +21,14 @@ function useReducedMotion() {
     return reduce
 }
 
-// Photos 2 and 3 of every panel load after the page has loaded, so the first view stays light.
+// Later photos wait until the page has loaded, the browser is idle and a short pause has passed,
+// then each panel fetches only its NEXT photo (photo 3 loads while photo 2 is showing).
 function useLoadLater() {
     const [later, setLater] = React.useState(false)
     React.useEffect(() => {
         const go = () => {
             const idle = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 300))
-            idle(() => setLater(true))
+            setTimeout(() => idle(() => setLater(true)), 2500)
         }
         if (document.readyState === "complete") go()
         else window.addEventListener("load", go, { once: true })
@@ -88,6 +89,7 @@ function PanelView({ panel, slot, count, fade, hold, zoom, stagger, radius, plac
     const [cur, setCur] = React.useState(0)
     const [prev, setPrev] = React.useState(-1)
     const [runs, setRuns] = React.useState<number[]>([0, 0, 0])
+    const [ready, setReady] = React.useState(1) // how many photos of this panel may load
     const imgs = React.useRef<(HTMLImageElement | null)[]>([])
     const root = React.useRef<HTMLDivElement>(null)
     const onScreen = React.useRef(true)
@@ -123,6 +125,7 @@ function PanelView({ panel, slot, count, fade, hold, zoom, stagger, radius, plac
             if (!alive) return
             setPrev(i)
             setCur(next)
+            setReady((r) => Math.max(r, next + 1))
             setRuns((r) => r.map((v, k) => (k === next ? v + 1 : v)))
             i = next
             timer = setTimeout(() => alive && setPrev(-1), fade * 1000 + 50)
@@ -139,7 +142,7 @@ function PanelView({ panel, slot, count, fade, hold, zoom, stagger, radius, plac
     return (
         <div ref={root} style={{ position: "relative", flex: "1 1 0", minWidth: 0, height: "100%", overflow: "hidden", borderRadius: radius, background: placeholder, isolation: "isolate" }}>
             {photos.map((p, k) => {
-                if (k > 0 && (!later || !cycle)) return null
+                if (k > 0 && (!later || !cycle || k > Math.min(n - 1, Math.max(ready, cur + 1)))) return null
                 const active = k === cur
                 const leaving = k === prev
                 const run = runs[k]
@@ -159,7 +162,7 @@ function PanelView({ panel, slot, count, fade, hold, zoom, stagger, radius, plac
                         loading={k === 0 ? "eager" : "lazy"}
                         decoding="async"
                         // @ts-ignore fetchpriority is valid HTML
-                        fetchpriority={k === 0 && slot < 2 ? "high" : undefined}
+                        fetchpriority={k === 0 && slot === 0 ? "high" : k > 0 ? "low" : undefined}
                         draggable={false}
                         style={
                             {

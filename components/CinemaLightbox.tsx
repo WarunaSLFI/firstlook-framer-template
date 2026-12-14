@@ -7,7 +7,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  * A calm photo slideshow: the story's photos crossfade with a slow zoom.
  * Previous / Next step through the photos and on into the next story.
  * Esc closes, arrow keys step, focus stays inside, smooth scroll pauses (aria-modal).
- * Reduced motion: no autoplay, no zoom, photos change without a fade.
+ * Manual by default (Autoplay off). Reduced motion: no autoplay, no zoom, photos change without a fade.
  * @framerSupportedLayoutWidth fixed
  * @framerSupportedLayoutHeight fixed
  */
@@ -30,7 +30,7 @@ function storiesInOrder(): Story[] {
     })
 }
 
-export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineColor, closeLabel, prevLabel, nextLabel, bottomSpace, hold, fade, zoom, gap }) {
+export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineColor, closeLabel, prevLabel, nextLabel, bottomSpace, hold, fade, zoom, gap, autoplay }) {
     const [list, setList] = React.useState<Story[]>([])
     const [story, setStory] = React.useState(-1)
     const [photo, setPhoto] = React.useState(0)
@@ -41,6 +41,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
     const box = React.useRef<HTMLDivElement>(null)
     const closeBtn = React.useRef<HTMLButtonElement>(null)
     const stage = React.useRef<HTMLDivElement>(null)
+    const [phone, setPhone] = React.useState(false)
     const [frame, setFrame] = React.useState<{ w: number; h: number }>({ w: 0, h: 0 })
     const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const open = story >= 0
@@ -101,7 +102,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
 
     // Autoplay within the story (loops its own photos); any click restarts the timer.
     React.useEffect(() => {
-        if (!open || !shown || reduce) return
+        if (!open || !shown || reduce || !autoplay) return
         const count = list[story]?.photos.length || 1
         if (count < 2) return
         const t = setTimeout(() => {
@@ -109,7 +110,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
             setPhoto((p) => (p + 1) % count)
         }, hold * 1000)
         return () => clearTimeout(t)
-    }, [open, shown, reduce, story, photo, tick, hold, list])
+    }, [open, shown, reduce, story, photo, tick, hold, list, autoplay])
 
     React.useEffect(() => {
         if (!prevKey) return
@@ -158,15 +159,18 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
         const el = stage.current
         if (!open || !el) return
         const fit = () => {
+            const small = window.innerWidth < 600
+            setPhone(small)
             const cw = el.clientWidth
             const ch = el.clientHeight
-            const w = Math.max(0, Math.min(cw, (ch * 16) / 9, 1440))
+            const w = small ? Math.min(cw, 1440) : Math.max(0, Math.min(cw, (ch * 16) / 9, 1440))
             setFrame({ w: Math.floor(w), h: Math.floor((w * 9) / 16) })
         }
         fit()
         const ro = new ResizeObserver(fit)
         ro.observe(el)
-        return () => ro.disconnect()
+        window.addEventListener("resize", fit)
+        return () => { ro.disconnect(); window.removeEventListener("resize", fit) }
     }, [open])
 
     // Warm the next photo so the crossfade never shows a blank frame.
@@ -188,7 +192,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
 
     const cur = list[story]
     const label: React.CSSProperties = { fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif', fontSize: 12, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1 }
-    const btn: React.CSSProperties = { ...label, background: "none", border: "none", color: textColor, cursor: "pointer", padding: "12px 0", position: "relative", whiteSpace: "nowrap" }
+    const btn: React.CSSProperties = { ...label, background: "none", border: "none", color: textColor, cursor: "pointer", padding: "12px 0", minHeight: 44, minWidth: 44, position: "relative", whiteSpace: "nowrap" }
     const slides: { key: string; img: Img; active: boolean }[] = []
     if (prevKey) {
         const [ps, pp] = prevKey.split("-").map(Number)
@@ -207,7 +211,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
             onClick={(e) => { if (e.target === e.currentTarget) close() }}
             style={{
                 position: "fixed", inset: 0, zIndex: 9999, background: backdrop,
-                display: "flex", flexDirection: "column", justifyContent: "space-between",
+                display: "flex", flexDirection: "column", justifyContent: phone ? "flex-start" : "space-between",
                 padding: "clamp(16px, 3vw, 40px)", paddingBottom: `max(clamp(16px, 3vw, 40px), ${bottomSpace ?? 92}px)`, boxSizing: "border-box", gap: 0,
                 opacity: shown ? 1 : 0, transition: reduce ? "none" : `opacity 400ms ${CURTAIN}`,
             }}
@@ -217,7 +221,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
                 <span style={{ ...label, color: mutedColor, lineHeight: 1.5 }}>{cur.title}</span>
                 <button ref={closeBtn} type="button" onClick={close} style={btn}>{closeLabel}</button>
             </div>
-            <div ref={stage} style={{ flex: "1 1 auto", display: "flex", alignItems: "center", justifyContent: "center", minHeight: 0, margin: `${gap}px 0`, overflow: "hidden" }}>
+            <div ref={stage} style={{ flex: phone ? "0 0 auto" : "1 1 auto", display: "flex", alignItems: "center", justifyContent: "center", minHeight: 0, margin: `${gap}px 0`, overflow: "hidden" }}>
                 <div
                     style={{
                         position: "relative", overflow: "hidden", borderRadius: 4,
@@ -264,7 +268,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
 
 CinemaLightbox.defaultProps = {
     backdrop: "rgba(0,0,0,0.96)", textColor: "#F2EEE7", mutedColor: "rgba(242,238,231,0.6)", lineColor: "rgba(242,238,231,0.14)",
-    closeLabel: "Close", prevLabel: "Previous", nextLabel: "Next", bottomSpace: 92, hold: 4.5, fade: 1.2, zoom: 1.05, gap: 24,
+    closeLabel: "Close", prevLabel: "Previous", nextLabel: "Next", bottomSpace: 92, hold: 4.5, fade: 1.2, zoom: 1.05, gap: 24, autoplay: false,
 }
 
 addPropertyControls(CinemaLightbox, {
@@ -275,6 +279,7 @@ addPropertyControls(CinemaLightbox, {
     closeLabel: { type: ControlType.String, title: "Close", defaultValue: "Close" },
     prevLabel: { type: ControlType.String, title: "Previous", defaultValue: "Previous" },
     nextLabel: { type: ControlType.String, title: "Next", defaultValue: "Next" },
+    autoplay: { type: ControlType.Boolean, title: "Autoplay", defaultValue: false, description: "Off: visitors step through photos themselves." },
     hold: { type: ControlType.Number, title: "Hold", min: 2, max: 12, step: 0.5, unit: "s", defaultValue: 4.5 },
     fade: { type: ControlType.Number, title: "Fade", min: 0.3, max: 3, step: 0.1, unit: "s", defaultValue: 1.2 },
     zoom: { type: ControlType.Number, title: "Zoom", min: 1, max: 1.15, step: 0.01, defaultValue: 1.05 },
