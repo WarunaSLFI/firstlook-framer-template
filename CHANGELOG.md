@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14 · Polish
+
+- Package rows now show one of three states, with matching icons and words: Included, Optional add-on or Where venue allows. Cards, the comparison table and the add-ons use the same wording.
+- New "Show prices" switch on Package Cards: turn it off to show "Prices on request" with the same button.
+- Comparison table: sideways scroll on phones, with row and column header roles.
+- Photo-only stories are labelled "Photo story"; when a Film URL is set, the label reads "Film".
+- Footer newsletter is a real form with an email field. The personal-story field on Inquire is optional.
+- Phone menu: Esc now closes the menu reliably and puts focus back on the menu button.
+- Tablet "How it works" steps lay out in two readable columns.
+
 ## 2026-12-14 · No video
 
 - Every video is gone: film covers, hover previews, film pages, the lightbox and the social strip now use photos.

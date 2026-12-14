@@ -22,7 +22,17 @@ export default function MenuHelper({ closeLabel }) {
         lenis?.stop?.()
         const closeBtn = () => root?.querySelector(`[aria-label="${closeLabel}"]`) as HTMLElement | null
         const onKey = (e: KeyboardEvent) => {
-            if (e.key === "Escape") { e.preventDefault(); closeBtn()?.click() }
+            if (e.key === "Escape") {
+                e.preventDefault()
+                const el = closeBtn()
+                if (!el) return
+                // Framer taps listen to pointer events, so send a full tap.
+                const o = { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, pointerType: "mouse" }
+                el.dispatchEvent(new PointerEvent("pointerdown", o))
+                el.dispatchEvent(new PointerEvent("pointerup", o))
+                el.click()
+                setTimeout(() => (document.querySelector('[aria-label="Open menu"]') as HTMLElement | null)?.focus(), 50)
+            }
             if (e.key === "Tab" && root) {
                 const f = Array.from(root.querySelectorAll<HTMLElement>("a[href],button,[tabindex='0']")).filter((el) => el.offsetParent !== null)
                 if (!f.length) return
