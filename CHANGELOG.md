@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 · Footer socials
+
+- TikTok joins Instagram and Vimeo in the footer.
+- Social Link now has 11 network variants (Instagram, Vimeo, TikTok, YouTube, Pinterest, Facebook, LinkedIn, X, Threads, WhatsApp, Email) with Link and Label props: duplicate an icon to add a network, pick its variant, or delete it.
+- /rebrand explains how to change social links; /launch-check flags placeholder social links.
+
 ## 2026-12-14 · Calm motion
 
 - Section headings rise 14px line by line (0.7s, 80ms per line, once). The hero headline shows at once.

@@ -14,7 +14,7 @@ Check the site before the user publishes it on their own domain. Change nothing;
 - **Share image and favicon:** set in Site Settings, showing the user's brand, not H&W.
 - **Prices:** "Show card prices" on Package Cards matches what the user wants (Home and Packages). If off, the cards say "Prices on request" and the Packages intro, comparison table and add-on cards do not still list prices.
 - **Small phones:** at 320px the header wordmark and menu button fit, nothing scrolls sideways, and buttons do not wrap.
-- **Contact:** Phone link and Email link are on only with real details; the Footer Social Link icons point to the studio's own Instagram and Vimeo, not the instagram.com / vimeo.com placeholders.
+- **Contact:** Phone link and Email link are on only with real details; every Footer **Social Link** points to the studio's own profile. Flag any Link that is still a placeholder (instagram.com, vimeo.com, tiktok.com or any bare network home page with no handle), an empty Link, or a Label that does not match the icon's variant.
 - **Guide pages:** How to edit, Design System and Components are deleted or hidden from search before launch.
 - **Legal:** Privacy, Terms and Licences name the user's studio; Licences lists their own photo and music sources.
 - **Finally:** publish to the free framer.app address and send one test enquiry before connecting the domain.
