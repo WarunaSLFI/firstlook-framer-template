@@ -4,7 +4,8 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 /**
  * Demo Form Lock: put it inside a form, above the fields.
  * While "Sending" is off it shows a short demo note, turns off the form's Send button
- * and stops the form from sending. Turn "Sending" on (or delete it) once your inbox is
+ * and stops the form from sending. The button is off from the first paint: a style rule
+ * and a tiny inline script ship in the page HTML, before the site's scripts load. Turn "Sending" on (or delete it) once your inbox is
  * connected in the form's Send To settings.
  * @framerSupportedLayoutWidth any-prefer-fixed
  * @framerSupportedLayoutHeight auto
@@ -22,8 +23,9 @@ export default function DemoFormLock(props) {
         if (!form) return
         const lock = () => {
             form.querySelectorAll<HTMLButtonElement>('button[type="submit"], input[type="submit"]').forEach((b) => {
-                if (b.disabled) return
+                if (b.disabled && b.style.opacity === "0.5") return
                 b.disabled = true
+                b.setAttribute("aria-disabled", "true")
                 b.setAttribute("aria-describedby", `fl-lock-${id}`)
                 b.style.opacity = "0.5"
                 b.style.cursor = "not-allowed"
@@ -36,7 +38,7 @@ export default function DemoFormLock(props) {
         lock()
         form.addEventListener("submit", stop, true)
         const mo = new MutationObserver(lock)
-        mo.observe(form, { subtree: true, childList: true, attributes: true, attributeFilter: ["disabled", "class"] })
+        mo.observe(form, { subtree: true, childList: true, attributes: true, attributeFilter: ["disabled", "class", "style"] })
         return () => {
             mo.disconnect()
             form.removeEventListener("submit", stop, true)
@@ -45,8 +47,19 @@ export default function DemoFormLock(props) {
 
     if (!locked && !isCanvas) return null
 
+    // Runs while the HTML is parsed: disables the submit button the moment it appears.
+    const boot = `(function(){var s=document.currentScript,f=s&&s.closest("form");if(!f)return;function l(){f.querySelectorAll('button[type="submit"],input[type="submit"]').forEach(function(b){if(!b.disabled){b.disabled=true;b.setAttribute("aria-disabled","true");b.setAttribute("aria-describedby","fl-lock-${id}")}})}l();var m=new MutationObserver(l);m.observe(f,{subtree:true,childList:true});document.addEventListener("DOMContentLoaded",function(){l();setTimeout(function(){m.disconnect()},4000)});f.addEventListener("submit",function(e){e.preventDefault()},true)})();`
+
     return (
+        <>
+        {locked && !isCanvas ? (
+            <>
+                <style dangerouslySetInnerHTML={{ __html: "form:has([data-fl-lock]) button[type=submit],form:has([data-fl-lock]) input[type=submit]{pointer-events:none;opacity:.5!important;cursor:not-allowed}" }} />
+                <script dangerouslySetInnerHTML={{ __html: boot }} />
+            </>
+        ) : null}
         <p
+            data-fl-lock=""
             ref={ref}
             id={`fl-lock-${id}`}
             role="note"
@@ -70,6 +83,7 @@ export default function DemoFormLock(props) {
         >
             {locked ? note : "Sending is on · this note is hidden on the live site"}
         </p>
+        </>
     )
 }
 

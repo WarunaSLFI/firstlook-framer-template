@@ -45,7 +45,7 @@ export default function PackageCalculator(props) {
 
     const addonNames = lines.map((l) => (l.a.perHour ? `${l.a.name} ×${l.qty}` : l.a.name))
     const hash = [
-        `package-${(current.name || "").toLowerCase().replace(/\s+/g, "-")}`,
+        `package=${encodeURIComponent(current.name || "")}`,
         addonNames.length ? `addons=${encodeURIComponent(addonNames.join("|"))}` : "",
         showPrices ? `total=${total}` : "",
         showPrices && pct ? `deposit=${deposit}&pct=${pct}` : "",
@@ -124,9 +124,9 @@ export default function PackageCalculator(props) {
                                             {price ? <span style={small}>{price}</span> : null}
                                         </span>
                                         <span style={{ display: "flex", alignItems: "center", gap: 6 }} role="group" aria-labelledby={`ad-${uid}-${i}`}>
-                                            <button type="button" onClick={() => step(i, -1)} disabled={q === 0} aria-label={`One hour less of ${a.name}`} style={{ width: 44, height: 44, border: `1px solid ${lineColor}`, borderRadius: 4, background: "transparent", color: textColor, font: `450 18px/1 ${font}`, cursor: q === 0 ? "default" : "pointer", opacity: q === 0 ? 0.4 : 1 }}>−</button>
+                                            <button type="button" onClick={() => step(i, -1)} disabled={q === 0} aria-label={a.name.toLowerCase().includes("hour") ? "Remove one extra hour" : `Remove one hour of ${a.name}`} style={{ width: 44, height: 44, border: `1px solid ${lineColor}`, borderRadius: 4, background: "transparent", color: textColor, font: `450 18px/1 ${font}`, cursor: q === 0 ? "default" : "pointer", opacity: q === 0 ? 0.4 : 1 }}>−</button>
                                             <span aria-live="polite" style={{ ...body, minWidth: 22, textAlign: "center" }}>{q}</span>
-                                            <button type="button" onClick={() => step(i, 1)} disabled={q >= 6} aria-label={`One hour more of ${a.name}`} style={{ width: 44, height: 44, border: `1px solid ${lineColor}`, borderRadius: 4, background: "transparent", color: textColor, font: `450 18px/1 ${font}`, cursor: q >= 6 ? "default" : "pointer", opacity: q >= 6 ? 0.4 : 1 }}>+</button>
+                                            <button type="button" onClick={() => step(i, 1)} disabled={q >= 6} aria-label={a.name.toLowerCase().includes("hour") ? "Add one extra hour" : `Add one hour of ${a.name}`} style={{ width: 44, height: 44, border: `1px solid ${lineColor}`, borderRadius: 4, background: "transparent", color: textColor, font: `450 18px/1 ${font}`, cursor: q >= 6 ? "default" : "pointer", opacity: q >= 6 ? 0.4 : 1 }}>+</button>
                                         </span>
                                     </div>
                                 )
@@ -144,7 +144,7 @@ export default function PackageCalculator(props) {
                                     </span>
                                     <span style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
                                         <span style={body}>{a.name}</span>
-                                        <span style={small}>{inc ? `Included in ${current.name}` : price}</span>
+                                        <span style={small}>{inc ? `Included in ${current.name}${a.condition ? ` · ${a.condition}` : ""}` : [price, a.condition].filter(Boolean).join(" · ")}</span>
                                     </span>
                                 </label>
                             )
@@ -196,7 +196,7 @@ PackageCalculator.defaultProps = {
         { name: "Extra hours", price: 300, perHour: true },
         { name: "Second filmmaker", price: 700, perHour: false },
         { name: "Ceremony and speech films", price: 500, perHour: false },
-        { name: "Drone", price: 350, perHour: false },
+        { name: "Drone", price: 350, perHour: false, condition: "where the venue allows" },
         { name: "Super 8 film", price: 600, perHour: false },
         { name: "Rehearsal dinner", price: 900, perHour: false },
     ],
@@ -239,6 +239,7 @@ addPropertyControls(PackageCalculator, {
                 name: { type: ControlType.String, title: "Name", defaultValue: "Drone" },
                 price: { type: ControlType.Number, title: "Price €", defaultValue: 350, min: 0, step: 50, displayStepper: true },
                 perHour: { type: ControlType.Boolean, title: "Per hour", defaultValue: false },
+                condition: { type: ControlType.String, title: "Condition", defaultValue: "", placeholder: "where the venue allows", description: "Optional. Shown after the price or after \"Included in …\"." },
             },
         },
     },

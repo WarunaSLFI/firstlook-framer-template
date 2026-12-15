@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-15 · Booking tools fixes
+
+- Enquire: the demo Send button is off from the first paint (a style rule and a tiny inline script ship in the page HTML), not only after the site's scripts load.
+- Form Prefill: choosing a different package clears the estimate note and the hidden Estimate field. Link fields are split before they are decoded, so add-on names with "&" arrive intact. Impossible dates (31 February) are ignored, and a note only shows when the date field really took the date.
+- Availability List: open months and seasons no longer put the 1st of the month into the required date field. The month travels as a note and a hidden "Preferred month" field; couples pick the exact day. Rows have an optional Exact date instead of Date.
+- Package Calculator: add-ons have an optional Condition (Drone: "where the venue allows"), and the Extra hours buttons read "Add one extra hour" and "Remove one extra hour".
+- Guest count and Budget ranges no longer overlap (20 to 49 guests, €2,500 to €3,999 …).
+- /packages: the calculator sits closer to Add-ons.
+- Skills: /packages now covers the deposit on Enquire, the thank-you page and Terms; /seo-check applies the title rule to indexed pages and lists the helper-page exceptions; /voice allows buttons of up to five words.
+
 ## 2026-12-15 · Spec refresh
 
 - docs/spec.md now describes the template as built: photo-first, 16 page layouts, 2 CMS collections, booking tools, 8 skills and the Basic plan limits.

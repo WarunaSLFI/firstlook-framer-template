@@ -81,7 +81,7 @@ Reading Line, header (F1–F4 crossfade with slow zoom and a "View the story" bu
 5. **How it works:** six steps from enquiry to delivery.
 6. **Working with your photographer.**
 7. **Add-ons:** Super 8 film €600, Second filmmaker €700, Rehearsal dinner €900, Drone €350, Ceremony and speech films €500, Extra hours €300 / hour.
-8. **Your estimate:** Package Calculator (see 6.1).
+8. **Your estimate:** Package Calculator (see 6.1), set closer to Add-ons (120 / 96 / 72px) because it continues that section.
 9. **Travel note:** Portugal included, flat fee across Europe, flights and two nights at cost outside Europe.
 10. **FAQ:** six questions (payments and the 30% deposit, custom packages, travel, VAT, moving the date, music). None repeat Home's.
 
@@ -96,7 +96,7 @@ Heading "Ask about your date." and the form:
 - Form Prefill note (only shows when a link filled something).
 - Your names *, Email *, Wedding date * (date input), Venue or region *.
 - Package (Not sure yet, Highlights, Feature, Weekend).
-- Guest count (optional) and Budget in EUR (optional), side by side, stacked on phone.
+- Guest count (optional: Fewer than 20, 20 to 49, 50 to 99, 100 to 149, 150 or more) and Budget in EUR (optional: Under €2,500, €2,500 to €3,999, €4,000 to €5,999, €6,000 or more), side by side, stacked on phone. Ranges never overlap.
 - One true thing about you two (optional).
 - Consent checkbox (required) and "Send enquiry" (Sending / Sent / Error states; error reads "Something went wrong. Try again."). Redirects to `/enquire/thank-you`.
 
@@ -166,25 +166,27 @@ HOLLIS & WREN in Italiana caps, +0.15em, with Italiana's swash ampersand. Live t
 
 ### 6.1 Package Calculator (`PackageCalculator.tsx`)
 - Package radio cards, add-on checkboxes, Extra hours stepper, and a summary card with the estimate and the deposit.
-- Add-ons a package already includes show "Included in …" (set per package in "Includes").
-- Controls: Packages (name, From €, Includes), Add-ons (name, price, per hour), Deposit % (30), Show prices, Form page, Button label, Note, No-price note and colours.
-- "Enquire with this" opens `/enquire#package-<name>&addons=…&total=…&deposit=…&pct=…`.
+- Add-ons a package already includes show "Included in …" (set per package in "Includes"). An add-on's optional Condition shows after its price or "Included in …" (Drone: "where the venue allows").
+- Extra hours stepper buttons are announced as "Add one extra hour" and "Remove one extra hour".
+- Controls: Packages (name, From €, Includes), Add-ons (name, price, per hour, condition), Deposit % (30), Show prices, Form page, Button label, Note, No-price note and colours.
+- "Enquire with this" opens `/enquire#package=<name>&addons=…&total=…&deposit=…&pct=…` (each value encoded, so names with "&" survive).
 - "Show prices" off hides all prices and shows "Prices on request. We send a tailored quote after a short call." Keep it matched with "Show card prices".
 
 ### 6.2 Availability List (`AvailabilityList.tsx`)
-- Rows: Month, Status, Open, Date (2027-05 or a full date).
-- Open rows link to `/enquire#date-…`; booked rows are plain text.
+- Rows: Month (or a season, such as Spring 2028), Status, Open, Exact date (optional, full date only).
+- Open rows link to `/enquire#month=…`; booked rows are plain text. The month travels as a note; the couple picks the exact day.
 - The "Example availability" heading stays until the dates are real.
 
 ### 6.3 Form Prefill (`PackagePrefill.tsx`) and Demo Form Lock (`DemoFormLock.tsx`)
 - **Form Prefill** reads the link the visitor arrived from:
   - picks the Package option;
-  - sets the date;
-  - adds the calculator estimate as a hidden "Estimate" field.
+  - notes the chosen month or season and sends it as a hidden "Preferred month" field (the required date stays empty for the couple to pick);
+  - sets a full date only when it is a real date (31 February is ignored) and the field accepted it;
+  - adds the calculator estimate as a hidden "Estimate" field, and clears it when the couple picks a different package.
   - A short note above the fields says what was filled. Nothing shows otherwise.
 - **Demo Form Lock** keeps the demo form from sending:
   - shows "Demo only. Sending is off in this preview." above the fields;
-  - turns the Send button off.
+  - turns the Send button off from the first paint (a style rule and a tiny inline script in the page HTML, before the site's scripts load).
   - Buyers set Send To, then switch "Sending" on (or delete the lock).
 
 ---

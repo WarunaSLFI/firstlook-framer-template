@@ -15,11 +15,12 @@ Where each thing lives:
 - **Package Calculator** ("Your estimate" section on Packages): its controls hold the packages ("From €" and "Includes": add-on names already in that package, comma separated), the add-ons (price, "Per hour") and **Deposit %**. Names must match the add-on cards. Turn **Show prices** off whenever Show card prices is off.
 - **FAQ** (Packages, and the short FAQ on Home): the payments answer says the same deposit % as the calculator, the balance date and any instalments. No question repeated between Home and Packages; at most 6 on Packages.
 - **How it works** (Home and Packages): filmmaker count, delivery weeks and teaser timing match the cards.
-- **Enquire form**: the Package select has one option per package name plus "Not sure yet". Card buttons link to /enquire#package-<name in lowercase with hyphens>, so a new or renamed package needs a matching option, or the prefill quietly does nothing. The Budget select ranges should still make sense for the new prices.
+- **Deposit outside Packages:** the Enquire page ("What happens next", step 03), the Enquiry sent thank-you page and the Terms page (booking and cancellation) all repeat the deposit %. Change them with the calculator's Deposit %.
+- **Enquire form**: the Package select has one option per package name plus "Not sure yet". Card buttons link to /enquire#package-<name in lowercase with hyphens>, so a new or renamed package needs a matching option, or the prefill quietly does nothing. The Guest count and Budget ranges must not overlap ("€2,500 to €3,999", "€4,000 to €5,999") and should still make sense for the new prices.
 
 Steps:
 1. List the change back to the user in one short table (package or add-on, old, new) and confirm.
-2. Edit Package Cards first, then Compare, Add-ons, Package Calculator, FAQ, How it works and the form options.
+2. Edit Package Cards first, then Compare, Add-ons, Package Calculator, FAQ, How it works, the form options, and (for deposit changes) Enquire, the thank-you page and Terms.
 3. If prices are hidden: Show card prices off, calculator Show prices off, and no prices left in the Packages intro, table or add-on cards.
-4. Check Home and Packages at desktop and phone, light and dark: cards stay equal height, buttons sit at the bottom, no label wraps badly. Click one card button and "Enquire with this" and check the form picks the right package.
+4. Check Home and Packages at desktop and phone, light and dark: cards stay equal height, buttons sit at the bottom, no label wraps badly. Click one card button and "Enquire with this" and check the form picks the right package. Search the whole project for the old price and the old deposit % (for example "3,600" and "30%"): nothing should be left.
 5. Reply with a short list of every place you changed.

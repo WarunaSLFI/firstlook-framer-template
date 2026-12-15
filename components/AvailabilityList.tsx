@@ -3,7 +3,8 @@ import { addPropertyControls, ControlType } from "framer"
 
 /**
  * Availability List: month rows with a status. Rows marked "Open" link to the enquiry form
- * and pre-fill its date (e.g. /enquire#date-2027-05). Booked rows are plain text.
+ * and carry the month or season over as a note (e.g. /enquire#month=May%202027); the visitor
+ * then picks the exact day. A full date (2027-05-14) also fills the date field. Booked rows are plain text.
  * Pair it with Form Prefill inside the form.
  * @framerSupportedLayoutWidth any-prefer-fixed
  * @framerSupportedLayoutHeight auto
@@ -35,7 +36,7 @@ export default function AvailabilityList(props) {
         <ul style={{ ...style, listStyle: "none", margin: 0, padding: 0, width: "100%", borderBottom: `1px solid ${lineColor}` }}>
             <style>{`.fl-av .fl-av-m{font-size:17px}@media (min-width:1200px){.fl-av .fl-av-m{font-size:18px}}.fl-av a:focus-visible{outline:2px solid ${textColor};outline-offset:2px;border-radius:4px}.fl-av .fl-av-arrow{display:inline-block;width:14px;transition:transform .3s cubic-bezier(.22,1,.36,1)}@media (hover:hover){.fl-av a:hover .fl-av-arrow{transform:translateX(3px)}}@media (prefers-reduced-motion:reduce){.fl-av .fl-av-arrow{transition:none}}`}</style>
             {list.map((r, i) => {
-                const open = !!r.open && !!r.date
+                const open = !!r.open && !!r.month
                 const rowStyle: React.CSSProperties = {
                     display: "flex",
                     alignItems: "center",
@@ -60,7 +61,7 @@ export default function AvailabilityList(props) {
                     <li key={i} className="fl-av" style={{ margin: 0 }}>
                         {open ? (
                             <a
-                                href={`${formLink}#date-${r.date}`}
+                                href={`${formLink}#month=${encodeURIComponent(r.month)}${/^\d{4}-\d{2}-\d{2}$/.test(r.date || "") ? `&date-${r.date}` : ""}`}
                                 style={rowStyle}
                                 onMouseEnter={() => setHover(i)}
                                 onMouseLeave={() => setHover(-1)}
@@ -101,8 +102,8 @@ addPropertyControls(AvailabilityList, {
             controls: {
                 month: { type: ControlType.String, title: "Month", defaultValue: "May 2027" },
                 status: { type: ControlType.String, title: "Status", defaultValue: "1 date left" },
-                open: { type: ControlType.Boolean, title: "Open", defaultValue: true, description: "Open rows link to the form and pre-fill the date." },
-                date: { type: ControlType.String, title: "Date", defaultValue: "2027-05", placeholder: "2027-05 or 2027-05-14", description: "Year-month (fills the 1st) or a full date." },
+                open: { type: ControlType.Boolean, title: "Open", defaultValue: true, description: "Open rows link to the form and carry this month over as a note." },
+                date: { type: ControlType.String, title: "Exact date", defaultValue: "", placeholder: "2027-05-14 (optional)", description: "Optional. Only a full date fills the form's date field; otherwise the visitor picks the day." },
             },
         },
     },

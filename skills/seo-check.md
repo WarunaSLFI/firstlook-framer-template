@@ -8,7 +8,8 @@ trigger: on-demand
 Check, then reply with a short list, one line each: OK, Fix (page or CMS item, field, what to change) or Ask (needs the user). Change things only when the user asks. Count characters, do not guess.
 
 - **Site:** title and description set in Site Settings, written for the user's studio and city (for example "Name · Wedding videographer in Lisbon"). Locale en-GB unless the user writes in another language.
-- **Static pages:** every page has its own title under 60 characters and its own description under 155 characters. No two pages share a title. Titles end with " · studio name".
+- **Static pages (indexed ones):** every page that search engines can see has its own title under 60 characters and its own description under 155 characters. No two share a title. Titles end with " · studio name".
+- **Exceptions (skip the title rule):** the forward pages (/inquire and any old story slug kept as a forward page) have no title on purpose; they are noindex and only send visitors on. The guide pages (How to edit, Design System, Components) are noindex and may keep " · Firstlook" until you delete them. The thank-you and 404 pages are noindex too: give them a title with the studio name, but no description is needed.
 - **Films:** every item has an SEO description under 155 characters (one sentence about the couple, venue and place). The Film page title uses the item title plus the studio name; flag any that pass 60 characters.
 - **Journal:** every item has an **SEO title** (with " · studio name" the page title must stay under 60 characters; empty leaves the title blank) and an SEO description under 155 characters.
 - **Alt text:** every image on every page and in every CMS item says what is in the photo ("Clara and Oliver laughing under the olive trees"). No file names, no "image of", no keyword lists. Purely decorative images only may be empty.
