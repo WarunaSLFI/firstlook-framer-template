@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 · Story motion: Auto, Scroll or Still
+
+- Film Row has a "Story motion" option. Auto (now the Home default): no pinning; while a story photo is on screen it steps through photos 1–4 by itself (about 3 s each, soft wipe, gentle zoom settle) and pauses when off screen. The photo frame opens softly the first time it scrolls into view.
+- Scroll keeps the pinned scroll story as an option. Still shows photo 1 only (used on /films).
+- Reduced motion, Pause motion and Data Saver: photo 1 only, no reveal.
+
 ## 2026-12-16 · Scroll story on Home
 
 - Home "Recent stories": on desktop and tablet each story row pins for a short scroll and steps through its four photos with a soft left-to-right wipe and a gentle zoom settle. The scroll is smoothed and each photo stays at least about a second, so fast scrolling never flickers. A small four-line progress hint shows where you are.
