@@ -7,6 +7,7 @@
 - The Film Wall uses single-face photos so its tall panels never cut a face.
 - Couple three is now Clara & Oliver (/films/clara-oliver). The old link forwards there.
 - /add-story explains how to set focal points.
+- Sofia & Rui's venue is now Bussaco Palace, to match the new photos.
 
 ## 2026-12-14 · Footer socials
 
