@@ -37,8 +37,10 @@ const KEYFRAMES =
     "@keyframes fpKbA{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--fp-z)) translate(var(--fp-dx),var(--fp-dy))}}" +
     "@keyframes fpKbB{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--fp-z)) translate(var(--fp-dx),var(--fp-dy))}}" +
     "@keyframes fpBreath{from{transform:scale(1)}to{transform:scale(var(--fp-z))}}" +
-    "@keyframes fpZa{from{transform:scale(1)}to{transform:scale(var(--fp-z))}}" +
-    "@keyframes fpZb{from{transform:scale(1)}to{transform:scale(var(--fp-z))}}"
+    "@keyframes fpWipeA{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}" +
+    "@keyframes fpWipeB{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}" +
+    "@keyframes fpSettleA{from{transform:scale(1.04)}to{transform:scale(1)}}" +
+    "@keyframes fpSettleB{from{transform:scale(1.04)}to{transform:scale(1)}}"
 
 export function filmsInOrder(): Story[] {
     const all = Array.from((window.__flFilms || new Map()).values()).filter(
@@ -142,9 +144,33 @@ export default function FilmPreview(props) {
         return () => mq.removeEventListener("change", on)
     }, [])
     const storyOn = !!scrollStory && mode === "hover" && animate && !saveData && n > 1
-    const [sCur, setSCur] = React.useState(0)
-    const [sRuns, setSRuns] = React.useState<number[]>([0, 0, 0, 0])
-    const sFade = wide ? 0.8 : 1
+    // shown = the photo on top; prev = the one being wiped over; turn restarts the wipe.
+    const [story, setStory] = React.useState({ shown: 0, prev: -1, turn: 0 })
+    const want = React.useRef(0) // the photo the scroll (or the phone timer) asks for
+    const lastChange = React.useRef(0)
+    const gate = React.useRef<any>(0)
+    const WIPE = 0.9 // seconds
+    const MIN_HOLD = 950 // ms a photo stays before the next change
+    const commit = React.useCallback(() => {
+        clearTimeout(gate.current)
+        setStory((s) => {
+            const target = want.current
+            if (target === s.shown) return s
+            const wait = MIN_HOLD - (performance.now() - lastChange.current)
+            if (wait > 0) {
+                gate.current = setTimeout(commit, wait + 10)
+                return s
+            }
+            const img = imgs.current[target]
+            if (!img || !img.complete || !img.naturalWidth) {
+                gate.current = setTimeout(commit, 250)
+                return s
+            }
+            lastChange.current = performance.now()
+            return { shown: target, prev: s.shown, turn: s.turn + 1 }
+        })
+    }, [])
+    React.useEffect(() => () => clearTimeout(gate.current), [])
     const cycling = !trigger && animate && n > 1 && (loopMode || (hoverPhotos !== false && canHover && hovering))
 
     // Loop mode: mount photos 2-4 after the page has loaded. Hover mode: on first hover.
@@ -162,14 +188,13 @@ export default function FilmPreview(props) {
         if (hovering && hoverPhotos !== false) setReady(true)
     }, [animate, n, loopMode, storyOn, hovering, ready])
 
-    // Scroll story, desktop/tablet: pin the row inside its list item and step with the scroll.
+    // Scroll story, desktop/tablet: pin the row inside its list item. The scroll position is
+    // smoothed (settles in about half a second) before it picks a photo, and commit() keeps each
+    // photo at least MIN_HOLD, then jumps straight to the wanted photo with one soft wipe.
     const topRef = React.useRef(0)
     React.useLayoutEffect(() => {
         const el = ref.current
-        if (!storyOn || !wide || !el) {
-            setSCur(0)
-            return
-        }
+        if (!storyOn || !wide || !el) return
         const track = el.closest<HTMLElement>(`[data-framer-name="${trackLayer || "Row Item"}"]`)
         if (!track) return
         let row: HTMLElement = el
@@ -184,40 +209,57 @@ export default function FilmPreview(props) {
             row.style.top = `${Math.round(top)}px`
             track.style.minHeight = `${Math.round(rh + (window.innerHeight * (pinDistance ?? 80)) / 100)}px`
         }
-        let raf = 0
-        const read = () => {
-            raf = 0
+        const raw = () => {
             const r = track.getBoundingClientRect()
             const span = r.height - row.offsetHeight
-            const p = span > 0 ? Math.min(1, Math.max(0, (topRef.current - r.top) / span)) : 0
-            const next = Math.min(n - 1, Math.floor(p * n))
-            setSCur((c) => (c === next ? c : next))
+            return span > 0 ? Math.min(1, Math.max(0, (topRef.current - r.top) / span)) : 0
         }
-        const onScroll = () => {
-            if (!raf) raf = requestAnimationFrame(read)
+        let smooth = raw()
+        let last = performance.now()
+        let raf = 0
+        const frame = (now: number) => {
+            raf = 0
+            const dt = Math.min(0.1, (now - last) / 1000)
+            last = now
+            const target = raw()
+            smooth += (target - smooth) * (1 - Math.exp(-dt / 0.16)) // ~0.5 s to settle
+            if (Math.abs(target - smooth) < 0.002) smooth = target
+            const next = Math.min(n - 1, Math.floor(smooth * n))
+            if (next !== want.current) {
+                want.current = next
+                commit()
+            }
+            if (smooth !== target) raf = requestAnimationFrame(frame)
+        }
+        const kick = () => {
+            if (!raf) {
+                last = performance.now()
+                raf = requestAnimationFrame(frame)
+            }
         }
         const onResize = () => {
             place()
-            onScroll()
+            kick()
         }
         place()
-        read()
+        want.current = Math.min(n - 1, Math.floor(smooth * n))
+        commit()
         const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null
         ro?.observe(row)
-        window.addEventListener("scroll", onScroll, { passive: true })
+        window.addEventListener("scroll", kick, { passive: true })
         window.addEventListener("resize", onResize)
         return () => {
             cancelAnimationFrame(raf)
             ro?.disconnect()
-            window.removeEventListener("scroll", onScroll)
+            window.removeEventListener("scroll", kick)
             window.removeEventListener("resize", onResize)
             track.style.minHeight = keep.min
             row.style.position = keep.pos
             row.style.top = keep.top
         }
-    }, [storyOn, wide, n, pinDistance, trackLayer])
+    }, [storyOn, wide, n, pinDistance, trackLayer, commit])
 
-    // Scroll story, phones: hold about 3 s, fade about 1 s, only while on screen.
+    // Scroll story, phones: hold about 3 s, then one soft wipe, only while on screen.
     React.useEffect(() => {
         if (!storyOn || wide || !ready) return
         let alive = true
@@ -225,27 +267,33 @@ export default function FilmPreview(props) {
         const tick = () => {
             if (!alive) return
             if (!document.hidden && onScreen.current) {
-                setSCur((c) => {
-                    const next = (c + 1) % n
-                    const img = next === 0 ? null : imgs.current[next]
-                    return next === 0 || (img && img.complete && img.naturalWidth) ? next : c
-                })
+                want.current = (want.current + 1) % n
+                commit()
             }
-            timer = setTimeout(tick, 4000)
+            timer = setTimeout(tick, (3 + WIPE) * 1000)
         }
         timer = setTimeout(tick, 3000)
         return () => {
             alive = false
             clearTimeout(timer)
-            setSCur(0)
         }
-    }, [storyOn, wide, ready, n])
+    }, [storyOn, wide, ready, n, commit])
 
-    // Restart the slow zoom each time a photo comes back.
-    const shown = storyOn && ready ? sCur : 0
+    // Back to photo 1, still, when the story switches off (reduced motion, Pause motion, Save-Data).
     React.useEffect(() => {
-        if (shown > 0) setSRuns((r) => r.map((v, k) => (k === shown ? v + 1 : v)))
-    }, [shown])
+        if (!storyOn) {
+            want.current = 0
+            clearTimeout(gate.current)
+            setStory({ shown: 0, prev: -1, turn: 0 })
+        }
+    }, [storyOn])
+    // The photo under the wipe can be hidden once the wipe is done.
+    React.useEffect(() => {
+        if (story.prev < 0) return
+        const t = setTimeout(() => setStory((s) => (s.turn === story.turn ? { ...s, prev: -1 } : s)), WIPE * 1000 + 80)
+        return () => clearTimeout(t)
+    }, [story.turn])
+    const shown = storyOn && ready ? story.shown : 0
 
     // Zoom on photo 1 from the start in loop mode.
     React.useEffect(() => {
@@ -400,23 +448,51 @@ export default function FilmPreview(props) {
         >
             <style>{KEYFRAMES}</style>
             {storyOn && ready
-                ? photos.map((p, k) =>
-                      k === 0 ? null : (
-                          <img
+                ? photos.map((p, k) => {
+                      // Photo 1 lives in the card's own image underneath; this copy is only drawn
+                      // when the story wipes back to it.
+                      const top = k === story.shown
+                      const under = k === story.prev
+                      const wiping = top && story.turn > 0
+                      const visible = under || (top && (k > 0 || story.turn > 0))
+                      const ab = story.turn % 2 ? "A" : "B"
+                      const feather = "linear-gradient(90deg, #000 44%, transparent 52%)"
+                      return (
+                          <div
                               key={"s" + k}
-                              ref={(el) => {
-                                  imgs.current[k] = el
-                              }}
-                              src={p.src}
-                              srcSet={p.srcSet}
-                              sizes={imageSizes || (boxW ? `${boxW}px` : "(max-width: 809px) 100vw, 60vw")}
-                              alt=""
-                              aria-hidden={true}
-                              loading="lazy"
-                              decoding="async"
-                              draggable={false}
+                              aria-hidden="true"
                               style={
                                   {
+                                      position: "absolute",
+                                      inset: 0,
+                                      overflow: "hidden",
+                                      zIndex: top ? 2 : 1,
+                                      visibility: visible ? "visible" : "hidden",
+                                      WebkitMaskImage: wiping ? feather : undefined,
+                                      maskImage: wiping ? feather : undefined,
+                                      WebkitMaskSize: "300% 100%",
+                                      maskSize: "300% 100%",
+                                      WebkitMaskRepeat: "no-repeat",
+                                      maskRepeat: "no-repeat",
+                                      WebkitMaskPosition: "0 0",
+                                      maskPosition: "0 0",
+                                      animation: wiping ? `fpWipe${ab} ${WIPE}s cubic-bezier(0.65, 0, 0.35, 1) both` : "none",
+                                      pointerEvents: "none",
+                                  } as React.CSSProperties
+                              }
+                          >
+                              <img
+                                  ref={(el) => {
+                                      imgs.current[k] = el
+                                  }}
+                                  src={p.src}
+                                  srcSet={p.srcSet}
+                                  sizes={imageSizes || (boxW ? `${boxW}px` : "(max-width: 809px) 100vw, 60vw")}
+                                  alt=""
+                                  loading="lazy"
+                                  decoding="async"
+                                  draggable={false}
+                                  style={{
                                       position: "absolute",
                                       inset: 0,
                                       width: "100%",
@@ -424,18 +500,13 @@ export default function FilmPreview(props) {
                                       objectFit: "cover",
                                       objectPosition: `${p.positionX || focus + "%"} ${p.positionY || "50%"}`,
                                       transformOrigin: `${p.positionX || focus + "%"} ${p.positionY || "50%"}`,
-                                      zIndex: k === shown ? 2 : 1,
-                                      opacity: k === shown ? 1 : 0,
-                                      transition: `opacity ${sFade}s ${FADE_EASE}`,
-                                      animation: k === shown && sRuns[k] ? `${sRuns[k] % 2 ? "fpZa" : "fpZb"} 7s ${EASE} forwards` : "none",
-                                      "--fp-z": "1.04",
+                                      animation: wiping ? `fpSettle${ab} 1.6s ${EASE} both` : "none",
                                       userSelect: "none",
-                                      pointerEvents: "none",
-                                  } as React.CSSProperties
-                              }
-                          />
+                                  }}
+                              />
+                          </div>
                       )
-                  )
+                  })
                 : null}
             {storyOn ? (
                 <div
@@ -443,7 +514,9 @@ export default function FilmPreview(props) {
                     style={{ position: "absolute", left: 16, bottom: 16, zIndex: 3, display: "flex", gap: 6, padding: "9px 10px", borderRadius: 4, background: "rgba(14,14,13,0.32)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)", pointerEvents: "none" }}
                 >
                     {photos.map((_, i) => (
-                        <span key={i} style={{ display: "block", width: 18, height: 2, background: "#F2EEE7", opacity: i <= shown ? 0.95 : 0.35, transition: `opacity ${sFade}s ${FADE_EASE}` }} />
+                        <span key={i} style={{ position: "relative", display: "block", width: 18, height: 2, background: "rgba(242,238,231,0.35)", overflow: "hidden" }}>
+                            <span style={{ position: "absolute", inset: 0, background: "#F2EEE7", transformOrigin: "left center", transform: `scaleX(${i <= shown ? 1 : 0})`, transition: `transform ${WIPE}s cubic-bezier(0.65, 0, 0.35, 1)` }} />
+                        </span>
                     ))}
                 </div>
             ) : null}
