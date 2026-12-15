@@ -36,12 +36,12 @@ function useReducedMotion() {
 
 // Later photos wait until the page has loaded, the browser is idle and a short pause has passed,
 // then each panel fetches only its NEXT photo (photo 3 loads while photo 2 is showing).
-function useLoadLater() {
+function useLoadLater(delay = 2500) {
     const [later, setLater] = React.useState(false)
     React.useEffect(() => {
         const go = () => {
             const idle = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 300))
-            setTimeout(() => idle(() => setLater(true)), 2500)
+            setTimeout(() => idle(() => setLater(true)), delay)
         }
         if (document.readyState === "complete") go()
         else window.addEventListener("load", go, { once: true })
@@ -54,10 +54,17 @@ function useLoadLater() {
  * Photo Strip: vertical photo panels side by side. Each panel slowly crossfades through up to 3 photos
  * with a gentle Ken Burns zoom; panels are staggered so they never change at the same time.
  * Reduced motion and the Framer canvas show the first photo of each panel, still.
+ * Hero media = Video swaps the panels for one muted background video (file or Vimeo/YouTube link):
+ * poster first, video after page load, poster only for reduced motion, Save-Data and phones without a phone video.
  * @framerSupportedLayoutWidth fixed
  * @framerSupportedLayoutHeight fixed
  */
 export default function PhotoStrip(props) {
+    if (props.media === "Video") return <HeroVideo {...props} />
+    return <PhotoPanels {...props} />
+}
+
+function PhotoPanels(props) {
     const { panels = [], show, gap, gapColor, inset, radius, fade, hold, zoom, stagger, placeholder, style } = props
     const reduce = useReducedMotion()
     const later = useLoadLater()
@@ -204,12 +211,171 @@ function PanelView({ panel, slot, count, fade, hold, zoom, stagger, radius, plac
     )
 }
 
-PhotoStrip.defaultProps = { panels: [], show: "1,2,3,4", gap: 6, gapColor: "rgba(0,0,0,0)", inset: 6, radius: 4, fade: 1.2, hold: 5, zoom: 1.06, stagger: 1.3, placeholder: "rgba(128,120,110,0.12)" }
+// ---------- Hero media: Video ----------
+
+// A Vimeo or YouTube page link becomes a muted, looping background embed (no controls, no cookies where possible).
+export function embedUrl(link?: string): string | null {
+    const u = String(link || "").trim()
+    if (!u) return null
+    let m = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/)
+    if (m) {
+        const id = m[1]
+        return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&fs=0`
+    }
+    m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]{6,}))?/i)
+    if (m) {
+        const h = m[2] || (u.match(/[?&]h=([0-9a-f]+)/i) || [])[1]
+        return `https://player.vimeo.com/video/${m[1]}?background=1&autoplay=1&loop=1&muted=1&dnt=1${h ? `&h=${h}` : ""}`
+    }
+    return null
+}
+
+function useMatch(query: string) {
+    const [on, setOn] = React.useState(false)
+    React.useEffect(() => {
+        const mq = window.matchMedia(query)
+        const f = () => setOn(mq.matches)
+        f()
+        mq.addEventListener("change", f)
+        return () => mq.removeEventListener("change", f)
+    }, [query])
+    return on
+}
+
+function HeroVideo(props) {
+    const { video, phoneVideo, videoLink, poster, posterFocus = 50, posterFocusY = 50, videoShade = 0.15, inset, radius, gapColor, placeholder, style } = props
+    const reduce = useReducedMotion()
+    const later = useLoadLater(300)
+    const phone = useMatch("(max-width: 809.98px)")
+    const isCanvas = RenderTarget.current() === RenderTarget.canvas
+    const saveData = typeof navigator !== "undefined" && !!(navigator as any).connection?.saveData
+
+    const file: string = (phone ? phoneVideo : video) || ""
+    const embed = !phone && !video ? embedUrl(videoLink) : null
+    const allowed = !isCanvas && !saveData && later && (file || embed)
+
+    // Mount once motion is allowed; after that, Pause motion only pauses (the frame stays) instead of unmounting.
+    const [mounted, setMounted] = React.useState(false)
+    React.useEffect(() => {
+        if (allowed && !reduce) setMounted(true)
+        if (!allowed) setMounted(false)
+    }, [allowed, reduce])
+
+    const [shown, setShown] = React.useState(false)
+    React.useEffect(() => setShown(false), [file, embed])
+
+    const box = React.useRef<HTMLDivElement>(null)
+    const vid = React.useRef<HTMLVideoElement>(null)
+    const onScreen = React.useRef(true)
+    const [size, setSize] = React.useState({ w: 0, h: 0 })
+
+    React.useEffect(() => {
+        const el = box.current
+        if (!el) return
+        const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight })) : null
+        ro?.observe(el)
+        setSize({ w: el.clientWidth, h: el.clientHeight })
+        const io = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver((e) => {
+            onScreen.current = e[0].isIntersecting
+            sync()
+        }) : null
+        io?.observe(el)
+        return () => {
+            ro?.disconnect()
+            io?.disconnect()
+        }
+    }, [])
+
+    const sync = () => {
+        const v = vid.current
+        if (!v) return
+        v.muted = true
+        if (!reduceRef.current && onScreen.current && !document.hidden) v.play().catch(() => {})
+        else v.pause()
+    }
+    const reduceRef = React.useRef(reduce)
+    reduceRef.current = reduce
+    React.useEffect(sync, [reduce, mounted, file])
+    React.useEffect(() => {
+        document.addEventListener("visibilitychange", sync)
+        return () => document.removeEventListener("visibilitychange", sync)
+    }, [])
+
+    // Embeds can't be paused from outside, so Pause motion / reduced motion falls back to the poster.
+    const showEmbed = mounted && !!embed && !reduce
+    const cover = size.w && size.h ? { w: Math.max(size.w, (size.h * 16) / 9), h: Math.max(size.h, (size.w * 9) / 16) } : { w: 0, h: 0 }
+    const fadeIn = { opacity: shown ? 1 : 0, transition: "opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1)" }
+
+    return (
+        <div style={{ ...style, position: "relative", width: "100%", height: "100%", padding: inset, boxSizing: "border-box", background: gapColor }}>
+            <div ref={box} style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", borderRadius: radius, background: placeholder, isolation: "isolate" }}>
+                {poster?.src && (
+                    <img
+                        src={poster.src}
+                        srcSet={poster.srcSet}
+                        sizes="100vw"
+                        alt={poster.alt || ""}
+                        loading="eager"
+                        decoding="async"
+                        // @ts-ignore fetchpriority is valid HTML
+                        fetchpriority="high"
+                        draggable={false}
+                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: `${posterFocus}% ${posterFocusY}%`, userSelect: "none" }}
+                    />
+                )}
+                {mounted && file && (
+                    <video
+                        ref={vid}
+                        src={file}
+                        muted
+                        loop
+                        playsInline
+                        autoPlay={!reduce}
+                        preload="auto"
+                        disablePictureInPicture
+                        aria-hidden
+                        tabIndex={-1}
+                        onPlaying={() => setShown(true)}
+                        onLoadedData={sync}
+                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: `${posterFocus}% ${posterFocusY}%`, pointerEvents: "none", ...fadeIn }}
+                    />
+                )}
+                {showEmbed && (
+                    <iframe
+                        src={embed!}
+                        title="Background video"
+                        aria-hidden
+                        tabIndex={-1}
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        loading="eager"
+                        onLoad={() => setTimeout(() => setShown(true), 900)}
+                        style={{ position: "absolute", left: "50%", top: "50%", width: cover.w, height: cover.h, transform: "translate(-50%, -50%)", border: 0, pointerEvents: "none", ...fadeIn }}
+                    />
+                )}
+                {videoShade > 0 && <div aria-hidden style={{ position: "absolute", inset: 0, background: `rgba(14,14,13,${videoShade})`, pointerEvents: "none" }} />}
+            </div>
+        </div>
+    )
+}
+
+PhotoStrip.defaultProps = { media: "Photos", posterFocus: 50, posterFocusY: 50, videoShade: 0.15, panels: [], show: "1,2,3,4", gap: 6, gapColor: "rgba(0,0,0,0)", inset: 6, radius: 4, fade: 1.2, hold: 5, zoom: 1.06, stagger: 1.3, placeholder: "rgba(128,120,110,0.12)" }
+
+const isVideo = (p) => p.media === "Video"
+const isPhotos = (p) => p.media !== "Video"
 
 addPropertyControls(PhotoStrip, {
+    media: { type: ControlType.Enum, title: "Hero media", options: ["Photos", "Video"], optionTitles: ["Photos", "Video"], displaySegmentedControl: true, defaultValue: "Photos" },
+    poster: { type: ControlType.ResponsiveImage, title: "Poster", hidden: isPhotos, description: "Shows first, on phones without a phone video, and when motion is paused or reduced." },
+    posterFocus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, hidden: isPhotos },
+    posterFocusY: { type: ControlType.Number, title: "Focus Y", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, hidden: isPhotos, description: "Keep faces in frame: lower = show more of the top." },
+    video: { type: ControlType.File, title: "Video", allowedFileTypes: ["mp4", "webm"], hidden: isPhotos, description: "Muted loop, 10–20 s, 1920 wide, under 8 MB. Plays on desktop and tablet." },
+    videoLink: { type: ControlType.String, title: "Or link", placeholder: "Vimeo or YouTube link", hidden: isPhotos, description: "Used when Video is empty. Desktop and tablet only." },
+    phoneVideo: { type: ControlType.File, title: "Phone video", allowedFileTypes: ["mp4", "webm"], hidden: isPhotos, description: "Optional lighter file (720 wide, under 3 MB). Empty = poster on phones." },
+    videoShade: { type: ControlType.Number, title: "Extra shade", min: 0, max: 0.6, step: 0.05, defaultValue: 0.15, hidden: isPhotos, description: "Darkens the video a little so the hero text stays readable." },
     panels: {
         type: ControlType.Array,
         title: "Panels",
+        hidden: isVideo,
         maxCount: 4,
         control: {
             type: ControlType.Object,
@@ -223,12 +389,12 @@ addPropertyControls(PhotoStrip, {
             },
         },
     },
-    show: { type: ControlType.String, title: "Show", defaultValue: "1,2,3,4", description: "Which panels to show, e.g. 1,3 on phone." },
-    fade: { type: ControlType.Number, title: "Fade", min: 0.3, max: 4, step: 0.1, unit: "s", defaultValue: 1.2 },
-    hold: { type: ControlType.Number, title: "Hold", min: 2, max: 15, step: 0.5, unit: "s", defaultValue: 5 },
-    zoom: { type: ControlType.Number, title: "Zoom", min: 1, max: 1.2, step: 0.01, defaultValue: 1.06 },
-    stagger: { type: ControlType.Number, title: "Stagger", min: 0, max: 5, step: 0.1, unit: "s", defaultValue: 1.3 },
-    gap: { type: ControlType.Number, title: "Gap", min: 0, max: 24, step: 1, unit: "px", defaultValue: 6 },
+    show: { hidden: isVideo, type: ControlType.String, title: "Show", defaultValue: "1,2,3,4", description: "Which panels to show, e.g. 1,3 on phone." },
+    fade: { hidden: isVideo, type: ControlType.Number, title: "Fade", min: 0.3, max: 4, step: 0.1, unit: "s", defaultValue: 1.2 },
+    hold: { hidden: isVideo, type: ControlType.Number, title: "Hold", min: 2, max: 15, step: 0.5, unit: "s", defaultValue: 5 },
+    zoom: { hidden: isVideo, type: ControlType.Number, title: "Zoom", min: 1, max: 1.2, step: 0.01, defaultValue: 1.06 },
+    stagger: { hidden: isVideo, type: ControlType.Number, title: "Stagger", min: 0, max: 5, step: 0.1, unit: "s", defaultValue: 1.3 },
+    gap: { hidden: isVideo, type: ControlType.Number, title: "Gap", min: 0, max: 24, step: 1, unit: "px", defaultValue: 6 },
     gapColor: { type: ControlType.Color, title: "Gap colour", defaultValue: "rgba(0,0,0,0)", description: "Use the page Background token so gaps follow light/dark." },
     inset: { type: ControlType.Number, title: "Edge", min: 0, max: 48, step: 1, unit: "px", defaultValue: 6 },
     radius: { type: ControlType.Number, title: "Radius", min: 0, max: 12, step: 1, unit: "px", defaultValue: 4 },

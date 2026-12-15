@@ -9,6 +9,7 @@ Ask which photos to replace and get the user's own files. Only use photos the us
 
 Where photos live:
 - **Hero:** the **Photo Strip** on Home. Edit its **Panels**: up to 4 panels with 3 photos each. Use vertical photos about 1080×1920. Each photo has a **Focus X** (0–100) so faces stay in frame; **Show** picks which panels appear per breakpoint (for example 1,3 on Phone). Never use a hero photo that is also a story cover.
+- **Hero video (optional):** on the Photo Strip set **Hero media** to **Video**. Add a **Poster** first (it shows while the video loads, on phones without a phone video, and when motion is paused or reduced) and set **Focus X / Focus Y** so faces stay in frame. Then either upload a **Video** (MP4 or WebM, muted loop, 10–20 s, 1920 wide, under 8 MB) or paste a Vimeo or YouTube link in **Or link** (desktop and tablet only). **Phone video** is optional: a lighter 720-wide file under 3 MB; leave it empty and phones show the poster. **Extra shade** (default 0.15) keeps the hero text readable over bright footage. Switch back to **Photos** at any time; the panels are kept.
 - **Stories:** Films items: **Cover** (F1), **Photo 2–4**, **Scope cover** and **Gallery** (F1–F4 only). Landscape about 2400×1350, all four from the same couple and day. To add a whole new story, run /add-story.
 - **Studio portrait:** the photo in "Meet Ana & Tom" on Home and the portrait on About.
 - **Social strip:** the five **Reel Card** instances in "Little moments" on Home (**Still** property, vertical about 1080×1920).

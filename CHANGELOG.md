@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 · Optional hero video
+
+- Photo Strip: new **Hero media** switch, Photos (default) or Video. Video mode plays one muted, looping, inline background video from an uploaded MP4/WebM or a Vimeo/YouTube link, over a poster that shows first.
+- Loads after the page has loaded; phones use an optional lighter Phone video or keep the poster; reduced motion and Save-Data keep the poster and load nothing; Pause motion pauses it; it pauses off screen. Extra shade keeps the hero text readable.
+- New poster Focus X / Focus Y so faces stay in frame. The demo still uses photos, so it loads no video.
+- /swap-photos, /rebrand, /speed-check and the Start here page explain the switch.
+
 ## 2026-12-15 · Eight more skills and Start here
 
 - New skills: /swap-photos, /add-journal, /add-testimonial, /connect-form, /new-page, /translate, /accessibility-check and /speed-check (16 in all). Each was tried in a fresh copy of the project.

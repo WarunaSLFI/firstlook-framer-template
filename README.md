@@ -10,7 +10,7 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 
 - **16 page layouts:** 14 static pages (Home, Films, Packages, About, Enquire, Thank-you, Journal, Privacy, Terms, Licences, 404, How to edit, Design system, Components) and 2 CMS pages (Film story, Journal post), plus two tiny forward pages for old links
 - **2 CMS collections:** Films and Journal, so it fits Framer's Basic plan
-- **Photo strip hero:** tall photo panels side by side (4 on desktop, 2 on tablet and phone), each slowly crossfading through 3 photos with a gentle zoom, staggered so they never change together; the first photo only for reduced motion. View the story opens the story lightbox.
+- **Photo strip hero:** tall photo panels side by side (4 on desktop, 2 on tablet and phone), each slowly crossfading through 3 photos with a gentle zoom, staggered so they never change together; the first photo only for reduced motion. View the story opens the story lightbox. Optional **Hero media = Video**: one muted background loop (MP4/WebM upload or a Vimeo/YouTube link) with a poster first, a lighter phone file or the poster on phones, and the poster only for reduced motion, Save-Data and Pause motion. The demo uses photos.
 - **Photo-first:** no video files anywhere, so the site stays light and fast.
 - **Photo stories:** each wedding is four photos that crossfade on the story page (cards zoom their cover gently on hover), with an optional click-to-load Vimeo or YouTube film when you add a link
 - **Light and dark mode:** one toggle, every colour has both modes
@@ -41,7 +41,7 @@ Full details: [`docs/spec.md`](docs/spec.md).
 - **Demo photos:** the six demo couples and the social strip photos are made for this template, with one shared grade. You may keep them in sites you build with Firstlook. They show fictional couples, so never present them as your own clients’ weddings, and swap in your own work when you can (Films collection: Cover, Photo 2, Photo 3, Photo 4 and Gallery; Reel Card: Still). Set a focal point on the faces of every story photo.
 - **Vows audio:** the demo Vows, Toast and Ambience clips are short placeholders made for this template (no voices). Replace them with your own couple's audio.
 - **Photo tips:** 16:9 photos about 2400 px wide (social photos 1080 × 1920), JPG around 80–85 quality. Framer serves smaller AVIF/WebP copies automatically. Give every photo real alt text.
-- **Hero strip tips:** select Photo Strip in the hero and edit its Panels: up to 4 panels with 3 photos each, plus a Focus X per photo so faces and hands stay in frame. Use vertical 9:16 photos about 1080 × 1920. Fade, Hold, Zoom and Stagger set the pace; Show picks which panels appear per breakpoint (e.g. 1,3 on Phone).
+- **Hero strip tips:** select Photo Strip in the hero and edit its Panels: up to 4 panels with 3 photos each, plus a Focus X per photo so faces and hands stay in frame. Use vertical 9:16 photos about 1080 × 1920. Fade, Hold, Zoom and Stagger set the pace; Show picks which panels appear per breakpoint (e.g. 1,3 on Phone). For a video hero, set Hero media to Video, add a Poster (Focus X / Y), then a Video file (under 8 MB) or a Vimeo/YouTube link, and optionally a Phone video (under 3 MB).
 - **Licences:** Legal → Licences covers the photos, the sample sound and the fonts. Update it if you add stock photos or music.
 
 ## Edit once: studio details
