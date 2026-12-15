@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 · New story photos
+
+- All six stories have a new, more natural photo set: soft overcast light, close framing and a different look and place for each couple. Covers, hover photos, story headers, galleries, the lightbox, the Film Wall, Film Row and Film Card defaults, the hero "View the story" button and the Design System and Components pages all use the new photos.
+- Gallery crops were remade from the new first and second photos, and every photo has a new focal point on the faces and new alt text.
+- Story details now match the photos: Maya & Jonah marry in London, Clara & Oliver in a snowy wooden chapel in Røros, Sofia & Rui in a museum courtyard in Porto. Two couples are new: Elin & Viktor (Smögen, Sweden) and Beatriz & Tiago (Alfama, Lisbon). Their old links forward to the new pages and are hidden from search.
+- Testimonial places and design-system samples were updated to match.
+
 ## 2026-12-15 · Optional hero video
 
 - Photo Strip: new **Hero media** switch, Photos (default) or Video. Video mode plays one muted, looping, inline background video from an uploaded MP4/WebM or a Vimeo/YouTube link, over a poster that shows first.

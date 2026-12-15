@@ -120,11 +120,11 @@ List of posts (category · date · read time on one line). Post: Reading Line, h
 ## 4. CMS (2 collections)
 
 ### 4.1 Films (6 demo stories)
-Title, Slug, Venue, Location, Date, Type (Wedding / Elopement / Destination), Runtime, Shot on, Featured, Cover (F1, also the share image), Photo 2–4 (F2–F4), Scope cover, Summary, The day, What we loved, The edit (rich text), Gallery (F1–F4), Couple quote, SEO description, Music, Camera, Vendors, Film URL.
+Title, Slug, Venue, Location, Date, Type (Wedding / Elopement / Destination), Runtime, Shot on, Featured, Cover (F1, also the share image), Photo 2–4 (F2–F4), Scope cover, Summary, The day, What we loved, The edit (rich text), Gallery (F1–F4 plus two close crops of F1 and F2), Couple quote, SEO description, Music, Camera, Vendors, Film URL.
 
 Every image has alt text and a focal point on the faces; code components crop around it.
 
-Demo couples: Inês & Daniel (Quinta da Regaleira, Sintra), Clara & Oliver (Douro Valley), Maya & Jonah (Lake Como), Hannah & Theo (Algarve), Sofia & Rui (Bussaco Palace), Elena & Marta (Mallorca). Two of the six are same-sex couples.
+Demo couples: Inês & Daniel (Quinta da Regaleira, Sintra), Maya & Jonah (Old Marylebone Town Hall, London), Clara & Oliver (a wooden chapel in Røros, Norway, in winter), Sofia & Rui (a museum courtyard in Porto), Elin & Viktor (the granite shore at Smögen, Sweden) and Beatriz & Tiago (Alfama, Lisbon). Old story links /films/elena-marta and /films/hannah-theo forward to the new pages.
 
 ### 4.2 Journal (4 demo posts)
 Title, Slug, Category, Date, Read time, Cover, Excerpt, Body (rich text), SEO title, SEO description. The page title is "SEO title · studio name" and stays under 60 characters.
