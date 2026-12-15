@@ -259,6 +259,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
                             style={
                                 {
                                     position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover",
+                                    objectPosition: `${(s.img as any).positionX || "50%"} ${(s.img as any).positionY || "50%"}`,
                                     zIndex: s.active ? 2 : 1,
                                     animation: reduce ? "none" : `slbIn ${fade}s ${FADE_EASE} both, slbKb ${hold + fade * 2}s linear forwards`,
                                     "--slb-z": String(zoom),

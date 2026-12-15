@@ -17,7 +17,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  * @framerSupportedLayoutHeight fixed
  */
 
-type Img = { src?: string; srcSet?: string; alt?: string }
+type Img = { src?: string; srcSet?: string; alt?: string; positionX?: string; positionY?: string }
 export type Story = { id: string; title: string; photos: Img[]; el: HTMLElement; href?: string }
 
 declare global {
@@ -158,7 +158,7 @@ export default function FilmPreview(props) {
         const el = ref.current
         if (!el || isCanvas || !opens) return
         window.__flFilms = window.__flFilms || new Map()
-        window.__flFilms.set(id, { id, title: title || "", photos: photos.map((p) => ({ src: p.src, srcSet: p.srcSet, alt: p.alt })), el, href: storyLink || undefined })
+        window.__flFilms.set(id, { id, title: title || "", photos: photos.map((p) => ({ src: p.src, srcSet: p.srcSet, alt: p.alt, positionX: p.positionX, positionY: p.positionY })), el, href: storyLink || undefined })
         return () => {
             window.__flFilms?.delete(id)
         }
@@ -327,8 +327,8 @@ export default function FilmPreview(props) {
                                 width: "100%",
                                 height: "100%",
                                 objectFit: "cover",
-                                objectPosition: `${focus}% 50%`,
-                                transformOrigin: `${focus}% 50%`,
+                                objectPosition: `${p.positionX || focus + "%"} ${p.positionY || "50%"}`,
+                                transformOrigin: `${p.positionX || focus + "%"} ${p.positionY || "50%"}`,
                                 zIndex: active ? 2 : leaving ? 1 : 0,
                                 opacity: active || leaving ? 1 : 0,
                                 transition: active && (k > 0 || run > 1 || !loopMode) ? `opacity ${hFade}s ${FADE_EASE}` : "none",
@@ -403,7 +403,7 @@ addPropertyControls(FilmPreview, {
     photo3: { type: ControlType.ResponsiveImage, title: "Photo 3" },
     photo4: { type: ControlType.ResponsiveImage, title: "Photo 4" },
     imageSizes: { type: ControlType.String, title: "Image sizes", placeholder: "auto", description: "How wide the photos show, e.g. 320px. Leave empty to measure automatically." },
-    focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50 },
+    focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, description: "Used when a photo has no focal point of its own (set one on the image in the CMS)." },
     mode: { type: ControlType.Enum, title: "Mode", options: ["hover", "loop", "trigger"], optionTitles: ["Hover", "Loop", "Trigger"], displaySegmentedControl: true, defaultValue: "hover" },
     hoverPhotos: { type: ControlType.Boolean, title: "Hover photos", defaultValue: true, description: "Hover mode: crossfade photos 2–4 while hovered. Off: photo 1 stays; only the cursor label shows.", hidden: (p: any) => p.mode !== "hover" },
     title: { type: ControlType.String, title: "Title" },

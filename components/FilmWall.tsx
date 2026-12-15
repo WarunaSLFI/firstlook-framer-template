@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
 interface Still {
-    image?: { src?: string; srcSet?: string; alt?: string }
+    image?: { src?: string; srcSet?: string; alt?: string; positionX?: string; positionY?: string }
     caption?: string
     link?: string
 }
@@ -233,7 +233,7 @@ export default function FilmWall(props: Props) {
                                     alt={showCaptions && still?.caption && still?.link ? "" : img.alt || still?.caption || ""}
                                     draggable={false}
                                     loading="lazy"
-                                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", pointerEvents: "none" }}
+                                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `${img.positionX || "50%"} ${img.positionY || "50%"}`, display: "block", pointerEvents: "none" }}
                                 />
                             ) : (
                                 <div style={{ width: "100%", height: "100%", background: "rgba(127,127,127,0.18)" }} />

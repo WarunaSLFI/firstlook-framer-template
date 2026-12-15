@@ -193,7 +193,7 @@ A CMS detail page counts as one page, not one per item. We should still verify t
 1. **Inês & Daniel**: Quinta da Regaleira, Sintra, PT. Wedding. 12:48. Featured.
 2. **Maya & Jonah**: Lake Como (villa), IT. Destination. 14:05. Featured.
 3. **Sofia & Rui**: Bussaco Forest, PT. Elopement. 05:32.
-4. **Clara & Amir**: Douro Valley vineyard, PT. Wedding. 11:20.
+4. **Clara & Oliver**: Douro Valley vineyard, PT. Wedding. 11:20.
 5. **Elena & Marta**: Mallorca finca, ES. Destination. 09:47.
 6. **Hannah & Theo**: Isle of Skye, UK. Elopement. 04:58.
 

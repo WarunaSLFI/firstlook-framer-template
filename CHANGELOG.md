@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 · New story photos
+
+- All six stories have new close-up photos (F1–F4 and the gallery), and Home and About have a new studio portrait.
+- Every story photo has a focal point on the faces. Story Preview, Film Wall and Story Lightbox now follow each photo's focal point (Focus X is only a fallback).
+- The Film Wall uses single-face photos so its tall panels never cut a face.
+- Couple three is now Clara & Oliver (/films/clara-oliver). The old link forwards there.
+- /add-story explains how to set focal points.
+
 ## 2026-12-14 · Footer socials
 
 - TikTok joins Instagram and Vimeo in the footer.
