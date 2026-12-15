@@ -11,6 +11,11 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  * - Mode "Loop": always crossfades with a slow Ken Burns (film page tops, social tiles).
  *   One photo only: a slow zoom. Reduced motion: photo 1, still.
  * - Mode "Trigger": draws nothing, only opens the story (put it over a button or link).
+ * - "Scroll story" (Hover mode): desktop/tablet pin the row (the layer named in "Track layer",
+ *   usually the list item) for a short scroll and step 1 → 2 → 3 → 4 with a soft crossfade and a
+ *   1.00 → 1.04 zoom. Phones never pin: a slow automatic crossfade while on screen. Photo 1 is the
+ *   card's own image underneath; photos 2-4 load after the page. Reduced motion, Pause motion and
+ *   Save-Data: photo 1 only, still, no pin. Turn the switch off to go back to a still row.
  * Click opens the Story lightbox (add one Cinema Lightbox to the page or layout).
  * The lightbox links to the full story: the Story link, or the link around the card.
  * @framerSupportedLayoutWidth fixed
@@ -31,7 +36,9 @@ const FADE_EASE = "cubic-bezier(0.45, 0, 0.55, 1)"
 const KEYFRAMES =
     "@keyframes fpKbA{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--fp-z)) translate(var(--fp-dx),var(--fp-dy))}}" +
     "@keyframes fpKbB{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--fp-z)) translate(var(--fp-dx),var(--fp-dy))}}" +
-    "@keyframes fpBreath{from{transform:scale(1)}to{transform:scale(var(--fp-z))}}"
+    "@keyframes fpBreath{from{transform:scale(1)}to{transform:scale(var(--fp-z))}}" +
+    "@keyframes fpZa{from{transform:scale(1)}to{transform:scale(var(--fp-z))}}" +
+    "@keyframes fpZb{from{transform:scale(1)}to{transform:scale(var(--fp-z))}}"
 
 export function filmsInOrder(): Story[] {
     const all = Array.from((window.__flFilms || new Map()).values()).filter(
@@ -89,7 +96,7 @@ function cardOf(el: HTMLElement, group: string) {
 }
 
 export default function FilmPreview(props) {
-    const { photo1, photo2, photo3, photo4, focus, mode, hoverPhotos, title, storyLink, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style } = props
+    const { photo1, photo2, photo3, photo4, focus, mode, hoverPhotos, title, storyLink, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style, scrollStory, pinDistance, trackLayer } = props
     const photos: Img[] = [photo1, photo2, photo3, photo4].filter((p) => p && p.src)
     const n = photos.length
     const loopMode = mode === "loop"
@@ -123,12 +130,27 @@ export default function FilmPreview(props) {
 
     const animate = !reduce && !isCanvas
     const trigger = mode === "trigger"
+    // Scroll story: pinned scroll steps on desktop/tablet, a slow auto crossfade on phones.
+    const [saveData, setSaveData] = React.useState(false)
+    const [wide, setWide] = React.useState(false)
+    React.useEffect(() => {
+        setSaveData(!!(navigator as any).connection?.saveData)
+        const mq = window.matchMedia("(min-width: 810px)")
+        const on = () => setWide(mq.matches)
+        on()
+        mq.addEventListener("change", on)
+        return () => mq.removeEventListener("change", on)
+    }, [])
+    const storyOn = !!scrollStory && mode === "hover" && animate && !saveData && n > 1
+    const [sCur, setSCur] = React.useState(0)
+    const [sRuns, setSRuns] = React.useState<number[]>([0, 0, 0, 0])
+    const sFade = wide ? 0.8 : 1
     const cycling = !trigger && animate && n > 1 && (loopMode || (hoverPhotos !== false && canHover && hovering))
 
     // Loop mode: mount photos 2-4 after the page has loaded. Hover mode: on first hover.
     React.useEffect(() => {
         if (!animate || n < 2 || ready) return
-        if (loopMode) {
+        if (loopMode || storyOn) {
             const go = () => {
                 const idle = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 300))
                 idle(() => setReady(true))
@@ -138,7 +160,92 @@ export default function FilmPreview(props) {
             return () => window.removeEventListener("load", go)
         }
         if (hovering && hoverPhotos !== false) setReady(true)
-    }, [animate, n, loopMode, hovering, ready])
+    }, [animate, n, loopMode, storyOn, hovering, ready])
+
+    // Scroll story, desktop/tablet: pin the row inside its list item and step with the scroll.
+    const topRef = React.useRef(0)
+    React.useLayoutEffect(() => {
+        const el = ref.current
+        if (!storyOn || !wide || !el) {
+            setSCur(0)
+            return
+        }
+        const track = el.closest<HTMLElement>(`[data-framer-name="${trackLayer || "Row Item"}"]`)
+        if (!track) return
+        let row: HTMLElement = el
+        while (row.parentElement && row.parentElement !== track) row = row.parentElement
+        if (row.parentElement !== track) return
+        const keep = { min: track.style.minHeight, pos: row.style.position, top: row.style.top }
+        const place = () => {
+            const rh = row.offsetHeight
+            const top = Math.max(88, (window.innerHeight - rh) / 2)
+            topRef.current = top
+            row.style.position = "sticky"
+            row.style.top = `${Math.round(top)}px`
+            track.style.minHeight = `${Math.round(rh + (window.innerHeight * (pinDistance ?? 80)) / 100)}px`
+        }
+        let raf = 0
+        const read = () => {
+            raf = 0
+            const r = track.getBoundingClientRect()
+            const span = r.height - row.offsetHeight
+            const p = span > 0 ? Math.min(1, Math.max(0, (topRef.current - r.top) / span)) : 0
+            const next = Math.min(n - 1, Math.floor(p * n))
+            setSCur((c) => (c === next ? c : next))
+        }
+        const onScroll = () => {
+            if (!raf) raf = requestAnimationFrame(read)
+        }
+        const onResize = () => {
+            place()
+            onScroll()
+        }
+        place()
+        read()
+        const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null
+        ro?.observe(row)
+        window.addEventListener("scroll", onScroll, { passive: true })
+        window.addEventListener("resize", onResize)
+        return () => {
+            cancelAnimationFrame(raf)
+            ro?.disconnect()
+            window.removeEventListener("scroll", onScroll)
+            window.removeEventListener("resize", onResize)
+            track.style.minHeight = keep.min
+            row.style.position = keep.pos
+            row.style.top = keep.top
+        }
+    }, [storyOn, wide, n, pinDistance, trackLayer])
+
+    // Scroll story, phones: hold about 3 s, fade about 1 s, only while on screen.
+    React.useEffect(() => {
+        if (!storyOn || wide || !ready) return
+        let alive = true
+        let timer: any
+        const tick = () => {
+            if (!alive) return
+            if (!document.hidden && onScreen.current) {
+                setSCur((c) => {
+                    const next = (c + 1) % n
+                    const img = next === 0 ? null : imgs.current[next]
+                    return next === 0 || (img && img.complete && img.naturalWidth) ? next : c
+                })
+            }
+            timer = setTimeout(tick, 4000)
+        }
+        timer = setTimeout(tick, 3000)
+        return () => {
+            alive = false
+            clearTimeout(timer)
+            setSCur(0)
+        }
+    }, [storyOn, wide, ready, n])
+
+    // Restart the slow zoom each time a photo comes back.
+    const shown = storyOn && ready ? sCur : 0
+    React.useEffect(() => {
+        if (shown > 0) setSRuns((r) => r.map((v, k) => (k === shown ? v + 1 : v)))
+    }, [shown])
 
     // Zoom on photo 1 from the start in loop mode.
     React.useEffect(() => {
@@ -292,7 +399,56 @@ export default function FilmPreview(props) {
             }}
         >
             <style>{KEYFRAMES}</style>
+            {storyOn && ready
+                ? photos.map((p, k) =>
+                      k === 0 ? null : (
+                          <img
+                              key={"s" + k}
+                              ref={(el) => {
+                                  imgs.current[k] = el
+                              }}
+                              src={p.src}
+                              srcSet={p.srcSet}
+                              sizes={imageSizes || (boxW ? `${boxW}px` : "(max-width: 809px) 100vw, 60vw")}
+                              alt=""
+                              aria-hidden={true}
+                              loading="lazy"
+                              decoding="async"
+                              draggable={false}
+                              style={
+                                  {
+                                      position: "absolute",
+                                      inset: 0,
+                                      width: "100%",
+                                      height: "100%",
+                                      objectFit: "cover",
+                                      objectPosition: `${p.positionX || focus + "%"} ${p.positionY || "50%"}`,
+                                      transformOrigin: `${p.positionX || focus + "%"} ${p.positionY || "50%"}`,
+                                      zIndex: k === shown ? 2 : 1,
+                                      opacity: k === shown ? 1 : 0,
+                                      transition: `opacity ${sFade}s ${FADE_EASE}`,
+                                      animation: k === shown && sRuns[k] ? `${sRuns[k] % 2 ? "fpZa" : "fpZb"} 7s ${EASE} forwards` : "none",
+                                      "--fp-z": "1.04",
+                                      userSelect: "none",
+                                      pointerEvents: "none",
+                                  } as React.CSSProperties
+                              }
+                          />
+                      )
+                  )
+                : null}
+            {storyOn ? (
+                <div
+                    aria-hidden="true"
+                    style={{ position: "absolute", left: 16, bottom: 16, zIndex: 3, display: "flex", gap: 6, padding: "9px 10px", borderRadius: 4, background: "rgba(14,14,13,0.32)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)", pointerEvents: "none" }}
+                >
+                    {photos.map((_, i) => (
+                        <span key={i} style={{ display: "block", width: 18, height: 2, background: "#F2EEE7", opacity: i <= shown ? 0.95 : 0.35, transition: `opacity ${sFade}s ${FADE_EASE}` }} />
+                    ))}
+                </div>
+            ) : null}
             {photos.map((p, k) => {
+                if (storyOn) return null
                 if (k > 0 && (!ready || !animate)) return null
                 if (k === 0 && !loopMode) return null
                 if (trigger) return null
@@ -392,6 +548,9 @@ FilmPreview.defaultProps = {
     zoom: 1.06,
     delay: 0,
     openOnClick: true,
+    scrollStory: false,
+    pinDistance: 80,
+    trackLayer: "Row Item",
     tagColor: "#F2EEE7",
     tagFill: "rgba(14,14,13,0.35)",
     tagLine: "rgba(242,238,231,0.28)",
@@ -405,6 +564,9 @@ addPropertyControls(FilmPreview, {
     imageSizes: { type: ControlType.String, title: "Image sizes", placeholder: "auto", description: "How wide the photos show, e.g. 320px. Leave empty to measure automatically." },
     focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, description: "Used when a photo has no focal point of its own (set one on the image in the CMS)." },
     mode: { type: ControlType.Enum, title: "Mode", options: ["hover", "loop", "trigger"], optionTitles: ["Hover", "Loop", "Trigger"], displaySegmentedControl: true, defaultValue: "hover" },
+    scrollStory: { type: ControlType.Boolean, title: "Scroll story", defaultValue: false, description: "Desktop/tablet: pins the row and steps through photos 1–4 as you scroll. Phones: slow automatic crossfade. Off: a still row.", hidden: (p: any) => p.mode !== "hover" },
+    pinDistance: { type: ControlType.Number, title: "Pin distance", min: 40, max: 150, step: 5, unit: "vh", defaultValue: 80, hidden: (p: any) => !p.scrollStory || p.mode !== "hover" },
+    trackLayer: { type: ControlType.String, title: "Track layer", defaultValue: "Row Item", description: "The layer the row pins inside (usually the list item).", hidden: (p: any) => !p.scrollStory || p.mode !== "hover" },
     hoverPhotos: { type: ControlType.Boolean, title: "Hover photos", defaultValue: true, description: "Hover mode: crossfade photos 2–4 while hovered. Off: photo 1 stays; only the cursor label shows.", hidden: (p: any) => p.mode !== "hover" },
     title: { type: ControlType.String, title: "Title" },
     storyLink: { type: ControlType.Link, title: "Story link", description: "The full story page. The lightbox shows a “Read the full story” link to it. Cards inside a link use that link automatically." },
