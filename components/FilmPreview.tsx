@@ -149,26 +149,35 @@ export default function FilmPreview(props) {
     const want = React.useRef(0) // the photo the scroll (or the phone timer) asks for
     const lastChange = React.useRef(0)
     const gate = React.useRef<any>(0)
-    const WIPE = 0.9 // seconds
-    const MIN_HOLD = 950 // ms a photo stays before the next change
+    const WIPE = 0.8 // seconds
+    const MIN_HOLD = 800 // ms a photo stays before the next change (never shorter than the wipe)
+    const live = React.useRef({ shown: 0, turn: 0 })
+    const nRef = React.useRef(n)
+    nRef.current = n
+    const stepRef = React.useRef(false) // scroll mode: walk 1 → 2 → 3 → 4, one photo at a time
+    const urgent = React.useRef(false) // the pin is about to release: jump to the last photo
     const commit = React.useCallback(() => {
         clearTimeout(gate.current)
-        setStory((s) => {
-            const target = want.current
-            if (target === s.shown) return s
-            const wait = MIN_HOLD - (performance.now() - lastChange.current)
-            if (wait > 0) {
-                gate.current = setTimeout(commit, wait + 10)
-                return s
-            }
-            const img = imgs.current[target]
-            if (!img || !img.complete || !img.naturalWidth) {
-                gate.current = setTimeout(commit, 250)
-                return s
-            }
-            lastChange.current = performance.now()
-            return { shown: target, prev: s.shown, turn: s.turn + 1 }
-        })
+        const s = live.current
+        const target = want.current
+        if (target === s.shown) return
+        const wait = MIN_HOLD - (performance.now() - lastChange.current)
+        if (wait > 0) {
+            gate.current = setTimeout(commit, wait + 10)
+            return
+        }
+        const skip = !stepRef.current || (urgent.current && target === nRef.current - 1)
+        const next = skip ? target : s.shown + (target > s.shown ? 1 : -1)
+        const img = imgs.current[next]
+        if (!img || !img.complete || !img.naturalWidth) {
+            gate.current = setTimeout(commit, 250)
+            return
+        }
+        lastChange.current = performance.now()
+        const ns = { shown: next, turn: s.turn + 1 }
+        live.current = ns
+        setStory({ shown: next, prev: s.shown, turn: ns.turn })
+        if (next !== target) gate.current = setTimeout(commit, MIN_HOLD + 10)
     }, [])
     React.useEffect(() => () => clearTimeout(gate.current), [])
     const cycling = !trigger && animate && n > 1 && (loopMode || (hoverPhotos !== false && canHover && hovering))
@@ -189,12 +198,15 @@ export default function FilmPreview(props) {
     }, [animate, n, loopMode, storyOn, hovering, ready])
 
     // Scroll story, desktop/tablet: pin the row inside its list item. The scroll position is
-    // smoothed (settles in about half a second) before it picks a photo, and commit() keeps each
-    // photo at least MIN_HOLD, then jumps straight to the wanted photo with one soft wipe.
+    // smoothed (settles in about half a second) before it picks a photo. Photos 1-4 are spread over
+    // the first 70% of the pin, photo 4 holds for the rest. commit() keeps each photo at least
+    // MIN_HOLD and walks one photo at a time; near the release (85%) it jumps straight to photo 4
+    // with one soft wipe, so photo 4 is always on screen before the row leaves.
     const topRef = React.useRef(0)
     React.useLayoutEffect(() => {
         const el = ref.current
         if (!storyOn || !wide || !el) return
+        stepRef.current = true
         const track = el.closest<HTMLElement>(`[data-framer-name="${trackLayer || "Row Item"}"]`)
         if (!track) return
         let row: HTMLElement = el
@@ -207,13 +219,14 @@ export default function FilmPreview(props) {
             topRef.current = top
             row.style.position = "sticky"
             row.style.top = `${Math.round(top)}px`
-            track.style.minHeight = `${Math.round(rh + (window.innerHeight * (pinDistance ?? 80)) / 100)}px`
+            track.style.minHeight = `${Math.round(rh + (window.innerHeight * (pinDistance ?? 190)) / 100)}px`
         }
         const raw = () => {
             const r = track.getBoundingClientRect()
             const span = r.height - row.offsetHeight
             return span > 0 ? Math.min(1, Math.max(0, (topRef.current - r.top) / span)) : 0
         }
+        const pick = (p: number) => Math.min(n - 1, Math.floor((p / 0.7) * n))
         let smooth = raw()
         let last = performance.now()
         let raf = 0
@@ -224,7 +237,8 @@ export default function FilmPreview(props) {
             const target = raw()
             smooth += (target - smooth) * (1 - Math.exp(-dt / 0.16)) // ~0.5 s to settle
             if (Math.abs(target - smooth) < 0.002) smooth = target
-            const next = Math.min(n - 1, Math.floor(smooth * n))
+            urgent.current = target >= 0.85
+            const next = urgent.current ? n - 1 : pick(smooth)
             if (next !== want.current) {
                 want.current = next
                 commit()
@@ -242,7 +256,8 @@ export default function FilmPreview(props) {
             kick()
         }
         place()
-        want.current = Math.min(n - 1, Math.floor(smooth * n))
+        urgent.current = smooth >= 0.85
+        want.current = urgent.current ? n - 1 : pick(smooth)
         commit()
         const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null
         ro?.observe(row)
@@ -250,6 +265,8 @@ export default function FilmPreview(props) {
         window.addEventListener("resize", onResize)
         return () => {
             cancelAnimationFrame(raf)
+            stepRef.current = false
+            urgent.current = false
             ro?.disconnect()
             window.removeEventListener("scroll", kick)
             window.removeEventListener("resize", onResize)
@@ -284,6 +301,7 @@ export default function FilmPreview(props) {
         if (!storyOn) {
             want.current = 0
             clearTimeout(gate.current)
+            live.current = { shown: 0, turn: 0 }
             setStory({ shown: 0, prev: -1, turn: 0 })
         }
     }, [storyOn])
@@ -622,7 +640,7 @@ FilmPreview.defaultProps = {
     delay: 0,
     openOnClick: true,
     scrollStory: false,
-    pinDistance: 80,
+    pinDistance: 190,
     trackLayer: "Row Item",
     tagColor: "#F2EEE7",
     tagFill: "rgba(14,14,13,0.35)",
@@ -638,7 +656,7 @@ addPropertyControls(FilmPreview, {
     focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, description: "Used when a photo has no focal point of its own (set one on the image in the CMS)." },
     mode: { type: ControlType.Enum, title: "Mode", options: ["hover", "loop", "trigger"], optionTitles: ["Hover", "Loop", "Trigger"], displaySegmentedControl: true, defaultValue: "hover" },
     scrollStory: { type: ControlType.Boolean, title: "Scroll story", defaultValue: false, description: "Desktop/tablet: pins the row and steps through photos 1–4 as you scroll. Phones: slow automatic crossfade. Off: a still row.", hidden: (p: any) => p.mode !== "hover" },
-    pinDistance: { type: ControlType.Number, title: "Pin distance", min: 40, max: 150, step: 5, unit: "vh", defaultValue: 80, hidden: (p: any) => !p.scrollStory || p.mode !== "hover" },
+    pinDistance: { type: ControlType.Number, title: "Pin distance", min: 60, max: 250, step: 10, unit: "vh", defaultValue: 190, hidden: (p: any) => !p.scrollStory || p.mode !== "hover" },
     trackLayer: { type: ControlType.String, title: "Track layer", defaultValue: "Row Item", description: "The layer the row pins inside (usually the list item).", hidden: (p: any) => !p.scrollStory || p.mode !== "hover" },
     hoverPhotos: { type: ControlType.Boolean, title: "Hover photos", defaultValue: true, description: "Hover mode: crossfade photos 2–4 while hovered. Off: photo 1 stays; only the cursor label shows.", hidden: (p: any) => p.mode !== "hover" },
     title: { type: ControlType.String, title: "Title" },
