@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 · Spec refresh
+
+- docs/spec.md now describes the template as built: photo-first, 16 page layouts, 2 CMS collections, booking tools, 8 skills and the Basic plan limits.
+
 ## 2026-12-15 · Booking tools and three new skills
 
 - Packages: new "Your estimate" section with the Package Calculator. Pick a package and add-ons to see an estimate and the deposit (Deposit % control, 30% by default); "Enquire with this" opens the form with the package picked and the estimate noted. Its "Show prices" switch matches "Show card prices".
