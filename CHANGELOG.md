@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 · Scroll story on Home
+
+- Home "Recent stories": on desktop and tablet each story row pins for a short scroll and steps through its four photos with a soft left-to-right wipe and a gentle zoom settle. The scroll is smoothed and each photo stays at least about a second, so fast scrolling never flickers. A small four-line progress hint shows where you are.
+- Phones never pin: the photo changes slowly on its own while it is on screen.
+- Reduced motion, Pause motion and Save-Data keep the first photo, still. Photos 2–4 load after the page.
+- One switch: Film Row → Scroll story (on for Home, off on /films).
+
 ## 2026-12-16 · New story photos
 
 - All six stories have a new, more natural photo set: soft overcast light, close framing and a different look and place for each couple. Covers, hover photos, story headers, galleries, the lightbox, the Film Wall, Film Row and Film Card defaults, the hero "View the story" button and the Design System and Components pages all use the new photos.
