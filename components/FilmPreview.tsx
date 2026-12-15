@@ -11,7 +11,9 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  * - Mode "Loop": always crossfades with a slow Ken Burns (film page tops, social tiles).
  *   One photo only: a slow zoom. Reduced motion: photo 1, still.
  * - Mode "Trigger": draws nothing, only opens the story (put it over a button or link).
- * - "Scroll story" (Hover mode): desktop/tablet pin the row (the layer named in "Track layer",
+ * - "Story motion" (Hover mode): Auto = photos 1 → 4 step by themselves while in view (hold ~3 s,
+ *   soft wipe) and the frame opens softly the first time it scrolls in; Still = photo 1 only;
+ *   Scroll = desktop/tablet pin the row (the layer named in "Track layer",
  *   usually the list item) for a short scroll and step 1 → 2 → 3 → 4 with a soft crossfade and a
  *   1.00 → 1.04 zoom. Phones never pin: a slow automatic crossfade while on screen. Photo 1 is the
  *   card's own image underneath; photos 2-4 load after the page. Reduced motion, Pause motion and
@@ -98,7 +100,7 @@ function cardOf(el: HTMLElement, group: string) {
 }
 
 export default function FilmPreview(props) {
-    const { photo1, photo2, photo3, photo4, focus, mode, hoverPhotos, title, storyLink, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style, scrollStory, pinDistance, trackLayer } = props
+    const { photo1, photo2, photo3, photo4, focus, mode, hoverPhotos, title, storyLink, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style, scrollStory, storyMotion, pinDistance, trackLayer } = props
     const photos: Img[] = [photo1, photo2, photo3, photo4].filter((p) => p && p.src)
     const n = photos.length
     const loopMode = mode === "loop"
@@ -143,13 +145,17 @@ export default function FilmPreview(props) {
         mq.addEventListener("change", on)
         return () => mq.removeEventListener("change", on)
     }, [])
-    const storyOn = !!scrollStory && mode === "hover" && animate && !saveData && n > 1
+    // Story motion: "auto" steps 1 → 4 by itself while on screen, "scroll" pins on desktop/tablet,
+    // "still" keeps photo 1. (Older projects used the Scroll story switch.)
+    const motionKind: "auto" | "scroll" | "still" = storyMotion || (scrollStory ? "scroll" : "still")
+    const scrollMode = motionKind === "scroll" && wide
+    const storyOn = motionKind !== "still" && mode === "hover" && animate && !saveData && n > 1
     // shown = the photo on top; prev = the one being wiped over; turn restarts the wipe.
     const [story, setStory] = React.useState({ shown: 0, prev: -1, turn: 0 })
     const want = React.useRef(0) // the photo the scroll (or the phone timer) asks for
     const lastChange = React.useRef(0)
     const gate = React.useRef<any>(0)
-    const WIPE = 0.8 // seconds
+    const WIPE = scrollMode ? 0.8 : 0.9 // seconds
     const MIN_HOLD = 800 // ms a photo stays before the next change (never shorter than the wipe)
     const live = React.useRef({ shown: 0, turn: 0 })
     const nRef = React.useRef(n)
@@ -205,7 +211,7 @@ export default function FilmPreview(props) {
     const topRef = React.useRef(0)
     React.useLayoutEffect(() => {
         const el = ref.current
-        if (!storyOn || !wide || !el) return
+        if (!storyOn || !scrollMode || !el) return
         stepRef.current = true
         const track = el.closest<HTMLElement>(`[data-framer-name="${trackLayer || "Row Item"}"]`)
         if (!track) return
@@ -274,27 +280,65 @@ export default function FilmPreview(props) {
             row.style.position = keep.pos
             row.style.top = keep.top
         }
-    }, [storyOn, wide, n, pinDistance, trackLayer, commit])
+    }, [storyOn, scrollMode, n, pinDistance, trackLayer, commit])
 
-    // Scroll story, phones: hold about 3 s, then one soft wipe, only while on screen.
+    // Auto story (and Scroll on phones): each photo holds about 3 s of on-screen time, then one
+    // soft wipe to the next, 4 → 1 again. The clock only runs while the photo is in view.
     React.useEffect(() => {
-        if (!storyOn || wide || !ready) return
-        let alive = true
-        let timer: any
-        const tick = () => {
-            if (!alive) return
-            if (!document.hidden && onScreen.current) {
-                want.current = (want.current + 1) % n
+        if (!storyOn || scrollMode || !ready) return
+        let seen = 0
+        let last = performance.now()
+        const timer = setInterval(() => {
+            const now = performance.now()
+            if (!document.hidden && onScreen.current) seen += now - last
+            last = now
+            if (seen >= 3000 + WIPE * 1000) {
+                seen = 0
+                want.current = (live.current.shown + 1) % n
                 commit()
             }
-            timer = setTimeout(tick, (3 + WIPE) * 1000)
+        }, 200)
+        return () => clearInterval(timer)
+    }, [storyOn, scrollMode, ready, n, commit, WIPE])
+
+    // Reveal on enter: the photo frame opens softly (inset clip + 1.04 → 1.00) the first time it
+    // scrolls into view. clip-path and transform never change layout, so nothing shifts.
+    const revealOn = motionKind !== "still" && mode === "hover" && animate && !saveData
+    React.useEffect(() => {
+        const el = ref.current
+        if (!revealOn || !el || typeof IntersectionObserver === "undefined") return
+        const frame = el.closest<HTMLElement>('[data-framer-name="Media"]') || el.parentElement
+        if (!frame || frame.dataset.flRevealed) return
+        const box = frame.getBoundingClientRect()
+        if (box.top < window.innerHeight && box.bottom > 0) {
+            frame.dataset.flRevealed = "1" // already on screen at load: show as is
+            return
         }
-        timer = setTimeout(tick, 3000)
+        const round = getComputedStyle(frame).borderRadius || "0px"
+        const from = `inset(7% 7% 7% 7% round ${round})`
+        const to = `inset(0% 0% 0% 0% round ${round})`
+        frame.style.clipPath = from
+        const io = new IntersectionObserver(
+            (e) => {
+                if (!e[0].isIntersecting) return
+                io.disconnect()
+                frame.dataset.flRevealed = "1"
+                const a = frame.animate([{ clipPath: from }, { clipPath: to }], { duration: 1000, easing: EASE, fill: "forwards" })
+                a.onfinish = () => {
+                    frame.style.clipPath = ""
+                    a.cancel()
+                }
+                const inner = frame.querySelector<HTMLElement>('[data-framer-name="Zoom"]')
+                inner?.animate([{ transform: "scale(1.04)" }, { transform: "scale(1)" }], { duration: 1100, easing: EASE })
+            },
+            { threshold: 0.15 }
+        )
+        io.observe(frame)
         return () => {
-            alive = false
-            clearTimeout(timer)
+            io.disconnect()
+            if (!frame.dataset.flRevealed) frame.style.clipPath = ""
         }
-    }, [storyOn, wide, ready, n, commit])
+    }, [revealOn])
 
     // Back to photo 1, still, when the story switches off (reduced motion, Pause motion, Save-Data).
     React.useEffect(() => {
@@ -640,6 +684,7 @@ FilmPreview.defaultProps = {
     delay: 0,
     openOnClick: true,
     scrollStory: false,
+    storyMotion: undefined,
     pinDistance: 190,
     trackLayer: "Row Item",
     tagColor: "#F2EEE7",
@@ -655,9 +700,10 @@ addPropertyControls(FilmPreview, {
     imageSizes: { type: ControlType.String, title: "Image sizes", placeholder: "auto", description: "How wide the photos show, e.g. 320px. Leave empty to measure automatically." },
     focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, description: "Used when a photo has no focal point of its own (set one on the image in the CMS)." },
     mode: { type: ControlType.Enum, title: "Mode", options: ["hover", "loop", "trigger"], optionTitles: ["Hover", "Loop", "Trigger"], displaySegmentedControl: true, defaultValue: "hover" },
-    scrollStory: { type: ControlType.Boolean, title: "Scroll story", defaultValue: false, description: "Desktop/tablet: pins the row and steps through photos 1–4 as you scroll. Phones: slow automatic crossfade. Off: a still row.", hidden: (p: any) => p.mode !== "hover" },
-    pinDistance: { type: ControlType.Number, title: "Pin distance", min: 60, max: 250, step: 10, unit: "vh", defaultValue: 190, hidden: (p: any) => !p.scrollStory || p.mode !== "hover" },
-    trackLayer: { type: ControlType.String, title: "Track layer", defaultValue: "Row Item", description: "The layer the row pins inside (usually the list item).", hidden: (p: any) => !p.scrollStory || p.mode !== "hover" },
+    storyMotion: { type: ControlType.Enum, title: "Story motion", options: ["auto", "scroll", "still"], optionTitles: ["Auto", "Scroll", "Still"], displaySegmentedControl: true, defaultValue: "still", description: "Auto: photos 1–4 step by themselves while in view, with a soft reveal on enter. Scroll: desktop/tablet pin the row and step with the scroll. Still: photo 1 only.", hidden: (p: any) => p.mode !== "hover" },
+    scrollStory: { type: ControlType.Boolean, title: "Scroll story (old)", defaultValue: false, hidden: () => true },
+    pinDistance: { type: ControlType.Number, title: "Pin distance", min: 60, max: 250, step: 10, unit: "vh", defaultValue: 190, hidden: (p: any) => (p.storyMotion || (p.scrollStory ? "scroll" : "still")) !== "scroll" || p.mode !== "hover" },
+    trackLayer: { type: ControlType.String, title: "Track layer", defaultValue: "Row Item", description: "The layer the row pins inside (usually the list item).", hidden: (p: any) => (p.storyMotion || (p.scrollStory ? "scroll" : "still")) !== "scroll" || p.mode !== "hover" },
     hoverPhotos: { type: ControlType.Boolean, title: "Hover photos", defaultValue: true, description: "Hover mode: crossfade photos 2–4 while hovered. Off: photo 1 stays; only the cursor label shows.", hidden: (p: any) => p.mode !== "hover" },
     title: { type: ControlType.String, title: "Title" },
     storyLink: { type: ControlType.Link, title: "Story link", description: "The full story page. The lightbox shows a “Read the full story” link to it. Cards inside a link use that link automatically." },
