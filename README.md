@@ -4,19 +4,20 @@ A cinematic website template for wedding videographers and wedding film studios,
 
 The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbon that films weddings across Europe. All names, couples, venues, quotes and prices in the demo are made up.
 
-> Status: **Planning.** Nothing is built in Framer yet. The live preview link and Marketplace link will go here once it ships.
+> Status: **Built, in final pre-launch checks.** The Marketplace link will go here once it ships.
 
 ## What's in the template
 
-- **14 pages:** Home, Films, Film detail (CMS), Packages, About, Inquire, Thank-you, Journal, Journal post (CMS), Privacy, Terms, 404, How to edit, Design system
+- **16 page layouts:** 14 static pages (Home, Films, Packages, About, Enquire, Thank-you, Journal, Privacy, Terms, Licences, 404, How to edit, Design system, Components) and 2 CMS pages (Film story, Journal post), plus two tiny forward pages for old links
 - **2 CMS collections:** Films and Journal, so it fits Framer's Basic plan
 - **Photo strip hero:** tall photo panels side by side (4 on desktop, 2 on tablet and phone), each slowly crossfading through 3 photos with a gentle zoom, staggered so they never change together; the first photo only for reduced motion. View the story opens the story lightbox.
+- **Photo-first:** no video files anywhere, so the site stays light and fast.
 - **Photo stories:** each wedding is four photos that crossfade on the story page (cards zoom their cover gently on hover), with an optional click-to-load Vimeo or YouTube film when you add a link
-- **Light and dark mode:** one toggle, every color has both modes
+- **Light and dark mode:** one toggle, every colour has both modes
 - **Wordmark:** HOLLIS & WREN in Italiana caps with its swash ampersand, soft champagne foil in dark mode and warm ink in light mode, with a CINEMATIC WEDDING FILMS line in the footer. It stays live text, so you just type your own studio name.
 - **Film rows:** big full-width stills with the couple's names, venue, a short quote and "View the story". The Films page switches to a grid on phones.
 - **Hear the vows:** a small audio player with a bar waveform for a clip of the vows, plus one soft cream section on the dark Home page.
-- **Inquiry form:** date, venue, guest count and package, ready for real leads
+- **Enquiry form:** names, email, date, venue, package and a short note. Every package button opens it with that package picked. A small Demo Form Lock keeps sending off in the demo until you connect your inbox and switch Sending on.
 - **Agent Template:** five Framer Agent skills (`/rebrand`, `/add-story`, `/launch-check`, `/design-system`, `/calm-check`) and a design system page
 
 ## Design
@@ -34,15 +35,13 @@ Full details: [`docs/spec.md`](docs/spec.md).
 ## Tech and how it's built
 
 - **Framer** is where the design, CMS and pages live. Framer canvas designs can't be stored in git, so this repo holds everything around them.
-- **Framer MCP** is used to build and edit the project from the terminal, with visual checks in the Framer editor.
-- **Code components** (React + TypeScript) only where Framer has no native option, such as the light/dark toggle, a small audio player with a waveform and tracks (VowsPlayer), photo story previews that crossfade on hover or on a loop (FilmPreview), a story lightbox slideshow (CinemaLightbox), the hero photo strip (PhotoStrip), a Films / Index switch (FilmsView). A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes.
+- **19 code files** (React + TypeScript) only where Framer has no native option: 14 components with editable controls (light/dark toggle, VowsPlayer, FilmPreview, CinemaLightbox, PhotoStrip, FilmWall, FilmsView, FilmEmbed, PackagePrefill, MenuHelper, MotionPause, SmoothScroll, ReadingLine, DemoFormLock) and 5 override files for motion and accessibility. A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes, and a site-wide Skip to content link appears on keyboard focus.
 - **CMS content** is kept as JSON so it can be reviewed and re-imported.
-- **Images** are demo content made for this template, with one shared film grade. Buyers replace them with their own films and photos.
-- **Demo photos:** the six demo couples and the social strip photos are made for this template. Replace them with your own work (Films collection: Cover, Photo 2, Photo 3, Photo 4 and Gallery; Reel Card: Still). The site uses no video at all, so it stays light and fast.
+- **Demo photos:** the six demo couples and the social strip photos are made for this template, with one shared grade. You may keep them in sites you build with Firstlook. They show fictional couples, so never present them as your own clients’ weddings, and swap in your own work when you can (Films collection: Cover, Photo 2, Photo 3, Photo 4 and Gallery; Reel Card: Still). Set a focal point on the faces of every story photo.
 - **Vows audio:** the demo Vows, Toast and Ambience clips are short placeholders made for this template (no voices). Replace them with your own couple's audio.
 - **Photo tips:** 16:9 photos about 2400 px wide (social photos 1080 × 1920), JPG around 80–85 quality. Framer serves smaller AVIF/WebP copies automatically. Give every photo real alt text.
 - **Hero strip tips:** select Photo Strip in the hero and edit its Panels: up to 4 panels with 3 photos each, plus a Focus X per photo so faces and hands stay in frame. Use vertical 9:16 photos about 1080 × 1920. Fade, Hold, Zoom and Stagger set the pace; Show picks which panels appear per breakpoint (e.g. 1,3 on Phone).
-- **Licenses:** the demo imagery is original to this template; Legal → Licenses also lists the fonts. Update that page if you add stock photos.
+- **Licences:** Legal → Licences covers the photos, the sample sound and the fonts. Update it if you add stock photos or music.
 
 ## Edit once: studio details
 

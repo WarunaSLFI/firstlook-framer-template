@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-15 · Final pre-launch fixes
+
+- Enquire: a Demo Form Lock at the top of the form shows "Demo only. Sending is off in this preview." and turns off the Send button. Switch Sending on after connecting Send To (/rebrand, /launch-check and How to edit explain it).
+- Skip to content link on every page (shows on keyboard focus).
+- Hero strip: panel 3 now shows a first look and a cufflink detail, so no hero face repeats a story cover.
+- About: the Ana & Tom heading sits centred next to the portrait.
+- Design System: motion guide matches the site (14px line rise, 1.04 card zoom, 0.4s page crossfade, reading line), all 27 colour styles noted including Control Border, Button text style added. Submit error reads "Something went wrong. Try again."
+- Footer socials are labelled as placeholder links until you add your own; How to edit step 12 explains the Social Link component.
+- Licences: one set of photo reuse terms, matching the listing.
+- Components page: story card examples use matching photos and alt text (Sofia & Rui for Bussaco Palace).
+- Film Wall asks for images at its panel width, not the full screen width.
+- Journal: new optional SEO title field; post page titles stay under 60 characters.
+- 404: the decorative countdown is no longer a heading.
+- Inês & Daniel: "The edit" describes the carved stone close-ups.
+- /packages: removed an editor note from the live page.
+
 ## 2026-12-15 · New story photos
 
 - All six stories have new close-up photos (F1–F4 and the gallery), and Home and About have a new studio portrait.

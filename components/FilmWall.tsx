@@ -230,6 +230,7 @@ export default function FilmWall(props: Props) {
                                 <img
                                     src={img.src}
                                     srcSet={img.srcSet}
+                                    sizes={`${Math.ceil(panelWidth)}px`}
                                     alt={showCaptions && still?.caption && still?.link ? "" : img.alt || still?.caption || ""}
                                     draggable={false}
                                     loading="lazy"
