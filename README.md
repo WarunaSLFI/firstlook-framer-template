@@ -19,7 +19,7 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 - **Hear the vows:** a small audio player with a bar waveform for a clip of the vows, plus one soft cream section on the dark Home page.
 - **Enquiry form:** names, email, date, venue, package, optional guest count and budget, and a short note. Every package button opens it with that package picked, open months in the example availability list carry the month over (couples pick the exact day), and the package calculator sends its estimate along. A small Demo Form Lock keeps sending off in the demo until you connect your inbox and switch Sending on.
 - **Package calculator:** pick a package and add-ons to see an estimate and the deposit (30% by default), then "Enquire with this". Prices live in its controls and hide with one switch, like the package cards.
-- **Agent Template:** eight Framer Agent skills (`/rebrand`, `/add-story`, `/packages`, `/voice`, `/seo-check`, `/launch-check`, `/design-system`, `/calm-check`) and a design system page
+- **Agent Template:** sixteen Framer Agent skills (`/rebrand`, `/add-story`, `/swap-photos`, `/packages`, `/connect-form`, `/add-testimonial`, `/add-journal`, `/new-page`, `/translate`, `/voice`, `/design-system`, `/calm-check`, `/seo-check`, `/accessibility-check`, `/speed-check`, `/launch-check`), a Start here list on How to edit with a ready-to-copy prompt for every skill (the five most useful first), and a design system page
 
 ## Design
 
@@ -62,9 +62,19 @@ Ask Framer AI with these project skills (texts in `skills/`):
 - `/packages`: changes package names, prices, rows, add-ons or the deposit and keeps cards, comparison table, add-ons, calculator, FAQ, How it works and the form in sync.
 - `/voice`: writes or rewrites copy in the calm UK English house style.
 - `/seo-check`: checks titles, descriptions, CMS SEO fields, alt text, share image, favicon and hidden helper pages.
-- `/launch-check`: checks placeholders, form recipient, film links, SEO, share image, prices and small phones before you go live.
+- `/launch-check`: checks placeholders, form recipient, film links, SEO, share image, prices and small phones before you go live, then runs `/seo-check`, `/accessibility-check` and `/speed-check`.
 - `/design-system`: explains the tokens, text styles and components, and builds new sections that match.
 - `/calm-check`: checks a page for the 2 fonts (plus Italiana for the wordmark only), few labels, 4/6px corners, no pills and steady hovers.
+- `/swap-photos`: swaps any photo for your own and keeps crops, focal points and alt text right.
+- `/add-journal`: adds a journal post with an SEO title under 60 characters, excerpt, cover and body.
+- `/add-testimonial`: adds or edits a kind-words quote with names, venue and initials.
+- `/connect-form`: connects the enquiry form to your inbox or a webhook and turns the demo lock off.
+- `/new-page`: builds a new page or section from the template's own components and styles.
+- `/translate`: adds a second language with Framer Localization.
+- `/accessibility-check`: checks skip link, focus, labels, alt text, headings, contrast and motion settings.
+- `/speed-check`: checks image sizes, loading and loops to keep phone Lighthouse at 75 or more.
+
+New to the Framer Agent? Open How to edit → Start here: all 16 skills with a ready-to-copy prompt each, starting with /design-system, /rebrand, /add-story, /swap-photos and /launch-check.
 
 ## Repo layout
 
@@ -73,7 +83,7 @@ docs/
   spec.md                      Template spec: pages, sections, CMS, design system, motion, SEO, listing
 copy/                          Page copy (added during the build)
 cms/                           CMS seed data as JSON (added during the build)
-skills/                        Framer project skills: /rebrand, /add-story, /packages, /voice, /seo-check, /launch-check, /design-system, /calm-check
+skills/                        Framer project skills (16), one .md file each
 assets/                        Default share image (1200x630), favicon and Apple touch icon
 components/                    Code components (.tsx) (added during the build)
 listing/                       Marketplace cover, previews and description (added at launch)

@@ -15,7 +15,7 @@ Status: **built, in final pre-launch checks.** This spec describes the template 
 | Core idea | **Photo-first.** Every wedding is a photo story of four photos. No video files anywhere, so the site stays light. A real film can be added per story with a Vimeo or YouTube link (click to load). |
 | Plan | Fits Framer's **Basic** plan: 16 page layouts (well under 30) and **2 CMS collections** (Films, Journal). Booking tools are code components with controls, not extra collections. |
 | Language | UK English (en-GB): "enquiry", "Enquire", "Licences", long UK dates (19 September 2026) |
-| Agent Template | 8 project skills, a Design System page, a Components page and a How to edit guide |
+| Agent Template | 16 project skills, a Design System page, a Components page and a How to edit guide with a Start here prompt list |
 
 ---
 
@@ -232,7 +232,7 @@ Hover never moves or resizes a box:
 ### 9.2 Components page (`/components`, noindex)
 Header, buttons, Film Card, Package Card, Testimonial Card, FAQ Item, Cursor, CTA Band and Footer, with real example content and alt text.
 
-### 9.3 Skills (8, made in Framer, text kept in `skills/`)
+### 9.3 Skills (16, made in Framer, text kept in `skills/`)
 | Skill | What it does |
 |---|---|
 | `/rebrand` | Studio name, wordmark, colours, fonts, photos, contact details, socials and demo labels |
@@ -240,11 +240,19 @@ Header, buttons, Film Card, Package Card, Testimonial Card, FAQ Item, Cursor, CT
 | `/packages` | Changes prices, rows, add-ons or the deposit and keeps cards, table, add-ons, calculator, FAQ, How it works and the form in sync |
 | `/voice` | Writes or rewrites copy in the calm UK English house style |
 | `/seo-check` | Checks titles, descriptions, CMS SEO fields, alt text, share image, favicon and noindex helper pages |
-| `/launch-check` | Checks placeholders, the form (Send To, Demo Form Lock), story links, SEO, prices, small phones and guide pages before going live |
+| `/launch-check` | Checks placeholders, the form (Send To, Demo Form Lock), story links, SEO, prices, small phones and guide pages before going live, then runs /seo-check, /accessibility-check and /speed-check |
 | `/design-system` | Explains the tokens, styles and components, and builds new sections that match |
 | `/calm-check` | Checks a page against the calm design rules |
+| `/swap-photos` | Replaces any photo (hero panels, stories, portrait, social strip, journal covers, share image) with crops, focal points and alt text |
+| `/add-journal` | Adds or edits a Journal post: title, SEO title under 60 characters, excerpt, cover, body and category |
+| `/add-testimonial` | Adds, edits or removes a kind-words quote with names, venue and initials |
+| `/connect-form` | Sets the form destination (email or webhook), turns the Demo Form Lock off and tests one real send |
+| `/new-page` | Builds a new page or section using only the template's components, colour tokens and text styles |
+| `/translate` | Adds a second language with Framer Localization: what to translate, what to keep, SEO per language |
+| `/accessibility-check` | Audits skip link, focus, labels, alt text, headings, contrast in both themes, motion and keyboard use |
+| `/speed-check` | Checks image sizes, loading, loops and code components to keep phone Lighthouse at 75 or more |
 
-Each skill is tested in a fresh copy of the project before release.
+Each skill is tested in a fresh copy of the project before release. How to edit opens with Start here: all 16 skills, each with a ready-to-copy Agent prompt, the five most useful first (/design-system, /rebrand, /add-story, /swap-photos, /launch-check).
 
 ### 9.4 Walkthrough video
 A short walkthrough of the template and its skills, recorded last, once everything else is final.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 · Eight more skills and Start here
+
+- New skills: /swap-photos, /add-journal, /add-testimonial, /connect-form, /new-page, /translate, /accessibility-check and /speed-check (16 in all). Each was tried in a fresh copy of the project.
+- How to edit: a new Start here section lists all 16 skills, each with a ready-to-copy Agent prompt, the five most useful first.
+- /launch-check now ends by running /seo-check, /accessibility-check and /speed-check.
+
 ## 2026-12-15 · Booking tools fixes
 
 - Enquire: the demo Send button is off from the first paint (a style rule and a tiny inline script ship in the page HTML), not only after the site's scripts load.

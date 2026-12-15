@@ -17,4 +17,5 @@ Check the site before the user publishes it on their own domain. Change nothing;
 - **Contact:** Phone link and Email link are on only with real details; every Footer **Social Link** points to the studio's own profile. Flag any Link that is still a placeholder (instagram.com, vimeo.com, tiktok.com or any bare network home page with no handle), an empty Link, a Label that does not match the icon's variant or still says "(placeholder link)", and a footer note that still says "placeholder social links".
 - **Guide pages:** How to edit, Design System and Components are deleted or hidden from search before launch.
 - **Legal:** Privacy, Terms and Licences name the user's studio; Licences lists their own photo and music sources.
-- **Finally:** publish to the free framer.app address and send one test enquiry before connecting the domain.
+- **Finally:** publish to the free framer.app address and send one test enquiry before connecting the domain (run /connect-form if the form isn't connected yet).
+- **Last three checks:** run /seo-check, then /accessibility-check, then /speed-check, and add their top fixes to this list. Launch when nothing is left marked Fix.
