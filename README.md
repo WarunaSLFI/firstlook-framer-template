@@ -17,8 +17,9 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 - **Wordmark:** HOLLIS & WREN in Italiana caps with its swash ampersand, soft champagne foil in dark mode and warm ink in light mode, with a CINEMATIC WEDDING FILMS line in the footer. It stays live text, so you just type your own studio name.
 - **Film rows:** big full-width stills with the couple's names, venue, a short quote and "View the story". The Films page switches to a grid on phones.
 - **Hear the vows:** a small audio player with a bar waveform for a clip of the vows, plus one soft cream section on the dark Home page.
-- **Enquiry form:** names, email, date, venue, package and a short note. Every package button opens it with that package picked. A small Demo Form Lock keeps sending off in the demo until you connect your inbox and switch Sending on.
-- **Agent Template:** five Framer Agent skills (`/rebrand`, `/add-story`, `/launch-check`, `/design-system`, `/calm-check`) and a design system page
+- **Enquiry form:** names, email, date, venue, package, optional guest count and budget, and a short note. Every package button opens it with that package picked, open months in the example availability list fill in the date, and the package calculator sends its estimate along. A small Demo Form Lock keeps sending off in the demo until you connect your inbox and switch Sending on.
+- **Package calculator:** pick a package and add-ons to see an estimate and the deposit (30% by default), then "Enquire with this". Prices live in its controls and hide with one switch, like the package cards.
+- **Agent Template:** eight Framer Agent skills (`/rebrand`, `/add-story`, `/packages`, `/voice`, `/seo-check`, `/launch-check`, `/design-system`, `/calm-check`) and a design system page
 
 ## Design
 
@@ -35,7 +36,7 @@ Full details: [`docs/spec.md`](docs/spec.md).
 ## Tech and how it's built
 
 - **Framer** is where the design, CMS and pages live. Framer canvas designs can't be stored in git, so this repo holds everything around them.
-- **19 code files** (React + TypeScript) only where Framer has no native option: 14 components with editable controls (light/dark toggle, VowsPlayer, FilmPreview, CinemaLightbox, PhotoStrip, FilmWall, FilmsView, FilmEmbed, PackagePrefill, MenuHelper, MotionPause, SmoothScroll, ReadingLine, DemoFormLock) and 5 override files for motion and accessibility. A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes, and a site-wide Skip to content link appears on keyboard focus.
+- **21 code files** (React + TypeScript) only where Framer has no native option: 16 components with editable controls (light/dark toggle, VowsPlayer, FilmPreview, CinemaLightbox, PhotoStrip, FilmWall, FilmsView, FilmEmbed, Form Prefill, MenuHelper, MotionPause, SmoothScroll, ReadingLine, DemoFormLock, AvailabilityList, PackageCalculator) and 5 override files for motion and accessibility. A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes, and a site-wide Skip to content link appears on keyboard focus.
 - **CMS content** is kept as JSON so it can be reviewed and re-imported.
 - **Demo photos:** the six demo couples and the social strip photos are made for this template, with one shared grade. You may keep them in sites you build with Firstlook. They show fictional couples, so never present them as your own clients’ weddings, and swap in your own work when you can (Films collection: Cover, Photo 2, Photo 3, Photo 4 and Gallery; Reel Card: Still). Set a focal point on the faces of every story photo.
 - **Vows audio:** the demo Vows, Toast and Ambience clips are short placeholders made for this template (no voices). Replace them with your own couple's audio.
@@ -58,6 +59,9 @@ Your studio name, email and city live in three tiny components: **Studio Name**,
 Ask Framer AI with these project skills (texts in `skills/`):
 - `/rebrand`: turns the template into your studio: name, wordmark, colours, fonts, photos, contact details and demo labels.
 - `/add-story`: adds a wedding story (four photos, optional film link) with every field, alt text and SEO line.
+- `/packages`: changes package names, prices, rows, add-ons or the deposit and keeps cards, comparison table, add-ons, calculator, FAQ, How it works and the form in sync.
+- `/voice`: writes or rewrites copy in the calm UK English house style.
+- `/seo-check`: checks titles, descriptions, CMS SEO fields, alt text, share image, favicon and hidden helper pages.
 - `/launch-check`: checks placeholders, form recipient, film links, SEO, share image, prices and small phones before you go live.
 - `/design-system`: explains the tokens, text styles and components, and builds new sections that match.
 - `/calm-check`: checks a page for the 2 fonts (plus Italiana for the wordmark only), few labels, 4/6px corners, no pills and steady hovers.
@@ -69,7 +73,7 @@ docs/
   spec.md                      Template spec: pages, sections, CMS, design system, motion, SEO, listing
 copy/                          Page copy (added during the build)
 cms/                           CMS seed data as JSON (added during the build)
-skills/                        Framer project skills: /rebrand, /add-story, /launch-check, /design-system, /calm-check
+skills/                        Framer project skills: /rebrand, /add-story, /packages, /voice, /seo-check, /launch-check, /design-system, /calm-check
 assets/                        Default share image (1200x630), favicon and Apple touch icon
 components/                    Code components (.tsx) (added during the build)
 listing/                       Marketplace cover, previews and description (added at launch)

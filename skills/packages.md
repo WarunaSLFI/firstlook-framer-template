@@ -1,0 +1,25 @@
+---
+name: packages
+description: Change package names, prices, rows or add-ons and keep every place that repeats them in sync: Package Cards, the comparison table, add-on cards, Package Calculator, FAQ, How it works and the Enquire form. Use when the user wants to edit, add, remove or rename a package, price, add-on or deposit.
+trigger: on-demand
+---
+
+# Packages
+Package promises appear in several places. Change them together so a couple never reads two different answers. Ask the user for real prices and wording; never invent them.
+
+Where each thing lives:
+- **Package Cards** component (Home and Packages): one Package Card per package with name, "from €" price, intro, 8 rows and a button. Each row has an "Item N state": Included, Optional add-on or Where venue allows. Use exactly those words on cards, table and add-ons. "Most booked" is small text on one card only.
+- **Show card prices** (switch on the Package Cards instance on Home and Packages): off shows "Prices on request". Keep Home and Packages the same.
+- **Compare** section on Packages: same rows, same three states, same package names.
+- **Add-ons** section on Packages: one card per add-on with price and a short line. Say which packages already include it.
+- **Package Calculator** ("Your estimate" section on Packages): its controls hold the packages ("From €" and "Includes": add-on names already in that package, comma separated), the add-ons (price, "Per hour") and **Deposit %**. Names must match the add-on cards. Turn **Show prices** off whenever Show card prices is off.
+- **FAQ** (Packages, and the short FAQ on Home): the payments answer says the same deposit % as the calculator, the balance date and any instalments. No question repeated between Home and Packages; at most 6 on Packages.
+- **How it works** (Home and Packages): filmmaker count, delivery weeks and teaser timing match the cards.
+- **Enquire form**: the Package select has one option per package name plus "Not sure yet". Card buttons link to /enquire#package-<name in lowercase with hyphens>, so a new or renamed package needs a matching option, or the prefill quietly does nothing. The Budget select ranges should still make sense for the new prices.
+
+Steps:
+1. List the change back to the user in one short table (package or add-on, old, new) and confirm.
+2. Edit Package Cards first, then Compare, Add-ons, Package Calculator, FAQ, How it works and the form options.
+3. If prices are hidden: Show card prices off, calculator Show prices off, and no prices left in the Packages intro, table or add-on cards.
+4. Check Home and Packages at desktop and phone, light and dark: cards stay equal height, buttons sit at the bottom, no label wraps badly. Click one card button and "Enquire with this" and check the form picks the right package.
+5. Reply with a short list of every place you changed.

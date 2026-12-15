@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 · Booking tools and three new skills
+
+- Packages: new "Your estimate" section with the Package Calculator. Pick a package and add-ons to see an estimate and the deposit (Deposit % control, 30% by default); "Enquire with this" opens the form with the package picked and the estimate noted. Its "Show prices" switch matches "Show card prices".
+- Packages: the example availability rows are now one Availability List. Open months link to the form and fill in the date; booked months stay plain text. The "Example availability" label stays.
+- Enquire: optional Guest count and Budget (EUR) selects with labels. Package Prefill is now Form Prefill: it also fills the date from availability links and sends the calculator estimate as a hidden "Estimate" field, with a short note above the fields.
+- New skills: /packages (keeps every package promise in sync), /seo-check (search and sharing audit) and /voice (calm UK English house style). /rebrand and /launch-check mention the calculator, availability and form fields; How to edit steps 03, 04, 07, 11 and 12 point to them.
+- Copy: vows section says "recorded with dedicated audio".
+
 ## 2026-12-15 · Final pre-launch fixes
 
 - Enquire: a Demo Form Lock at the top of the form shows "Demo only. Sending is off in this preview." and turns off the Send button. Switch Sending on after connecting Send To (/rebrand, /launch-check and How to edit explain it).
