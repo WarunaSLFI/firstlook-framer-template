@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 · Hero clips load only when seen
+
+- Photo Strip clips (Panel videos and Video) are only created once their panel is on screen or within 200px of it, so a hero that is off screen downloads no video. Posters show until then.
+
 ## 2026-12-16 · Hero clips on phones
 
 - Photo Strip panels get an optional Phone poster and Phone focus X, so a phone clip can be framed on its own.

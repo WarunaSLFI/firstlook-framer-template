@@ -231,6 +231,23 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
 // One panel with a muted loop. Photo 1 is the poster and stays underneath, so the clip can fade in
 // over the same frame without a milky flash. Mounted once motion is allowed; Pause motion / reduced
 // motion then pause it and show the poster again.
+// True once the element is on screen or within `margin` of it (stays true after that).
+// Clips are not even created before this, so offscreen panels download nothing.
+function useNear(ref: React.RefObject<HTMLElement>, margin = "200px") {
+    const [near, setNear] = React.useState(false)
+    React.useEffect(() => {
+        const el = ref.current
+        if (!el || near) return
+        if (typeof IntersectionObserver === "undefined") return setNear(true)
+        const io = new IntersectionObserver((e) => {
+            if (e.some((x) => x.isIntersecting)) setNear(true)
+        }, { rootMargin: margin })
+        io.observe(el)
+        return () => io.disconnect()
+    }, [near, margin])
+    return near
+}
+
 function PanelClip({ panel, clip, slot, count, radius, placeholder, canPlay, phone }) {
     // Phones can use their own framing: a phone clip cut around the face, its first frame as the poster.
     const poster: Img = (phone && panel.phonePoster?.src ? panel.phonePoster : panel.photo1) || {}
@@ -239,15 +256,17 @@ function PanelClip({ panel, clip, slot, count, radius, placeholder, canPlay, pho
     const [playing, setPlaying] = React.useState(false)
     const vid = React.useRef<HTMLVideoElement>(null)
     const root = React.useRef<HTMLDivElement>(null)
-    const onScreen = React.useRef(true)
+    const onScreen = React.useRef(false)
     const allow = React.useRef(canPlay)
     allow.current = canPlay
+    const near = useNear(root)
 
+    // No <video> (so no download) until motion is allowed and the panel is on screen or about to be.
     React.useEffect(() => {
-        if (!canPlay || mounted) return
+        if (!canPlay || !near || mounted) return
         const t = setTimeout(() => setMounted(true), slot * 350)
         return () => clearTimeout(t)
-    }, [canPlay, mounted, slot])
+    }, [canPlay, near, mounted, slot])
 
     const sync = React.useCallback(() => {
         const v = vid.current
@@ -355,17 +374,19 @@ function HeroVideo(props) {
     const embed = !phone && !video ? embedUrl(videoLink) : null
     const allowed = !isCanvas && !saveData && later && (file || embed)
 
-    // Mount once motion is allowed; after that, Pause motion only pauses (the frame stays) instead of unmounting.
+    // Mount once motion is allowed and the hero is on screen or about to be; after that, Pause motion only
+    // pauses (the frame stays) instead of unmounting.
+    const box = React.useRef<HTMLDivElement>(null)
+    const near = useNear(box)
     const [mounted, setMounted] = React.useState(false)
     React.useEffect(() => {
-        if (allowed && !reduce) setMounted(true)
+        if (allowed && near && !reduce) setMounted(true)
         if (!allowed) setMounted(false)
-    }, [allowed, reduce])
+    }, [allowed, near, reduce])
 
     const [shown, setShown] = React.useState(false)
     React.useEffect(() => setShown(false), [file, embed])
 
-    const box = React.useRef<HTMLDivElement>(null)
     const vid = React.useRef<HTMLVideoElement>(null)
     const onScreen = React.useRef(true)
     const [size, setSize] = React.useState({ w: 0, h: 0 })
