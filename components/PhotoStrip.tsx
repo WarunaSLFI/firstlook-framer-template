@@ -234,7 +234,7 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
 function PanelClip({ panel, clip, slot, count, radius, placeholder, canPlay, phone }) {
     // Phones can use their own framing: a phone clip cut around the face, its first frame as the poster.
     const poster: Img = (phone && panel.phonePoster?.src ? panel.phonePoster : panel.photo1) || {}
-    const focus = (phone && panel.phoneFocus != null ? panel.phoneFocus : panel.focus1) ?? 50
+    const focus = (phone ? panel.phoneFocus ?? panel.focus1 : panel.focus1) ?? 50
     const [mounted, setMounted] = React.useState(false)
     const [playing, setPlaying] = React.useState(false)
     const vid = React.useRef<HTMLVideoElement>(null)
@@ -490,7 +490,7 @@ addPropertyControls(PhotoStrip, {
                 video: { type: ControlType.File, title: "Clip", allowedFileTypes: ["mp4", "webm"], description: "Panel videos only. Vertical, muted, 6–10 s loop, about 720×1280, 1–2 MB. Photo 1 = its first frame." },
                 phoneVideo: { type: ControlType.File, title: "Phone clip", allowedFileTypes: ["mp4", "webm"], description: "Panel videos only. Lighter copy (about 540×960, under 1 MB). Phone panels are narrow: cut it around the face if it moves." },
                 phonePoster: { type: ControlType.ResponsiveImage, title: "Phone poster", description: "Panel videos only. First frame of the phone clip. Empty = Photo 1." },
-                phoneFocus: { type: ControlType.Number, title: "Phone focus X", min: 0, max: 100, step: 1, unit: "%", description: "Panel videos only. Focus on phones. Empty = Focus 1 X." },
+                phoneFocus: { type: ControlType.Number, title: "Phone focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, description: "Panel videos only. Where the crop sits on phones." },
             },
         },
     },
