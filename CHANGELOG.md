@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 · Moment and story clips
+
+- Reel Card (Little moments) has an optional Clip and Phone clip. The clip plays muted while the card is on screen, with the Still as its poster, and is only loaded once the card is near the screen.
+- Films CMS has optional Clip and Clip (phone) fields. Desktop film rows play the clip muted on hover (loaded on the first hover), and the story page shows a “Play film” button that opens a plain player with normal controls, sound off to start. A Film URL still works and is used instead.
+- The demo adds four moment clips and clips for Inês & Daniel and Maya & Jonah, colour-matched to the site's soft film look. They are for preview only. Replace them with your own footage before you publish.
+- Reduced motion, Save-Data and Pause motion keep the photos.
+
 ## 2026-12-16 · Hero clips load only when seen
 
 - Photo Strip clips (Panel videos and Video) are only created once their panel is on screen or within 200px of it, so a hero that is off screen downloads no video. Posters show until then.

@@ -1,37 +1,70 @@
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
-// Film Player: optional, click-to-load Vimeo / YouTube player for a film page.
-// Empty Film URL = renders nothing (the photo story stays on its own).
-// Nothing is requested from Vimeo or YouTube until the visitor clicks "Watch film".
-// Uses youtube-nocookie.com and Vimeo's dnt=1 (do-not-track).
+// Film Player: optional, click-to-load player for a film page.
+// - Film URL (Vimeo / YouTube): nothing is requested until the visitor clicks "Watch film".
+//   Uses youtube-nocookie.com and Vimeo's dnt=1 (do-not-track).
+// - Clip (an MP4 from the CMS), used when there is no Film URL: "Play film" swaps the poster for a
+//   plain video player with normal controls, sound off to start. Nothing downloads before the
+//   click. Phones use the Phone clip if there is one.
+// Neither = renders nothing (the photo story stays on its own).
 
 /**
  * @framerSupportedLayoutWidth any-prefer-fixed
  * @framerSupportedLayoutHeight auto
  */
 export default function FilmEmbed(props) {
-    const { url, runtime, poster, title, label, maxSize, sidePadding, topSpace, bottomSpace, textColor, fill, lineColor } = props
+    const { url, runtime, poster, title, label, clip, phoneClip, clipLabel, maxSize, sidePadding, topSpace, bottomSpace, textColor, fill, lineColor } = props
     const [playing, setPlaying] = React.useState(false)
     const src = React.useMemo(() => toEmbed(url), [url])
     const onCanvas = RenderTarget.current() === RenderTarget.canvas
+    const [narrow, setNarrow] = React.useState(false)
+    React.useEffect(() => {
+        const mq = window.matchMedia("(max-width: 809px)")
+        const on = () => setNarrow(mq.matches)
+        on()
+        mq.addEventListener("change", on)
+        return () => mq.removeEventListener("change", on)
+    }, [])
+    const clipSrc = src ? "" : (narrow && phoneClip) || clip || ""
+    const vid = React.useRef<HTMLVideoElement>(null)
+    React.useEffect(() => {
+        const v = vid.current
+        if (!playing || !v) return
+        v.muted = true
+        v.play()?.catch(() => {})
+        v.focus({ preventScroll: true })
+    }, [playing])
 
-    if (!src) {
+    if (!src && !clipSrc) {
         if (!onCanvas) return null
         return (
             <div style={wrap(sidePadding, topSpace, bottomSpace)}>
                 <div style={{ ...frame(maxSize), display: "flex", alignItems: "center", justifyContent: "center", border: `1px dashed ${lineColor}`, color: textColor, font: "500 12px/1.5 'Instrument Sans', sans-serif", letterSpacing: "0.15em", textTransform: "uppercase", textAlign: "center", padding: 24, boxSizing: "border-box", aspectRatio: "auto", minHeight: 96 }}>
-                    {url ? "Film URL not recognised. Paste a Vimeo or YouTube link." : "Film player: hidden until this film has a Film URL in the CMS"}
+                    {url ? "Film URL not recognised. Paste a Vimeo or YouTube link." : "Film player: hidden until this film has a Film URL or a Clip in the CMS"}
                 </div>
             </div>
         )
     }
 
-    const button = label + (runtime ? ` · ${runtime}` : "")
+    const button = clipSrc ? clipLabel : label + (runtime ? ` · ${runtime}` : "")
     return (
         <div style={wrap(sidePadding, topSpace, bottomSpace)}>
             <div style={{ ...frame(maxSize), position: "relative", overflow: "hidden", borderRadius: 4, background: "#0E0E0D" }}>
-                {playing ? (
+                {playing && clipSrc ? (
+                    <video
+                        ref={vid}
+                        src={clipSrc}
+                        poster={poster?.src}
+                        controls
+                        muted
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                        aria-label={title ? `${title}, wedding film` : "Wedding film"}
+                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", background: "#0E0E0D", outline: "none" }}
+                    />
+                ) : playing ? (
                     <iframe
                         src={src}
                         title={title ? `${title}, wedding film` : "Wedding film"}
@@ -82,7 +115,7 @@ function toEmbed(raw) {
 
 FilmEmbed.displayName = "Film Player"
 FilmEmbed.defaultProps = {
-    url: "", runtime: "", title: "", label: "Watch film", maxSize: 1104, sidePadding: 48, topSpace: 0, bottomSpace: 48,
+    url: "", runtime: "", title: "", label: "Watch film", clipLabel: "Play film", maxSize: 1104, sidePadding: 48, topSpace: 0, bottomSpace: 48,
     textColor: "#F2EEE7", fill: "rgba(14,14,13,0.68)", lineColor: "rgba(36,32,28,0.22)",
 }
 
@@ -92,6 +125,9 @@ addPropertyControls(FilmEmbed, {
     poster: { type: ControlType.ResponsiveImage, title: "Poster" },
     title: { type: ControlType.String, title: "Film title" },
     label: { type: ControlType.String, title: "Button", defaultValue: "Watch film" },
+    clip: { type: ControlType.File, title: "Clip", allowedFileTypes: ["mp4", "webm", "mov"], description: "Optional MP4 played on the page when there is no Film URL. Starts muted, with normal controls." },
+    phoneClip: { type: ControlType.File, title: "Phone clip", allowedFileTypes: ["mp4", "webm", "mov"], description: "Optional lighter clip for phones. Empty: phones use the Clip.", hidden: (p: any) => !p.clip },
+    clipLabel: { type: ControlType.String, title: "Clip button", defaultValue: "Play film", hidden: (p: any) => !p.clip },
     maxSize: { type: ControlType.Number, title: "Max size", min: 320, max: 1920, step: 8, unit: "px", defaultValue: 1104 },
     sidePadding: { type: ControlType.Number, title: "Side space", min: 0, max: 120, unit: "px", defaultValue: 48 },
     topSpace: { type: ControlType.Number, title: "Top space", min: 0, max: 240, unit: "px", defaultValue: 0 },

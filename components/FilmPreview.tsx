@@ -18,6 +18,11 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  *   1.00 → 1.04 zoom. Phones never pin: a slow automatic crossfade while on screen. Photo 1 is the
  *   card's own image underneath; photos 2-4 load after the page. Reduced motion, Pause motion and
  *   Save-Data: photo 1 only, still, no pin. Turn the switch off to go back to a still row.
+ * - Clip (optional): a short muted video over photo 1. Loop mode plays it while the card is on
+ *   screen; Hover mode plays it while a mouse hovers (desktop only). Nothing loads before that:
+ *   Loop waits until the card is within 200px of the screen (after the page has loaded), Hover
+ *   until the first hover. Phones use the Phone clip if there is one. Reduced motion, Pause
+ *   motion and Save-Data keep the photo. No clip: the photos work as before.
  * Click opens the Story lightbox (add one Cinema Lightbox to the page or layout).
  * The lightbox links to the full story: the Story link, or the link around the card.
  * @framerSupportedLayoutWidth fixed
@@ -90,6 +95,22 @@ function useReducedMotion() {
     return reduce
 }
 
+// True once the element is on screen or within `margin` of it; stays true after that.
+function useNear(ref: React.RefObject<HTMLElement>, margin = "200px") {
+    const [near, setNear] = React.useState(false)
+    React.useEffect(() => {
+        const el = ref.current
+        if (!el || near) return
+        if (typeof IntersectionObserver === "undefined") return setNear(true)
+        const io = new IntersectionObserver((e) => {
+            if (e.some((x) => x.isIntersecting)) setNear(true)
+        }, { rootMargin: margin })
+        io.observe(el)
+        return () => io.disconnect()
+    }, [near, margin])
+    return near
+}
+
 // The card to dim: climb from the preview until the parent also holds another preview of the same group.
 function cardOf(el: HTMLElement, group: string) {
     const others = Array.from(document.querySelectorAll<HTMLElement>(`[data-fl-group="${group}"]`)).filter((o) => o !== el)
@@ -100,7 +121,7 @@ function cardOf(el: HTMLElement, group: string) {
 }
 
 export default function FilmPreview(props) {
-    const { photo1, photo2, photo3, photo4, focus, mode, hoverPhotos, title, storyLink, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style, scrollStory, storyMotion, pinDistance, trackLayer } = props
+    const { photo1, photo2, photo3, photo4, focus, mode, hoverPhotos, title, storyLink, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style, scrollStory, storyMotion, pinDistance, trackLayer, clip, phoneClip } = props
     const photos: Img[] = [photo1, photo2, photo3, photo4].filter((p) => p && p.src)
     const n = photos.length
     const loopMode = mode === "loop"
@@ -356,6 +377,64 @@ export default function FilmPreview(props) {
         return () => clearTimeout(t)
     }, [story.turn])
     const shown = storyOn && ready ? story.shown : 0
+
+    // Clip: mounted only when wanted (near the screen after load, or the first hover), then it
+    // plays while on screen / hovered and pauses otherwise. It fades in over the photo once it
+    // really plays, so a slow network only ever shows the photo.
+    const near = useNear(ref)
+    const [pageLoaded, setPageLoaded] = React.useState(false)
+    React.useEffect(() => {
+        if (document.readyState === "complete") return setPageLoaded(true)
+        const go = () => setPageLoaded(true)
+        window.addEventListener("load", go, { once: true })
+        return () => window.removeEventListener("load", go)
+    }, [])
+    const clipSrc = (!wide && phoneClip) || clip || ""
+    const clipOk = !!clipSrc && animate && !saveData && !trigger
+    const clipWant = clipOk && (loopMode ? near && pageLoaded : canHover && hovering)
+    const [clipMounted, setClipMounted] = React.useState(false)
+    const [clipShown, setClipShown] = React.useState(false)
+    const vid = React.useRef<HTMLVideoElement>(null)
+    React.useEffect(() => {
+        if (clipWant) setClipMounted(true)
+    }, [clipWant])
+    React.useEffect(() => {
+        if (!clipOk) {
+            setClipMounted(false)
+            setClipShown(false)
+        }
+    }, [clipOk])
+    React.useEffect(() => {
+        const v = vid.current
+        const el = ref.current
+        if (!v || !el || !clipMounted) return
+        v.muted = true
+        let inView = true
+        const sync = () => {
+            const go = (loopMode ? inView : hovering) && !document.hidden
+            if (go) v.play()?.catch(() => {})
+            else {
+                v.pause()
+                setClipShown(false)
+            }
+        }
+        // Loop mode: play only while the card is on screen.
+        const io = loopMode && typeof IntersectionObserver !== "undefined" ? new IntersectionObserver((e) => {
+            inView = e.some((x) => x.isIntersecting)
+            sync()
+        }) : null
+        if (io) inView = false
+        const onPlaying = () => setClipShown(true)
+        v.addEventListener("playing", onPlaying)
+        document.addEventListener("visibilitychange", sync)
+        io?.observe(el)
+        sync()
+        return () => {
+            io?.disconnect()
+            v.removeEventListener("playing", onPlaying)
+            document.removeEventListener("visibilitychange", sync)
+        }
+    }, [clipMounted, loopMode, hovering, clipSrc])
 
     // Zoom on photo 1 from the start in loop mode.
     React.useEffect(() => {
@@ -635,6 +714,31 @@ export default function FilmPreview(props) {
                     />
                 )
             })}
+            {clipMounted ? (
+                <video
+                    ref={vid}
+                    src={clipSrc}
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    disablePictureInPicture
+                    aria-hidden="true"
+                    tabIndex={-1}
+                    style={{
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        objectPosition: `${photo1?.positionX || focus + "%"} ${photo1?.positionY || "50%"}`,
+                        zIndex: 3,
+                        opacity: clipShown ? 1 : 0,
+                        transition: `opacity 0.8s ${FADE_EASE}`,
+                        pointerEvents: "none",
+                    }}
+                />
+            ) : null}
             {label && canHover && opens ? (
                 <div
                     ref={tag}
@@ -697,6 +801,8 @@ addPropertyControls(FilmPreview, {
     photo2: { type: ControlType.ResponsiveImage, title: "Photo 2" },
     photo3: { type: ControlType.ResponsiveImage, title: "Photo 3" },
     photo4: { type: ControlType.ResponsiveImage, title: "Photo 4" },
+    clip: { type: ControlType.File, title: "Clip", allowedFileTypes: ["mp4", "webm", "mov"], description: "Optional short muted video (H.264 MP4, no sound, a few seconds). Photo 1 stays as the poster." },
+    phoneClip: { type: ControlType.File, title: "Phone clip", allowedFileTypes: ["mp4", "webm", "mov"], description: "Optional lighter clip for phones. Empty: phones use the Clip.", hidden: (p: any) => !p.clip },
     imageSizes: { type: ControlType.String, title: "Image sizes", placeholder: "auto", description: "How wide the photos show, e.g. 320px. Leave empty to measure automatically." },
     focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, description: "Used when a photo has no focal point of its own (set one on the image in the CMS)." },
     mode: { type: ControlType.Enum, title: "Mode", options: ["hover", "loop", "trigger"], optionTitles: ["Hover", "Loop", "Trigger"], displaySegmentedControl: true, defaultValue: "hover" },
