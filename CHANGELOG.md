@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 · Hero video panels
+
+- Photo Strip has a new Hero media option, Panel videos: each panel plays a short muted loop, with Photo 1 as its poster. Clips load after the page, play only while on screen, and phones get lighter clips.
+- The demo hero now uses it: four short vertical clips, colour-matched to the site's soft film look.
+- Reduced motion, Save-Data and Pause motion keep the posters only.
+- Text sizes: body and label text are 1px larger.
+
 ## 2026-12-16 · Story motion: Auto, Scroll or Still
 
 - Film Row has a "Story motion" option. Auto (now the Home default): no pinning; while a story photo is on screen it steps through photos 1–4 by itself (about 3 s each, soft wipe, gentle zoom settle) and pauses when off screen. The photo frame opens softly the first time it scrolls into view.

@@ -12,7 +12,7 @@ Status: **built, in final pre-launch checks.** This spec describes the template 
 |---|---|
 | Who it is for | Wedding videographers and small film studios (1–3 people) who want a calm, premium site that sells by photos and clear packages |
 | Demo studio | **Hollis & Wren Films**, a fictional two-person team (Ana & Tom) in Lisbon, filming across Europe. Prices in €. All couples, venues, quotes, press titles, availability and prices are made up and labelled as examples on the demo. |
-| Core idea | **Photo-first.** Every wedding is a photo story of four photos. No video files anywhere, so the site stays light. A real film can be added per story with a Vimeo or YouTube link (click to load). |
+| Core idea | **Photo-first.** Every wedding is a photo story of four photos. Apart from four short muted hero clips, the site is photos only, so it stays light. A real film can be added per story with a Vimeo or YouTube link (click to load). |
 | Plan | Fits Framer's **Basic** plan: 16 page layouts (well under 30) and **2 CMS collections** (Films, Journal). Booking tools are code components with controls, not extra collections. |
 | Language | UK English (en-GB): "enquiry", "Enquire", "Licences", long UK dates (19 September 2026) |
 | Agent Template | 16 project skills, a Design System page, a Components page and a How to edit guide with a Start here prompt list |
@@ -54,6 +54,7 @@ Every page has one H1 and a main landmark. A "Skip to content" link (site-wide c
 
 ### 3.1 Home
 1. **Hero:** Photo Strip (4 tall photo panels on desktop, 2 on tablet and phone), each crossfading 3 photos with a slow zoom, staggered. Headline (Display style, one italic word), "Ask about your date" and "View the story" (opens the Story Lightbox). A small "Fictional demo" line by the story button. No hero face repeats a story cover.
+   - Demo setting **Hero media = Panel videos**: each of the 4 panels plays a short muted loop (Clip, and a lighter Phone clip on phones). Photo 1 is the poster (the loop's first frame), shown first; clips load after the page load event, fade in over the poster, start a little staggered, play only while on screen and pause when the tab is hidden. Reduced motion, Save-Data and Pause motion: posters only (with reduced motion no clip is requested). Tablet and phone show panels 1 and 3.
    - Optional **Hero media = Video** (Photo Strip control, default Photos): poster image (Focus X / Y) renders first; after page load a muted, looping, inline video fades in over it: an uploaded MP4/WebM (desktop and tablet) or a Vimeo/YouTube background embed (youtube-nocookie / Vimeo dnt, desktop and tablet only). Phones play the optional Phone video or keep the poster. Reduced motion and Save-Data: poster only, nothing loads. Pause motion pauses the file (frame stays) or swaps an embed back to the poster. Pauses off screen. Extra shade 0–0.6 (default 0.15) on top of the hero shade for AA. In Photos mode no video element or request exists.
 2. **Meet Ana & Tom:** studio portrait, two short paragraphs.
 3. **As featured in:** sample press titles, labelled "Fictional press examples".
@@ -277,10 +278,10 @@ Checked at 320, 360, 390, 834, 1024 and 1440px in light and dark.
 - **Light, daytime photos only,** real-looking with one film grade (about 1 in 4 black-and-white).
 - **Story photos:** close-ups, 2400 × 1350 JPG. **Hero and social photos:** 1080 × 1920. Framer serves AVIF/WebP.
 - Every image has alt text. Story photos have a focal point on the faces; faces stay whole from 320 to 1440px.
-- **Loading:** the first photo of each hero panel loads with the page; the rest load after it. With Hero media = Video, only the poster loads with the page; the video starts loading after the page load event.
+- **Loading:** the first photo of each hero panel loads with the page; the rest load after it. With Hero media = Panel videos, only the posters load with the page and the clips (desktop ~0.7–1.5 MB each, phone ~0.3–0.7 MB) load after it. With Hero media = Video, only the poster loads with the page; the video starts loading after the page load event.
 - **Demo photos:** made for this template, showing fictional couples. Buyers may keep them in sites built with Firstlook, but never as their own clients' weddings.
 - **Sample sound:** short placeholder clips made for this template, with no voices.
-- **No video files** anywhere. Films come only from a buyer's own Vimeo or YouTube link.
+- **Video files:** only the four short hero clips. Films come only from a buyer's own Vimeo or YouTube link.
 
 ---
 
