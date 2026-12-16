@@ -12,7 +12,7 @@ Status: **built, in final pre-launch checks.** This spec describes the template 
 |---|---|
 | Who it is for | Wedding videographers and small film studios (1–3 people) who want a calm, premium site that sells by photos and clear packages |
 | Demo studio | **Hollis & Wren Films**, a fictional two-person team (Ana & Tom) in Lisbon, filming across Europe. Prices in €. All couples, venues, quotes, press titles, availability and prices are made up and labelled as examples on the demo. |
-| Core idea | **Photo-first.** Every wedding is a photo story of four photos. Apart from a few short muted clips (hero, Little moments cards and two stories), the site is photos only, so it stays light. A real film can be added per story with a Vimeo or YouTube link (click to load). |
+| Core idea | **Photo-first.** Every wedding is a photo story of four photos. Apart from a few short muted clips (hero, Little moments cards and stories), the site is photos only, so it stays light. A real film can be added per story with a Vimeo or YouTube link (click to load). |
 | Plan | Fits Framer's **Basic** plan: 16 page layouts (well under 30) and **2 CMS collections** (Films, Journal). Booking tools are code components with controls, not extra collections. |
 | Language | UK English (en-GB): "enquiry", "Enquire", "Licences", long UK dates (19 September 2026) |
 | Agent Template | 16 project skills, a Design System page, a Components page and a How to edit guide with a Start here prompt list |
@@ -73,7 +73,7 @@ Home uses tighter spacing (72–96px desktop, 40–64px phone between sections).
 Page header, Film Wall (desktop only: a curved, draggable, slowly drifting wall of single-face stills, paused under keyboard focus), then all stories as Film Rows on desktop and tablet and a grid on phone. Films / Index switch (Index rows float a still beside the pointer).
 
 ### 3.3 Film story (`/films/:slug`, CMS)
-Reading Line, header (F1–F4 crossfade with slow zoom and a "View the story" button that opens the lightbox), optional film player (with a Film URL: "Watch film", nothing loads before the click, YouTube no-cookie, Vimeo do-not-track; without one but with a CMS Clip: "Play film" swaps the cover for a plain video player with normal controls, sound off to start, nothing loads before the click, Clip (phone) on phones; neither: hidden), meta grid (venue, place, date, type; "Full film 12:48" only with a Film URL), story text (The day, What we loved, The edit), gallery (F1–F4), couple quote, credits (Camera, Vendors; Music only with a Film URL; empty rows hide) and the next story. Labelled "Photo story" without a Film URL, "Film" with one.
+Reading Line, header (F1–F4 crossfade with slow zoom and a "View the story" button that opens the lightbox), optional film player (with a Film URL: "Watch film", nothing loads before the click, YouTube no-cookie, Vimeo do-not-track; without one but with a CMS Clip: "Play sample clip · 0:08" (length read from the file, or typed in Clip length) swaps the cover for a plain video player with normal controls, sound off to start, only an 8 KB header read before the click, Clip (phone) on phones, always plays on click even with reduced motion; neither: hidden), meta grid (venue, place, date, type; "Full film 12:48" only with a Film URL), story text (The day, What we loved, The edit), gallery (F1–F4), couple quote, credits (Camera, Vendors; Music only with a Film URL; empty rows hide) and the next story. Labelled "Photo story" without a Film URL, "Film" with one.
 
 ### 3.4 Packages (`/packages`)
 1. Page header (Body Large intro that reads well with prices on or off).
@@ -281,7 +281,7 @@ Checked at 320, 360, 390, 834, 1024 and 1440px in light and dark.
 - **Loading:** the first photo of each hero panel loads with the page; the rest load after it. With Hero media = Panel videos, only the posters load with the page and the clips (desktop ~0.7–1.5 MB each, phone ~0.3–0.7 MB) load after it. With Hero media = Video, only the poster loads with the page; the video starts loading after the page load event.
 - **Demo photos:** made for this template, showing fictional couples. Buyers may keep them in sites built with Firstlook, but never as their own clients' weddings.
 - **Sample sound:** short placeholder clips made for this template, with no voices.
-- **Video files:** the four hero clips, four Little moments clips (desktop 150–480 KB, phone 80–210 KB) and two story clips (desktop 1.0–1.4 MB, phone 0.4–0.7 MB). None load with the page: moment clips when their card is near the screen, story clips on hover or on "Play film". Full films come from a buyer's own Vimeo or YouTube link or their own Clip.
+- **Video files:** the four hero clips, four Little moments clips (desktop 150–480 KB, phone 80–210 KB) and six story clips (desktop 0.9–1.4 MB, phone 0.3–0.7 MB). None load with the page: moment clips when their card is near the screen, story clips on hover or on "Play sample clip · 0:08" (length read from the file, or typed in Clip length). Full films come from a buyer's own Vimeo or YouTube link or their own Clip.
 
 ---
 

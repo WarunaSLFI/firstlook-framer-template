@@ -4,9 +4,12 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 // Film Player: optional, click-to-load player for a film page.
 // - Film URL (Vimeo / YouTube): nothing is requested until the visitor clicks "Watch film".
 //   Uses youtube-nocookie.com and Vimeo's dnt=1 (do-not-track).
-// - Clip (an MP4 from the CMS), used when there is no Film URL: "Play film" swaps the poster for a
-//   plain video player with normal controls, sound off to start. Nothing downloads before the
-//   click. Phones use the Phone clip if there is one.
+// - Clip (an MP4 from the CMS), used when there is no Film URL: "Play sample clip" swaps the poster for a
+//   plain video player with normal controls, sound off to start. The button shows the clip's
+//   length ("Play sample clip · 0:07"), read from the first 8 KB of the file once the player is
+//   near the screen (or typed in Clip length). The clip itself only downloads on the click.
+//   Phones use the Phone clip if there is one. The player always plays on click, also with
+//   reduced motion or Pause motion (those only stop the automatic previews elsewhere).
 // Neither = renders nothing (the photo story stays on its own).
 
 /**
@@ -14,7 +17,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  * @framerSupportedLayoutHeight auto
  */
 export default function FilmEmbed(props) {
-    const { url, runtime, poster, title, label, clip, phoneClip, clipLabel, maxSize, sidePadding, topSpace, bottomSpace, textColor, fill, lineColor } = props
+    const { url, runtime, poster, title, label, clip, phoneClip, clipLabel, clipLength, maxSize, sidePadding, topSpace, bottomSpace, textColor, fill, lineColor } = props
     const [playing, setPlaying] = React.useState(false)
     const src = React.useMemo(() => toEmbed(url), [url])
     const onCanvas = RenderTarget.current() === RenderTarget.canvas
@@ -36,6 +39,29 @@ export default function FilmEmbed(props) {
         v.focus({ preventScroll: true })
     }, [playing])
 
+    // Clip length for the button: typed in, or read from the clip's header once near the screen.
+    const box = React.useRef<HTMLDivElement>(null)
+    const [secs, setSecs] = React.useState(0)
+    React.useEffect(() => {
+        const el = box.current
+        if (!clipSrc || clipLength || !el || typeof IntersectionObserver === "undefined") return
+        let done = false
+        const io = new IntersectionObserver((e) => {
+            if (done || !e.some((x) => x.isIntersecting)) return
+            done = true
+            io.disconnect()
+            clipSeconds(clipSrc).then((s) => s > 0 && setSecs(s))
+        }, { rootMargin: "400px" })
+        const start = () => io.observe(el)
+        if (document.readyState === "complete") start()
+        else window.addEventListener("load", start, { once: true })
+        return () => {
+            io.disconnect()
+            window.removeEventListener("load", start)
+        }
+    }, [clipSrc, clipLength])
+    const length = clipLength || (secs ? clock(secs) : "")
+
     if (!src && !clipSrc) {
         if (!onCanvas) return null
         return (
@@ -47,9 +73,9 @@ export default function FilmEmbed(props) {
         )
     }
 
-    const button = clipSrc ? clipLabel : label + (runtime ? ` · ${runtime}` : "")
+    const button = clipSrc ? clipLabel + (length ? ` · ${length}` : "") : label + (runtime ? ` · ${runtime}` : "")
     return (
-        <div style={wrap(sidePadding, topSpace, bottomSpace)}>
+        <div ref={box} style={wrap(sidePadding, topSpace, bottomSpace)}>
             <div style={{ ...frame(maxSize), position: "relative", overflow: "hidden", borderRadius: 4, background: "#0E0E0D" }}>
                 {playing && clipSrc ? (
                     <video
@@ -81,7 +107,7 @@ export default function FilmEmbed(props) {
                         style={{ all: "unset", cursor: "pointer", position: "absolute", inset: 0, display: "block" }}
                     >
                         {poster?.src && (
-                            <img src={poster.src} srcSet={poster.srcSet} sizes={`min(100vw, ${maxSize}px)`} alt="" loading="lazy" decoding="async"
+                            <img src={poster.src} srcSet={poster.srcSet} sizes={`min(100vw, ${maxSize}px)`} alt="" decoding="async"
                                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
                         )}
                         <span style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(14,14,13,0.05), rgba(14,14,13,0.45))" }} />
@@ -100,6 +126,45 @@ export default function FilmEmbed(props) {
 const wrap = (side, top, bottom) => ({ width: "100%", padding: `${top}px ${side}px ${bottom}px`, boxSizing: "border-box" as const, display: "flex", justifyContent: "center" })
 const frame = (max) => ({ width: "100%", maxWidth: max, aspectRatio: "16 / 9" })
 
+// Seconds of an MP4, from its mvhd box. Reads at most the first 8 KB (a range request; the
+// stream is cancelled after 8 KB if the server ignores the range). 0 when unknown.
+async function clipSeconds(url: string) {
+    try {
+        const ctl = new AbortController()
+        const r = await fetch(url, { headers: { Range: "bytes=0-8191" }, signal: ctl.signal })
+        if (!r.ok || !r.body) return 0
+        const reader = r.body.getReader()
+        const parts: Uint8Array[] = []
+        let n = 0
+        while (n < 8192) {
+            const { done, value } = await reader.read()
+            if (done || !value) break
+            parts.push(value)
+            n += value.length
+        }
+        ctl.abort()
+        const b = new Uint8Array(n)
+        let o = 0
+        for (const p of parts) (b.set(p, o), (o += p.length))
+        const dv = new DataView(b.buffer)
+        for (let i = 4; i < b.length - 36; i++) {
+            if (b[i] !== 0x6d || b[i + 1] !== 0x76 || b[i + 2] !== 0x68 || b[i + 3] !== 0x64) continue // "mvhd"
+            if (b[i + 4] === 1) {
+                const ts = dv.getUint32(i + 24)
+                return ts ? (dv.getUint32(i + 28) * 2 ** 32 + dv.getUint32(i + 32)) / ts : 0
+            }
+            const ts = dv.getUint32(i + 16)
+            return ts ? dv.getUint32(i + 20) / ts : 0
+        }
+    } catch (e) {}
+    return 0
+}
+
+const clock = (s: number) => {
+    const t = Math.round(s)
+    return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`
+}
+
 function toEmbed(raw) {
     const u = (raw || "").trim()
     if (!u) return null
@@ -115,7 +180,7 @@ function toEmbed(raw) {
 
 FilmEmbed.displayName = "Film Player"
 FilmEmbed.defaultProps = {
-    url: "", runtime: "", title: "", label: "Watch film", clipLabel: "Play film", maxSize: 1104, sidePadding: 48, topSpace: 0, bottomSpace: 48,
+    url: "", runtime: "", title: "", label: "Watch film", clipLabel: "Play sample clip", clipLength: "", maxSize: 1104, sidePadding: 48, topSpace: 0, bottomSpace: 48,
     textColor: "#F2EEE7", fill: "rgba(14,14,13,0.68)", lineColor: "rgba(36,32,28,0.22)",
 }
 
@@ -127,7 +192,8 @@ addPropertyControls(FilmEmbed, {
     label: { type: ControlType.String, title: "Button", defaultValue: "Watch film" },
     clip: { type: ControlType.File, title: "Clip", allowedFileTypes: ["mp4", "webm", "mov"], description: "Optional MP4 played on the page when there is no Film URL. Starts muted, with normal controls." },
     phoneClip: { type: ControlType.File, title: "Phone clip", allowedFileTypes: ["mp4", "webm", "mov"], description: "Optional lighter clip for phones. Empty: phones use the Clip.", hidden: (p: any) => !p.clip },
-    clipLabel: { type: ControlType.String, title: "Clip button", defaultValue: "Play film", hidden: (p: any) => !p.clip },
+    clipLabel: { type: ControlType.String, title: "Clip button", defaultValue: "Play sample clip", hidden: (p: any) => !p.clip },
+    clipLength: { type: ControlType.String, title: "Clip length", placeholder: "auto", description: "Shown after the button, e.g. 0:08. Empty: read from the clip.", hidden: (p: any) => !p.clip },
     maxSize: { type: ControlType.Number, title: "Max size", min: 320, max: 1920, step: 8, unit: "px", defaultValue: 1104 },
     sidePadding: { type: ControlType.Number, title: "Side space", min: 0, max: 120, unit: "px", defaultValue: 48 },
     topSpace: { type: ControlType.Number, title: "Top space", min: 0, max: 240, unit: "px", defaultValue: 0 },

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 · Sample clip button and all story clips
+
+- Film Player: with a Clip, the button reads “Play sample clip” plus the clip's length (e.g. “· 0:08”), read from the first few KB of the file once the player is near the screen, or typed in Clip length. A Film URL keeps “Watch film”. The poster photo loads with the page.
+- The player always plays when clicked, also with reduced motion or Pause motion; those only stop the automatic previews (hero, moment loops, hover previews).
+- The demo now has a clip for all six stories (preview only). Adding one is just a Clip and Clip (phone) in the story's CMS item.
+
 ## 2026-12-16 · Moment and story clips
 
 - Reel Card (Little moments) has an optional Clip and Phone clip. The clip plays muted while the card is on screen, with the Still as its poster, and is only loaded once the card is near the screen.
