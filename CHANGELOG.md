@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-17 · Pre-launch polish
+
+- Story pages open with the film: the Film Player sits right under the title (poster + “Play sample clip · 0:08”), replacing the photo crossfade header. With no clip or film link it shows the cover photo as a still (Film Player → No film).
+- Film Player clip mode now uses its own clean player: play/pause, thin progress bar (seekable, keyboard arrows), time, mute and full screen, 4px corners, controls fade while playing.
+- Film rows on hover-capable screens show a small “Preview” tag when a story has a clip; the preview fades in faster (0.4 s).
+- Little moments: each card's poster photo now loads right after the page loads, so the card never shows empty before its clip.
+- Story title and venue line show at first paint (no fade-in wait); the poster loads with high priority.
+- Film wording throughout (“View the film”, “Recent films”, “Highlight film”, page titles “…, a wedding film”).
+- One plain line about demo media on the Licences page; other demo-media notes removed from the pages.
+- Footer legal row: Privacy · Terms · Licences · How to edit.
+- Journal demo posts are longer (2–3 min reads).
+
 ## 2026-12-17 · Sample clip button and all story clips
 
 - Film Player: with a Clip, the button reads “Play sample clip” plus the clip's length (e.g. “· 0:08”), read from the first few KB of the file once the player is near the screen, or typed in Clip length. A Film URL keeps “Watch film”. The poster photo loads with the page.

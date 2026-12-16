@@ -216,7 +216,7 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
             ref={box}
             role="dialog"
             aria-modal="true"
-            aria-label={`${cur.title}, photo story`}
+            aria-label={`${cur.title}, photos`}
             data-lenis-prevent
             onClick={(e) => { if (e.target === e.currentTarget) close() }}
             style={{

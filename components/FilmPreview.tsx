@@ -687,7 +687,7 @@ export default function FilmPreview(props) {
                         sizes={imageSizes || (boxW ? `${boxW}px` : loopMode ? "100vw" : "(max-width: 809px) 100vw, 60vw")}
                         alt={k === 0 ? p.alt || "" : ""}
                         aria-hidden={k === 0 ? undefined : true}
-                        loading="lazy"
+                        loading={k === 0 && loopMode && pageLoaded ? "eager" : "lazy"}
                         decoding="async"
                         draggable={false}
                         style={
@@ -734,10 +734,26 @@ export default function FilmPreview(props) {
                         objectPosition: `${photo1?.positionX || focus + "%"} ${photo1?.positionY || "50%"}`,
                         zIndex: 3,
                         opacity: clipShown ? 1 : 0,
-                        transition: `opacity 0.8s ${FADE_EASE}`,
+                        transition: `opacity ${loopMode ? 0.8 : 0.4}s ${FADE_EASE}`,
                         pointerEvents: "none",
                     }}
                 />
+            ) : null}
+            {clipOk && !loopMode && canHover ? (
+                <div
+                    aria-hidden="true"
+                    style={{
+                        position: "absolute", left: 16, bottom: 16, zIndex: 4, pointerEvents: "none",
+                        display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 10px", borderRadius: 4,
+                        background: "rgba(14,14,13,0.55)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)",
+                        color: "#F2EEE7", fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif',
+                        fontSize: 12, fontWeight: 500, lineHeight: 1.4, letterSpacing: "0.15em", textTransform: "uppercase",
+                        opacity: clipShown ? 0 : 1, transition: `opacity 300ms ${EASE}`,
+                    }}
+                >
+                    <svg width="8" height="10" viewBox="0 0 8 10"><path d="M0 0l8 5-8 5z" fill="currentColor" /></svg>
+                    {hovering ? "Loading preview" : "Preview"}
+                </div>
             ) : null}
             {label && canHover && opens ? (
                 <div
