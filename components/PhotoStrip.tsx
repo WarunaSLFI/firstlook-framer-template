@@ -2,7 +2,7 @@ import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
 type Img = { src?: string; srcSet?: string; alt?: string }
-type Panel = { photo1?: Img; photo2?: Img; photo3?: Img; focus1?: number; focus2?: number; focus3?: number; video?: string; phoneVideo?: string }
+type Panel = { photo1?: Img; photo2?: Img; photo3?: Img; focus1?: number; focus2?: number; focus3?: number; video?: string; phoneVideo?: string; phonePoster?: Img; phoneFocus?: number }
 
 const FADE_EASE = "cubic-bezier(0.45, 0, 0.55, 1)"
 const KEYFRAMES =
@@ -231,9 +231,10 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
 // One panel with a muted loop. Photo 1 is the poster and stays underneath, so the clip can fade in
 // over the same frame without a milky flash. Mounted once motion is allowed; Pause motion / reduced
 // motion then pause it and show the poster again.
-function PanelClip({ panel, clip, slot, count, radius, placeholder, canPlay }) {
-    const poster: Img = panel.photo1 || {}
-    const focus = panel.focus1 ?? 50
+function PanelClip({ panel, clip, slot, count, radius, placeholder, canPlay, phone }) {
+    // Phones can use their own framing: a phone clip cut around the face, its first frame as the poster.
+    const poster: Img = (phone && panel.phonePoster?.src ? panel.phonePoster : panel.photo1) || {}
+    const focus = (phone && panel.phoneFocus != null ? panel.phoneFocus : panel.focus1) ?? 50
     const [mounted, setMounted] = React.useState(false)
     const [playing, setPlaying] = React.useState(false)
     const vid = React.useRef<HTMLVideoElement>(null)
@@ -487,7 +488,9 @@ addPropertyControls(PhotoStrip, {
                 photo3: { type: ControlType.ResponsiveImage, title: "Photo 3" },
                 focus3: { type: ControlType.Number, title: "Focus 3 X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50 },
                 video: { type: ControlType.File, title: "Clip", allowedFileTypes: ["mp4", "webm"], description: "Panel videos only. Vertical, muted, 6–10 s loop, about 720×1280, 1–2 MB. Photo 1 = its first frame." },
-                phoneVideo: { type: ControlType.File, title: "Phone clip", allowedFileTypes: ["mp4", "webm"], description: "Panel videos only. Lighter copy (about 540×960, under 1 MB)." },
+                phoneVideo: { type: ControlType.File, title: "Phone clip", allowedFileTypes: ["mp4", "webm"], description: "Panel videos only. Lighter copy (about 540×960, under 1 MB). Phone panels are narrow: cut it around the face if it moves." },
+                phonePoster: { type: ControlType.ResponsiveImage, title: "Phone poster", description: "Panel videos only. First frame of the phone clip. Empty = Photo 1." },
+                phoneFocus: { type: ControlType.Number, title: "Phone focus X", min: 0, max: 100, step: 1, unit: "%", description: "Panel videos only. Focus on phones. Empty = Focus 1 X." },
             },
         },
     },

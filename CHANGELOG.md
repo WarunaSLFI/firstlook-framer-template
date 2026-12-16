@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 · Hero clips on phones
+
+- Photo Strip panels get an optional Phone poster and Phone focus X, so a phone clip can be framed on its own.
+- Panel 3 of the demo hero has a phone clip that follows the face, so it stays in view on narrow phones.
+- The hero clips are for preview only. Replace them with your own footage before you publish.
+
 ## 2026-12-16 · Hero video panels
 
 - Photo Strip has a new Hero media option, Panel videos: each panel plays a short muted loop, with Photo 1 as its poster. Clips load after the page, play only while on screen, and phones get lighter clips.
