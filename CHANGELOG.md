@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-18 · Wedding photographer wording
+
+- Firstlook is now a template for wedding photographers. All visible text uses photography wording: hero, about, packages, FAQ, process, terms, privacy, footer, page titles and descriptions, story pages and journal posts.
+- Studio name is Hollis & Wren (no "Films"); the footer line reads WEDDING PHOTOGRAPHY and the demo email is hello@hollisandwren.photo.
+- Packages now list hours of coverage, photographers, edited photos, a sneak peek within a week, an online gallery within six weeks, a fine-art album and sunset portraits. Add-ons: second photographer, fine-art album, sunset portraits, 35mm film, extra hours and rehearsal dinner. The package calculator matches.
+- Nav and buttons: "Stories", "All stories", "View gallery". The /films URL stays the same.
+- The clip players and their labels stay for now and will be replaced with photos in the next update.
+
 ## 2026-12-17 · Pre-launch polish
 
 - Story pages open with the film: the Film Player sits right under the title (poster + “Play sample clip · 0:08”), replacing the photo crossfade header. With no clip or film link it shows the cover photo as a still (Film Player → No film).

@@ -1,8 +1,8 @@
-# Firstlook — Framer template for wedding videographers
+# Firstlook — Framer template for wedding photographers
 
-A cinematic website template for wedding videographers and wedding film studios, built in [Framer](https://www.framer.com/). It will be published as a **free** template on the Framer Marketplace.
+A calm, editorial website template for wedding photographers and small photo studios, built in [Framer](https://www.framer.com/). It will be published as a **free** template on the Framer Marketplace.
 
-The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbon that films weddings across Europe. All names, couples, venues, quotes and prices in the demo are made up.
+The demo studio is **Hollis & Wren**, a fictional two-person team in Lisbon that photographs weddings across Europe. All names, couples, venues, quotes and prices in the demo are made up.
 
 > Status: **Built, in final pre-launch checks.** The Marketplace link will go here once it ships.
 
@@ -18,8 +18,8 @@ The demo studio is **Hollis & Wren Films**, a fictional two-person team in Lisbo
 - **Moment and story clips (demo):** the Little moments cards play a short muted loop while on screen, with the card photo as the poster. Stories with a clip play it on hover on desktop film rows, and the story page shows a “Play sample clip · 0:08” button (the length is read from the file) that opens a plain player (normal controls, sound off to start). It always plays when clicked; reduced motion and Pause motion only stop the automatic previews. Clips only load when seen, hovered or clicked, phones get lighter clips, and reduced motion, Save-Data and Pause motion keep the photos.
 - **Story films:** each story page opens with its film: a poster and a “Play sample clip · 0:08” button that opens a clean player (play/pause, thin progress bar, time, sound, full screen). Add a Vimeo or YouTube link for a full film instead. Four photos from the day follow in a contact sheet
 - **Light and dark mode:** one toggle, every colour has both modes
-- **Wordmark:** HOLLIS & WREN in Italiana caps with its swash ampersand, soft champagne foil in dark mode and warm ink in light mode, with a CINEMATIC WEDDING FILMS line in the footer. It stays live text, so you just type your own studio name.
-- **Film rows:** big full-width stills with the couple's names, venue, a short quote and "View the film"; on desktop, hovering a still plays a muted preview (a small "Preview" tag shows which ones have one). The Films page switches to a grid on phones.
+- **Wordmark:** HOLLIS & WREN in Italiana caps with its swash ampersand, soft champagne foil in dark mode and warm ink in light mode, with a WEDDING PHOTOGRAPHY line in the footer. It stays live text, so you just type your own studio name.
+- **Film rows:** big full-width stills with the couple's names, venue, a short quote and "View gallery"; on desktop, hovering a still plays a muted preview (a small "Preview" tag shows which ones have one). The Stories page (/films) switches to a grid on phones.
 - **Hear the vows:** a small audio player with a bar waveform for a clip of the vows, plus one soft cream section on the dark Home page.
 - **Enquiry form:** names, email, date, venue, package, optional guest count and budget, and a short note. Every package button opens it with that package picked, open months in the example availability list carry the month over (couples pick the exact day), and the package calculator sends its estimate along. A small Demo Form Lock keeps sending off in the demo until you connect your inbox and switch Sending on.
 - **Package calculator:** pick a package and add-ons to see an estimate and the deposit (30% by default), then "Enquire with this". Prices live in its controls and hide with one switch, like the package cards.
