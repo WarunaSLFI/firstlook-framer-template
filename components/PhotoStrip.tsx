@@ -173,7 +173,10 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
         }
     }, [cycle, n, hold, fade, stagger, slot])
 
-    const sizes = `${Math.ceil(100 / Math.max(1, count))}vw`
+    // Panels crop a tall photo with object-fit: cover, so the photo is drawn about as wide as
+    // 0.6 × the panel height (a 100vh hero, min 680px), not just one panel wide. Tell the browser
+    // that, so it picks a sharp enough file on Retina screens and phones.
+    const sizes = `max(${Math.ceil(100 / Math.max(1, count))}vw, 60vh, 408px)`
     return (
         <div ref={root} style={{ position: "relative", flex: "1 1 0", minWidth: 0, height: "100%", overflow: "hidden", borderRadius: radius, background: placeholder, isolation: "isolate" }}>
             {photos.map((p, k) => {
@@ -181,7 +184,7 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
                 const active = k === cur
                 const leaving = k === prev
                 const run = runs[k]
-                const moving = animate && run > 0 && (active || leaving)
+                const moving = animate && zoom > 1 && run > 0 && (active || leaving)
                 const dir = (slot + k) % 2 ? -1 : 1
                 return (
                     <img
@@ -518,7 +521,7 @@ addPropertyControls(PhotoStrip, {
     show: { hidden: isVideo, type: ControlType.String, title: "Show", defaultValue: "1,2,3,4", description: "Which panels to show, e.g. 1,3 on phone." },
     fade: { hidden: isVideo, type: ControlType.Number, title: "Fade", min: 0.3, max: 4, step: 0.1, unit: "s", defaultValue: 1.2 },
     hold: { hidden: isVideo, type: ControlType.Number, title: "Hold", min: 2, max: 15, step: 0.5, unit: "s", defaultValue: 5 },
-    zoom: { hidden: isVideo, type: ControlType.Number, title: "Zoom", min: 1, max: 1.2, step: 0.01, defaultValue: 1.06 },
+    zoom: { hidden: isVideo, type: ControlType.Number, title: "Zoom", min: 1, max: 1.2, step: 0.01, defaultValue: 1.06, description: "1 = still photos (no zoom or drift)." },
     stagger: { hidden: isVideo, type: ControlType.Number, title: "Stagger", min: 0, max: 5, step: 0.1, unit: "s", defaultValue: 1.3 },
     gap: { hidden: isVideo, type: ControlType.Number, title: "Gap", min: 0, max: 24, step: 1, unit: "px", defaultValue: 6 },
     gapColor: { type: ControlType.Color, title: "Gap colour", defaultValue: "rgba(0,0,0,0)", description: "Use the page Background token so gaps follow light/dark." },
