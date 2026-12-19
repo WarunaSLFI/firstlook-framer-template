@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-19 · Sharper hero and a phone slider
+
+- Hero shows 4 still couple close-ups, one per panel, in full resolution. Photo Strip now asks the browser for a large enough image, so the panels stay sharp on Retina screens and phones. Zoom 1 = fully still.
+- On phones the hero is one full-width photo that slides through all 4 couples (every 4 s, 0.7 s slide). Swipe left or right to move by hand. Small square dots sit above the bottom line. With reduced motion or Pause motion it does not move by itself; swipe still works.
+- Photo Strip has a new Arrange setting: Side by side (default) or Slider, with Every, Slide, Dots bottom, Dots left, Dots layer and Canvas slide.
+
 ## 2026-12-18 · Wedding photographer wording
 
 - Firstlook is now a template for wedding photographers. All visible text uses photography wording: hero, about, packages, FAQ, process, terms, privacy, footer, page titles and descriptions, story pages and journal posts.

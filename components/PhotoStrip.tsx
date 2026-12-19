@@ -1,5 +1,6 @@
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
+import { createPortal } from "react-dom"
 
 type Img = { src?: string; srcSet?: string; alt?: string }
 type Panel = { photo1?: Img; photo2?: Img; photo3?: Img; focus1?: number; focus2?: number; focus3?: number; video?: string; phoneVideo?: string; phonePoster?: Img; phoneFocus?: number }
@@ -54,6 +55,8 @@ function useLoadLater(delay = 2500) {
  * Photo Strip: vertical photo panels side by side. Each panel slowly crossfades through up to 3 photos
  * with a gentle Ken Burns zoom; panels are staggered so they never change at the same time.
  * Reduced motion and the Framer canvas show the first photo of each panel, still.
+ * Arrange = Slider shows one full-width panel that slides through Photo 1 of each shown panel (phones):
+ * auto-advance with a horizontal slide, finger swipe, small position dots; no auto-advance with reduced motion.
  * Hero media = Panel videos keeps the panels but plays a short muted loop in each one: Photo 1 is the
  * poster (shown first), the clip loads after the page and fades in over it, plays only while on screen,
  * and reduced motion, Pause motion and Save-Data keep the poster only.
@@ -82,6 +85,31 @@ function PhotoPanels(props) {
         .map((s) => parseInt(s, 10) - 1)
         .filter((i) => i >= 0 && i < panels.length)
     const list = order.length ? order : panels.map((_, i) => i)
+
+    if (props.arrange === "Slider") {
+        const photos = list
+            .map((pi) => ({ img: (panels[pi] || {}).photo1 as Img, focus: ((panels[pi] || {}).focus1 ?? 50) as number }))
+            .filter((p) => p.img && p.img.src)
+        return (
+            <SlidePhotos
+                photos={photos}
+                every={props.slideEvery ?? 4}
+                speed={props.slideSpeed ?? 0.7}
+                dotsBottom={props.dotsBottom ?? 74}
+                dotsLeft={props.dotsLeft ?? 20}
+                dotsHost={props.dotsHost ?? "Hero"}
+                canvasSlide={props.canvasSlide ?? 1}
+                radius={radius}
+                placeholder={placeholder}
+                inset={inset}
+                gapColor={gapColor}
+                style={style}
+                reduce={reduce}
+                isCanvas={isCanvas || RenderTarget.current() === RenderTarget.export || RenderTarget.current() === RenderTarget.thumbnail}
+                later={later}
+            />
+        )
+    }
 
     return (
         <div style={{ ...style, position: "relative", width: "100%", height: "100%", display: "flex", gap, padding: inset, boxSizing: "border-box", background: gapColor }}>
@@ -225,6 +253,198 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
                     />
                 )
             })}
+        </div>
+    )
+}
+
+// ---------- Arrange = Slider (one full-width panel, used on phones) ----------
+
+const SLIDE_EASE = "cubic-bezier(0.65, 0, 0.35, 1)"
+
+// One full-width panel that slides through Photo 1 of every shown panel, in order, looping.
+// Auto-advances every `every` seconds (paused while touched, off screen, in a hidden tab, with reduced
+// motion or Pause motion). A finger swipe left/right always works. Photo 1 loads with the page; the
+// others load after page load (or on the first swipe). The canvas shows `canvasSlide`, still.
+function SlidePhotos({ photos, every, speed, dotsBottom, dotsLeft, dotsHost, canvasSlide, radius, placeholder, inset, gapColor, style, reduce, isCanvas, later }) {
+    const n = photos.length
+    // Track = [clone of last, ...photos, clone of first], so both directions can loop smoothly.
+    // Starts on "Canvas slide" (1 on the live site), so editor screenshots can show any photo.
+    const [idx, setIdx] = React.useState(() => Math.min(n, Math.max(1, Math.round(canvasSlide || 1))))
+    const [anim, setAnim] = React.useState(false)
+    const [drag, setDrag] = React.useState(0)
+    const [touching, setTouching] = React.useState(false)
+    const [woke, setWoke] = React.useState(false) // first swipe loads the rest at once
+    const root = React.useRef<HTMLDivElement>(null)
+    const imgs = React.useRef<(HTMLImageElement | null)[]>([])
+    const onScreen = React.useRef(true)
+    const loadAll = later || woke
+    // The dots go into the hero layer named in "Dots layer" (default "Hero"), so they sit above the
+    // hero shade instead of under it. Without that layer they stay inside the strip.
+    const [host, setHost] = React.useState<HTMLElement | null>(null)
+    React.useEffect(() => {
+        const name = String(dotsHost || "").replace(/"/g, "")
+        const el = name ? (root.current?.closest(`[data-framer-name="${name}"]`) as HTMLElement | null) : null
+        setHost(el)
+    }, [dotsHost])
+
+    const shown = isCanvas ? Math.min(n, Math.max(1, Math.round(canvasSlide || 1))) : idx
+    const real = ((shown - 1 + n) % n) // 0-based photo in view
+
+    const go = React.useCallback((step: number) => {
+        setAnim(true)
+        setDrag(0)
+        setIdx((i) => Math.min(n + 1, Math.max(0, i + step)))
+    }, [n])
+
+    // Jump from a clone back to the real slide, without animation.
+    const onEnd = (e: React.TransitionEvent) => {
+        if (e.target !== e.currentTarget) return
+        if (idx === n + 1 || idx === 0) {
+            setAnim(false)
+            setIdx(idx === 0 ? n : 1)
+        }
+    }
+
+    React.useEffect(() => {
+        const el = root.current
+        if (!el || typeof IntersectionObserver === "undefined") return
+        const io = new IntersectionObserver((e) => (onScreen.current = e[0].isIntersecting))
+        io.observe(el)
+        return () => io.disconnect()
+    }, [])
+
+    // Auto-advance.
+    React.useEffect(() => {
+        if (isCanvas || reduce || touching || n < 2 || idx === 0 || idx === n + 1) return
+        let t: any
+        const tick = () => {
+            const nextReal = real === n - 1 ? 0 : real + 1
+            const el = imgs.current[nextReal + 1]
+            const ready = nextReal === 0 || (el && el.complete && el.naturalWidth)
+            if (document.hidden || !onScreen.current || !ready) {
+                t = setTimeout(tick, 700)
+                return
+            }
+            go(1)
+        }
+        t = setTimeout(tick, every * 1000)
+        return () => clearTimeout(t)
+    }, [idx, touching, reduce, isCanvas, n, every, real, go])
+
+    // Swipe. Listens on the document because the hero text sits on top of the strip; only touches that
+    // start inside the strip and not on a link or button count. Vertical drags are left to the page.
+    React.useEffect(() => {
+        if (isCanvas || n < 2) return
+        let x0 = 0, y0 = 0, dx = 0, dir = "", active = false
+        const start = (e: TouchEvent) => {
+            const el = root.current
+            const t = e.touches[0]
+            if (!el || !t || e.touches.length > 1) return
+            if ((e.target as Element)?.closest?.("a, button, input, textarea, select, [role=button]")) return
+            const r = el.getBoundingClientRect()
+            if (t.clientX < r.left || t.clientX > r.right || t.clientY < r.top || t.clientY > r.bottom) return
+            x0 = t.clientX
+            y0 = t.clientY
+            dx = 0
+            dir = ""
+            active = true
+            setTouching(true)
+            setWoke(true)
+        }
+        const move = (e: TouchEvent) => {
+            if (!active) return
+            const t = e.touches[0]
+            dx = t.clientX - x0
+            const dy = t.clientY - y0
+            if (!dir && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) dir = Math.abs(dx) > Math.abs(dy) ? "x" : "y"
+            if (dir === "x") {
+                setAnim(false)
+                setDrag(dx)
+            }
+        }
+        const end = () => {
+            if (!active) return
+            active = false
+            setTouching(false)
+            const w = root.current?.clientWidth || 1
+            if (dir === "x" && Math.abs(dx) > Math.min(60, w * 0.18)) go(dx < 0 ? 1 : -1)
+            else {
+                setAnim(true)
+                setDrag(0)
+            }
+        }
+        document.addEventListener("touchstart", start, { passive: true })
+        document.addEventListener("touchmove", move, { passive: true })
+        document.addEventListener("touchend", end)
+        document.addEventListener("touchcancel", end)
+        return () => {
+            document.removeEventListener("touchstart", start)
+            document.removeEventListener("touchmove", move)
+            document.removeEventListener("touchend", end)
+            document.removeEventListener("touchcancel", end)
+        }
+    }, [isCanvas, n, go])
+
+    const dots = (left: number, bottom: number) => (
+        <div aria-hidden style={{ position: "absolute", left, bottom, display: "flex", gap: 6, pointerEvents: "none", zIndex: 3 }}>
+            {photos.map((_, k) => (
+                <span key={k} style={{ width: 6, height: 6, borderRadius: 2, background: "#F2EEE7", opacity: k === real ? 1 : 0.4, transition: `opacity ${speed}s ${SLIDE_EASE}` }} />
+            ))}
+        </div>
+    )
+
+    const track = n > 1 ? [photos[n - 1], ...photos, photos[0]] : photos
+    const offset = n > 1 ? shown : 0
+    return (
+        <div style={{ ...style, position: "relative", width: "100%", height: "100%", padding: inset, boxSizing: "border-box", background: gapColor }}>
+            <div
+                ref={root}
+                role="group"
+                aria-roledescription="carousel"
+                aria-label="Couple photos"
+                style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", borderRadius: radius, background: placeholder, isolation: "isolate" }}
+            >
+                <div
+                    onTransitionEnd={onEnd}
+                    style={{
+                        display: "flex",
+                        width: "100%",
+                        height: "100%",
+                        transform: `translate3d(calc(${-offset * 100}% + ${drag}px), 0, 0)`,
+                        transition: anim ? `transform ${speed}s ${SLIDE_EASE}` : "none",
+                    }}
+                >
+                    {track.map((p, k) => {
+                        const photoIndex = n > 1 ? (k - 1 + n) % n : k
+                        const isClone = n > 1 && (k === 0 || k === n + 1)
+                        const first = photoIndex === 0
+                        const render = first || loadAll || isCanvas ? (isCanvas ? k === offset : true) : false
+                        return (
+                            <div key={k} aria-hidden={isClone || k !== offset ? true : undefined} style={{ position: "relative", flex: "0 0 100%", height: "100%", overflow: "hidden" }}>
+                                {render && (
+                                    <img
+                                        ref={(el) => {
+                                            if (!isClone) imgs.current[k] = el
+                                        }}
+                                        src={p.img.src}
+                                        srcSet={p.img.srcSet}
+                                        sizes="max(100vw, 60vh, 408px)"
+                                        alt={isClone ? "" : p.img.alt || ""}
+                                        loading="eager" // later photos are only rendered after page load, so no lazy needed (lazy would never fire off to the side)
+                                        decoding="async"
+                                        // @ts-ignore fetchpriority is valid HTML
+                                        fetchpriority={first && !isClone ? "high" : "low"}
+                                        draggable={false}
+                                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: `${p.focus}% 50%`, userSelect: "none" }}
+                                    />
+                                )}
+                            </div>
+                        )
+                    })}
+                </div>
+                {n > 1 && !host && dots(dotsLeft - inset, dotsBottom - inset)}
+            </div>
+            {n > 1 && host && createPortal(dots(dotsLeft, dotsBottom), host)}
         </div>
     )
 }
@@ -483,10 +703,11 @@ function HeroVideo(props) {
     )
 }
 
-PhotoStrip.defaultProps = { media: "Photos", posterFocus: 50, posterFocusY: 50, videoShade: 0.15, panels: [], show: "1,2,3,4", gap: 6, gapColor: "rgba(0,0,0,0)", inset: 6, radius: 4, fade: 1.2, hold: 5, zoom: 1.06, stagger: 1.3, placeholder: "rgba(128,120,110,0.12)" }
+PhotoStrip.defaultProps = { media: "Photos", posterFocus: 50, posterFocusY: 50, videoShade: 0.15, panels: [], show: "1,2,3,4", gap: 6, gapColor: "rgba(0,0,0,0)", inset: 6, radius: 4, fade: 1.2, hold: 5, zoom: 1.06, stagger: 1.3, placeholder: "rgba(128,120,110,0.12)", arrange: "Panels", slideEvery: 4, slideSpeed: 0.7, dotsBottom: 74, dotsLeft: 20, dotsHost: "Hero", canvasSlide: 1 }
 
 const isVideo = (p) => p.media === "Video"
 const isPhotos = (p) => p.media !== "Video"
+const notSlider = (p) => p.media === "Video" || p.arrange !== "Slider"
 
 addPropertyControls(PhotoStrip, {
     media: { type: ControlType.Enum, title: "Hero media", options: ["Photos", "Panels", "Video"], optionTitles: ["Photos", "Panel videos", "Video"], displaySegmentedControl: true, defaultValue: "Photos", description: "Panel videos: a short muted loop in each panel (Photo 1 = poster)." },
@@ -519,6 +740,13 @@ addPropertyControls(PhotoStrip, {
         },
     },
     show: { hidden: isVideo, type: ControlType.String, title: "Show", defaultValue: "1,2,3,4", description: "Which panels to show, e.g. 1,3 on phone." },
+    arrange: { hidden: isVideo, type: ControlType.Enum, title: "Arrange", options: ["Panels", "Slider"], optionTitles: ["Side by side", "Slider"], displaySegmentedControl: true, defaultValue: "Panels", description: "Slider: one full-width panel that slides through Photo 1 of each shown panel. Good for phones." },
+    slideEvery: { hidden: notSlider, type: ControlType.Number, title: "Every", min: 2, max: 12, step: 0.5, unit: "s", defaultValue: 4 },
+    slideSpeed: { hidden: notSlider, type: ControlType.Number, title: "Slide", min: 0.3, max: 1.5, step: 0.05, unit: "s", defaultValue: 0.7 },
+    dotsBottom: { hidden: notSlider, type: ControlType.Number, title: "Dots bottom", min: 0, max: 400, step: 1, unit: "px", defaultValue: 74, description: "From the bottom of the Dots layer. Keep the dots between the buttons and the bottom line." },
+    dotsLeft: { hidden: notSlider, type: ControlType.Number, title: "Dots left", min: 0, max: 200, step: 1, unit: "px", defaultValue: 20 },
+    dotsHost: { hidden: notSlider, type: ControlType.String, title: "Dots layer", defaultValue: "Hero", description: "Name of the layer the dots sit in, so they show above the hero shade. Empty = inside the strip." },
+    canvasSlide: { hidden: notSlider, type: ControlType.Number, title: "Canvas slide", min: 1, max: 4, step: 1, defaultValue: 1, description: "Which photo the editor canvas shows." },
     fade: { hidden: isVideo, type: ControlType.Number, title: "Fade", min: 0.3, max: 4, step: 0.1, unit: "s", defaultValue: 1.2 },
     hold: { hidden: isVideo, type: ControlType.Number, title: "Hold", min: 2, max: 15, step: 0.5, unit: "s", defaultValue: 5 },
     zoom: { hidden: isVideo, type: ControlType.Number, title: "Zoom", min: 1, max: 1.2, step: 0.01, defaultValue: 1.06, description: "1 = still photos (no zoom or drift)." },
