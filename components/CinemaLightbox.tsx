@@ -30,6 +30,14 @@ function storiesInOrder(): Story[] {
     })
 }
 
+// The "Read the full story" link. Framer's Link adds data-framer-page-link-current when the link
+// points at the page the visitor is already on; then the link is not drawn. (No address check:
+// in the Framer preview the address never changes.)
+const StoryAnchor = React.forwardRef<HTMLAnchorElement, any>(function StoryAnchor(props, ref) {
+    if (props["data-framer-page-link-current"]) return null
+    return <a ref={ref} {...props} />
+})
+
 export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineColor, closeLabel, prevLabel, nextLabel, storyLabel, bottomSpace, hold, fade, zoom, gap, autoplay }) {
     const [list, setList] = React.useState<Story[]>([])
     const [story, setStory] = React.useState(-1)
@@ -43,7 +51,23 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
     const stage = React.useRef<HTMLDivElement>(null)
     const [phone, setPhone] = React.useState(false)
     const [frame, setFrame] = React.useState<{ w: number; h: number }>({ w: 0, h: 0 })
-    const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    // "Pause motion" (MotionPause.tsx) counts as reduced motion: photos show at once, no fade, no zoom.
+    // A paused CSS animation would hold the fade at its first frame (invisible), so none is used then.
+    const [paused, setPaused] = React.useState(false)
+    React.useEffect(() => {
+        const read = () => {
+            let p = document.documentElement.getAttribute("data-firstlook-motion") === "paused"
+            try {
+                p = p || sessionStorage.getItem("firstlook-motion") === "paused"
+            } catch {}
+            setPaused(p)
+        }
+        read()
+        window.addEventListener("firstlook-motion", read)
+        return () => window.removeEventListener("firstlook-motion", read)
+    }, [])
+    const reduce = paused || (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    const leaving = React.useRef(false)
     const open = story >= 0
 
     React.useEffect(() => {
@@ -79,36 +103,39 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
     }, [reduce])
 
     // "Read the full story" is a Framer Link, so it moves to the page inside the site (no full page load).
-    // When the page changes while the lightbox is open (that link, or the browser Back button),
-    // the lightbox gets out of the way: page shown again, scroll unlocked, focus on the new page.
+    // The lightbox then gets out of the way: page shown again, scroll unlocked, focus on the new page.
+    const leave = React.useCallback(() => {
+        if (leaving.current) return
+        leaving.current = true
+        opener.current = null
+        hidePage(false)
+        setShown(false)
+        window.setTimeout(() => {
+            setStory(-1)
+            const main = document.getElementById("main")
+            if (main) {
+                if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1")
+                main.style.outline = "none"
+                main.focus({ preventScroll: true })
+            }
+        }, reduce ? 0 : 400)
+    }, [reduce])
+
+    React.useEffect(() => {
+        if (open) leaving.current = false
+    }, [open])
+
+    // It leaves in two cases: a plain click or Enter on the link (see the link below), and when the page
+    // it was opened from is gone (the link, the browser Back button, any other move). The second case
+    // watches the story previews, not the address: in the Framer preview the address never changes.
     React.useEffect(() => {
         if (!open) return
-        const start = window.location.pathname
-        let done = false
-        let timer = 0
-        const check = () => {
-            if (done || window.location.pathname === start) return
-            done = true
-            opener.current = null
-            hidePage(false)
-            setShown(false)
-            timer = window.setTimeout(() => {
-                setStory(-1)
-                const main = document.getElementById("main")
-                if (main) {
-                    if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1")
-                    main.style.outline = "none"
-                    main.focus({ preventScroll: true })
-                }
-            }, reduce ? 0 : 400)
-        }
-        const poll = window.setInterval(check, 100)
-        window.addEventListener("popstate", check)
-        return () => {
-            window.clearInterval(poll)
-            window.removeEventListener("popstate", check)
-        }
-    }, [open, reduce])
+        const els = list.map((s) => s.el)
+        const poll = window.setInterval(() => {
+            if (els.length && els.every((el) => !el.isConnected)) leave()
+        }, 100)
+        return () => window.clearInterval(poll)
+    }, [open, list, leave])
 
     // Step one photo; past the last photo it moves on to the next story (and back).
     const go = React.useCallback(
@@ -225,13 +252,13 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
     const cur = list[story]
     const label: React.CSSProperties = { fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif', fontSize: 12, fontWeight: 500, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1.4 }
     // Link to the full story page: the Story link set on the preview, or the link around the card.
-    // Hidden when the visitor is already on that page.
+    // Hidden when the visitor is already on that page (StoryAnchor below; Framer's Link marks such links).
     let storyHref: string | null = null
     try {
         const raw = cur.href || cur.el.closest("a[href]")?.getAttribute("href") || ""
         if (raw) {
-            const u = new URL(raw, window.location.href)
-            if (u.pathname.replace(/\/$/, "") !== window.location.pathname.replace(/\/$/, "")) storyHref = u.pathname + u.search + u.hash
+            const u = new URL(raw, document.baseURI)
+            storyHref = u.pathname + u.search + u.hash
         }
     } catch {}
     const btn: React.CSSProperties = { ...label, background: "none", border: "none", color: textColor, cursor: "pointer", padding: "12px 0", minHeight: 44, minWidth: 44, position: "relative", whiteSpace: "nowrap" }
@@ -264,9 +291,17 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
                     <span style={{ ...label, color: mutedColor, lineHeight: 1.5 }}>{cur.title}</span>
                     {storyHref ? (
                         <Link href={storyHref}>
-                            <a href={storyHref} style={{ ...btn, textDecoration: "underline", textUnderlineOffset: 4, display: "inline-flex", alignItems: "center" }}>
+                            <StoryAnchor
+                                href={storyHref}
+                                onClick={(e: React.MouseEvent) => {
+                                    // New-tab clicks (cmd/ctrl/shift/alt, middle button) keep the lightbox open.
+                                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                                    leave()
+                                }}
+                                style={{ ...btn, textDecoration: "underline", textUnderlineOffset: 4, display: "inline-flex", alignItems: "center" }}
+                            >
                                 {storyLabel || "Read the full story"} →
-                            </a>
+                            </StoryAnchor>
                         </Link>
                     ) : null}
                 </span>
