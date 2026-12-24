@@ -1,6 +1,6 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { addPropertyControls, ControlType, RenderTarget } from "framer"
+import { addPropertyControls, ControlType, RenderTarget, Link } from "framer"
 
 /**
  * Story Lightbox: one per page (or on the layout). Story Previews open it.
@@ -77,6 +77,38 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
             opener.current?.focus?.()
         }, reduce ? 0 : 400)
     }, [reduce])
+
+    // "Read the full story" is a Framer Link, so it moves to the page inside the site (no full page load).
+    // When the page changes while the lightbox is open (that link, or the browser Back button),
+    // the lightbox gets out of the way: page shown again, scroll unlocked, focus on the new page.
+    React.useEffect(() => {
+        if (!open) return
+        const start = window.location.pathname
+        let done = false
+        let timer = 0
+        const check = () => {
+            if (done || window.location.pathname === start) return
+            done = true
+            opener.current = null
+            hidePage(false)
+            setShown(false)
+            timer = window.setTimeout(() => {
+                setStory(-1)
+                const main = document.getElementById("main")
+                if (main) {
+                    if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1")
+                    main.style.outline = "none"
+                    main.focus({ preventScroll: true })
+                }
+            }, reduce ? 0 : 400)
+        }
+        const poll = window.setInterval(check, 100)
+        window.addEventListener("popstate", check)
+        return () => {
+            window.clearInterval(poll)
+            window.removeEventListener("popstate", check)
+        }
+    }, [open, reduce])
 
     // Step one photo; past the last photo it moves on to the next story (and back).
     const go = React.useCallback(
@@ -231,9 +263,11 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
                 <span style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", minWidth: 0 }}>
                     <span style={{ ...label, color: mutedColor, lineHeight: 1.5 }}>{cur.title}</span>
                     {storyHref ? (
-                        <a href={storyHref} onClick={() => hidePage(false)} style={{ ...btn, textDecoration: "underline", textUnderlineOffset: 4, display: "inline-flex", alignItems: "center" }}>
-                            {storyLabel || "Read the full story"} →
-                        </a>
+                        <Link href={storyHref}>
+                            <a href={storyHref} style={{ ...btn, textDecoration: "underline", textUnderlineOffset: 4, display: "inline-flex", alignItems: "center" }}>
+                                {storyLabel || "Read the full story"} →
+                            </a>
+                        </Link>
                     ) : null}
                 </span>
                 <button ref={closeBtn} type="button" onClick={close} style={btn}>{closeLabel}</button>

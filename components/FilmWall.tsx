@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
-import { addPropertyControls, ControlType, RenderTarget } from "framer"
+import { addPropertyControls, ControlType, RenderTarget, Link } from "framer"
 
 interface Still {
     image?: { src?: string; srcSet?: string; alt?: string; positionX?: string; positionY?: string }
@@ -283,21 +283,26 @@ export default function FilmWall(props: Props) {
                     const setRef = (el: HTMLElement | null) => {
                         panels.current[i] = el
                     }
+                    // Framer Link: moves inside the site, no full page load. A drag never opens the link.
                     return still?.link ? (
+                        <Link key={i} href={still.link}>
                         <a
-                            key={i}
                             ref={setRef}
                             href={still.link}
                             draggable={false}
                             tabIndex={i < source.length ? 0 : -1}
                             aria-hidden={i >= source.length ? true : undefined}
-                            onClick={(e) => {
-                                if (movedRef.current) e.preventDefault()
+                            onClickCapture={(e) => {
+                                if (movedRef.current) {
+                                    e.preventDefault()
+                                    e.stopPropagation()
+                                }
                             }}
                             style={panelStyle}
                         >
                             {inner}
                         </a>
+                        </Link>
                     ) : (
                         <div key={i} ref={setRef} aria-hidden={i >= source.length ? true : undefined} style={panelStyle}>
                             {inner}

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { addPropertyControls, ControlType } from "framer"
+import { addPropertyControls, ControlType, Link } from "framer"
 
 /**
  * Package Calculator: pick a package and add-ons, see an estimate and the deposit.
@@ -175,10 +175,12 @@ export default function PackageCalculator(props) {
                         <p style={small}>{hiddenNote}</p>
                     )}
                 </div>
+                <Link href={`${formLink}#${hash}`}>
                 <a href={`${formLink}#${hash}`} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10, minHeight: 48, padding: "12px 22px", borderRadius: 4, background: buttonFill, color: buttonText, textDecoration: "none", fontFamily: font, fontSize: 15, fontWeight: 500, lineHeight: 1.7, boxSizing: "border-box" }}>
                     <span className="fl-u">{buttonLabel}</span>
                     <span aria-hidden className="fl-arrow" style={{ fontSize: 13 }}>↗</span>
                 </a>
+                </Link>
                 {note ? <p style={{ ...small, fontSize: 13 }}>{note}</p> : null}
             </div>
         </div>

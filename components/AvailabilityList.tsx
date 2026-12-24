@@ -1,5 +1,5 @@
 import * as React from "react"
-import { addPropertyControls, ControlType } from "framer"
+import { addPropertyControls, ControlType, Link } from "framer"
 
 /**
  * Availability List: month rows with a status. Rows marked "Open" link to the enquiry form
@@ -60,6 +60,7 @@ export default function AvailabilityList(props) {
                 return (
                     <li key={i} className="fl-av" style={{ margin: 0 }}>
                         {open ? (
+                            <Link href={`${formLink}#month=${encodeURIComponent(r.month)}${/^\d{4}-\d{2}-\d{2}$/.test(r.date || "") ? `&date-${r.date}` : ""}`}>
                             <a
                                 href={`${formLink}#month=${encodeURIComponent(r.month)}${/^\d{4}-\d{2}-\d{2}$/.test(r.date || "") ? `&date-${r.date}` : ""}`}
                                 style={rowStyle}
@@ -69,6 +70,7 @@ export default function AvailabilityList(props) {
                             >
                                 {inner}
                             </a>
+                            </Link>
                         ) : (
                             <div style={rowStyle}>{inner}</div>
                         )}
