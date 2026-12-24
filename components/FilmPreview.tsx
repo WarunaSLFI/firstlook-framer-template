@@ -18,11 +18,6 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  *   1.00 → 1.04 zoom. Phones never pin: a slow automatic crossfade while on screen. Photo 1 is the
  *   card's own image underneath; photos 2-4 load after the page. Reduced motion, Pause motion and
  *   Save-Data: photo 1 only, still, no pin. Turn the switch off to go back to a still row.
- * - Clip (optional): a short muted video over photo 1. Loop mode plays it while the card is on
- *   screen; Hover mode plays it while a mouse hovers (desktop only). Nothing loads before that:
- *   Loop waits until the card is within 200px of the screen (after the page has loaded), Hover
- *   until the first hover. Phones use the Phone clip if there is one. Reduced motion, Pause
- *   motion and Save-Data keep the photo. No clip: the photos work as before.
  * Click opens the Story lightbox (add one Cinema Lightbox to the page or layout).
  * The lightbox links to the full story: the Story link, or the link around the card.
  * @framerSupportedLayoutWidth fixed
@@ -739,22 +734,6 @@ export default function FilmPreview(props) {
                     }}
                 />
             ) : null}
-            {clipOk && !loopMode && canHover ? (
-                <div
-                    aria-hidden="true"
-                    style={{
-                        position: "absolute", left: 16, bottom: 16, zIndex: 4, pointerEvents: "none",
-                        display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 10px", borderRadius: 4,
-                        background: "rgba(14,14,13,0.55)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)",
-                        color: "#F2EEE7", fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif',
-                        fontSize: 12, fontWeight: 500, lineHeight: 1.4, letterSpacing: "0.15em", textTransform: "uppercase",
-                        opacity: clipShown ? 0 : 1, transition: `opacity 300ms ${EASE}`,
-                    }}
-                >
-                    <svg width="8" height="10" viewBox="0 0 8 10"><path d="M0 0l8 5-8 5z" fill="currentColor" /></svg>
-                    {hovering ? "Loading preview" : "Preview"}
-                </div>
-            ) : null}
             {label && canHover && opens ? (
                 <div
                     ref={tag}
@@ -817,8 +796,6 @@ addPropertyControls(FilmPreview, {
     photo2: { type: ControlType.ResponsiveImage, title: "Photo 2" },
     photo3: { type: ControlType.ResponsiveImage, title: "Photo 3" },
     photo4: { type: ControlType.ResponsiveImage, title: "Photo 4" },
-    clip: { type: ControlType.File, title: "Clip", allowedFileTypes: ["mp4", "webm", "mov"], description: "Optional short muted video (H.264 MP4, no sound, a few seconds). Photo 1 stays as the poster." },
-    phoneClip: { type: ControlType.File, title: "Phone clip", allowedFileTypes: ["mp4", "webm", "mov"], description: "Optional lighter clip for phones. Empty: phones use the Clip.", hidden: (p: any) => !p.clip },
     imageSizes: { type: ControlType.String, title: "Image sizes", placeholder: "auto", description: "How wide the photos show, e.g. 320px. Leave empty to measure automatically." },
     focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, description: "Used when a photo has no focal point of its own (set one on the image in the CMS)." },
     mode: { type: ControlType.Enum, title: "Mode", options: ["hover", "loop", "trigger"], optionTitles: ["Hover", "Loop", "Trigger"], displaySegmentedControl: true, defaultValue: "hover" },

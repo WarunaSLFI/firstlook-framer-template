@@ -10,6 +10,7 @@ function collectRules(): { light: string; dark: string } {
     let light = ""
     let dark = ""
     for (const sheet of Array.from(document.styleSheets)) {
+        if ((sheet.ownerNode as HTMLElement | null)?.id === STYLE_ID) continue
         let rules: CSSRuleList
         try {
             rules = sheet.cssRules
@@ -17,31 +18,42 @@ function collectRules(): { light: string; dark: string } {
             continue
         }
         for (const rule of Array.from(rules)) {
-            if (rule instanceof CSSMediaRule && /prefers-color-scheme:\s*dark/.test(rule.conditionText)) {
-                for (const inner of Array.from(rule.cssRules)) {
-                    if (inner instanceof CSSStyleRule && inner.style.cssText.includes("--token-")) dark += inner.style.cssText
+            const r = rule as any
+            if (r.media && /prefers-color-scheme:\s*dark/.test(r.conditionText || r.media.mediaText)) {
+                for (const inner of Array.from(r.cssRules) as any[]) {
+                    if (inner.style && inner.style.cssText.includes("--token-")) dark += inner.style.cssText
                 }
-            } else if (rule instanceof CSSStyleRule && /^(body|:root)/.test(rule.selectorText) && rule.style.cssText.includes("--token-")) {
-                light += rule.style.cssText
+            } else if (r.selectorText && /^(body|:root|html)/.test(r.selectorText) && r.style.cssText.includes("--token-")) {
+                // The dark tokens can also be a plain rule, for example body[data-framer-theme="dark"].
+                if (/dark/i.test(r.selectorText)) dark += r.style.cssText
+                else light += r.style.cssText
             }
         }
     }
     return { light, dark }
 }
 
-function applyTheme(theme: Theme) {
-    if (typeof document === "undefined") return
-    let tag = document.getElementById(STYLE_ID) as HTMLStyleElement | null
-    if (!tag) {
-        const { light, dark } = collectRules()
-        tag = document.createElement("style")
-        tag.id = STYLE_ID
-        tag.textContent =
+// Sets the theme. Returns false while the colour rules are not on the page yet.
+// The rules are collected on every call: the first call can run before the page styles exist,
+// and a style tag built then would stay empty (the icon would change, the colours would not).
+function applyTheme(theme: Theme): boolean {
+    if (typeof document === "undefined") return false
+    const { light, dark } = collectRules()
+    const ready = !!(light && dark)
+    if (ready) {
+        const css =
             'html[data-firstlook-theme="light"] body{' + light + "color-scheme:light;}" +
             'html[data-firstlook-theme="dark"] body{' + dark + "color-scheme:dark;}"
-        document.head.appendChild(tag)
+        let tag = document.getElementById(STYLE_ID) as HTMLStyleElement | null
+        if (!tag) {
+            tag = document.createElement("style")
+            tag.id = STYLE_ID
+            document.head.appendChild(tag)
+        }
+        if (tag.textContent !== css) tag.textContent = css
     }
     document.documentElement.setAttribute("data-firstlook-theme", theme)
+    return ready
 }
 
 function systemTheme(): Theme {
@@ -76,7 +88,14 @@ export default function ThemeToggle(props: Props) {
         } catch {}
         const initial = stored === "light" || stored === "dark" ? stored : defaultTheme === "system" ? systemTheme() : defaultTheme
         setTheme(initial)
-        applyTheme(initial)
+        if (applyTheme(initial)) return
+        // Page styles not there yet: try again for a few seconds, keeping the visitor's latest choice.
+        let tries = 0
+        const timer = window.setInterval(() => {
+            const now = document.documentElement.getAttribute("data-firstlook-theme") === "light" ? "light" : "dark"
+            if (applyTheme(now) || ++tries > 20) window.clearInterval(timer)
+        }, 250)
+        return () => window.clearInterval(timer)
     }, [onCanvas, defaultTheme])
 
     const toggle = () => {

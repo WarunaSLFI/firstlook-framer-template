@@ -4,16 +4,10 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 // Film Player: the film at the top of a story page.
 // - Film URL (Vimeo / YouTube): nothing is requested until the visitor clicks "Watch film".
 //   Uses youtube-nocookie.com and Vimeo's dnt=1 (do-not-track).
-// - Clip (an MP4 from the CMS), used when there is no Film URL: "Play sample clip · 0:08" swaps the
-//   poster for our own player (play/pause, thin progress bar, time, mute, fullscreen; keyboard:
-//   Space/K, M, F, arrows), muted to start. The length is read from the first 8 KB of the clip once
-//   the player is near the screen (or typed in Clip length); the clip itself only downloads on the
-//   click. Phones use the Phone clip if there is one. The player always plays on click, also with
-//   reduced motion or Pause motion (those only stop the automatic previews elsewhere).
-// - Neither: the poster photo is shown as a still (Still without film on), so the page still opens
+// - No Film URL: the poster photo is shown as a still (Still without film on), so the page still opens
 //   with a picture. Turn it off to hide the player.
 // The poster loads with the page (it is usually the first thing on screen) and the box keeps its
-// 16:9 shape, so nothing moves when the clip starts.
+// 16:9 shape, so nothing moves when the film starts.
 
 /**
  * @framerSupportedLayoutWidth any-prefer-fixed
@@ -70,7 +64,7 @@ export default function FilmEmbed(props) {
         return (
             <div style={wrap(sidePadding, topSpace, bottomSpace)}>
                 <div style={{ ...frame(maxSize), display: "flex", alignItems: "center", justifyContent: "center", border: `1px dashed ${lineColor}`, color: textColor, font: "500 12px/1.5 'Instrument Sans', sans-serif", letterSpacing: "0.15em", textTransform: "uppercase", textAlign: "center", padding: 24, boxSizing: "border-box", aspectRatio: "auto", minHeight: 96 }}>
-                    {url ? "Film URL not recognised. Paste a Vimeo or YouTube link." : "Film player: add a Film URL or a Clip in the CMS (or a Poster to show a still)"}
+                    {url ? "Film URL not recognised. Paste a Vimeo or YouTube link." : "Film player: add a Film URL in the CMS (or a Poster to show a still)"}
                 </div>
             </div>
         )
@@ -332,21 +326,17 @@ function toEmbed(raw) {
 
 FilmEmbed.displayName = "Film Player"
 FilmEmbed.defaultProps = {
-    url: "", runtime: "", title: "", label: "Watch film", clipLabel: "Play sample clip", clipLength: "", stillWithout: true, maxSize: 1104, sidePadding: 48, topSpace: 0, bottomSpace: 48,
+    url: "", runtime: "", title: "", label: "Watch film", stillWithout: true, maxSize: 1104, sidePadding: 48, topSpace: 0, bottomSpace: 48,
     textColor: "#F2EEE7", fill: "rgba(14,14,13,0.68)", lineColor: "rgba(36,32,28,0.22)",
 }
 
 addPropertyControls(FilmEmbed, {
-    url: { type: ControlType.String, title: "Film URL", placeholder: "https://vimeo.com/… or YouTube link", description: "Optional. Wins over the Clip." },
+    url: { type: ControlType.String, title: "Film URL", placeholder: "https://vimeo.com/… or YouTube link", description: "Optional. A Vimeo or YouTube link." },
     runtime: { type: ControlType.String, title: "Runtime", placeholder: "12:48" },
     poster: { type: ControlType.ResponsiveImage, title: "Poster" },
     title: { type: ControlType.String, title: "Film title" },
     label: { type: ControlType.String, title: "Button", defaultValue: "Watch film" },
-    clip: { type: ControlType.File, title: "Clip", allowedFileTypes: ["mp4", "webm", "mov"], description: "Optional MP4 played on the page when there is no Film URL. Starts muted, with play/pause, progress, time, sound and full screen." },
-    phoneClip: { type: ControlType.File, title: "Phone clip", allowedFileTypes: ["mp4", "webm", "mov"], description: "Optional lighter clip for phones. Empty: phones use the Clip.", hidden: (p: any) => !p.clip },
-    clipLabel: { type: ControlType.String, title: "Clip button", defaultValue: "Play sample clip", hidden: (p: any) => !p.clip },
-    clipLength: { type: ControlType.String, title: "Clip length", placeholder: "auto", description: "Shown after the button, e.g. 0:08. Empty: read from the clip.", hidden: (p: any) => !p.clip },
-    stillWithout: { type: ControlType.Boolean, title: "No film", enabledTitle: "Photo", disabledTitle: "Hide", defaultValue: true, description: "With no Film URL and no Clip: show the poster as a still, or hide the player." },
+    stillWithout: { type: ControlType.Boolean, title: "No film", enabledTitle: "Photo", disabledTitle: "Hide", defaultValue: true, description: "With no Film URL: show the poster as a still, or hide the player." },
     maxSize: { type: ControlType.Number, title: "Max size", min: 320, max: 1920, step: 8, unit: "px", defaultValue: 1104 },
     sidePadding: { type: ControlType.Number, title: "Side space", min: 0, max: 120, unit: "px", defaultValue: 48 },
     topSpace: { type: ControlType.Number, title: "Top space", min: 0, max: 240, unit: "px", defaultValue: 0 },
