@@ -1,6 +1,6 @@
 # Firstlook — template spec
 
-A calm, cinematic Framer website template for wedding videographers and small wedding film studios. Free on the Framer Marketplace.
+A calm, editorial Framer website template for wedding photographers and small photo studios. Free on the Framer Marketplace.
 
 Status: **built, in final pre-launch checks.** This spec describes the template as it is today: pages, sections, CMS, design system, components, motion, breakpoints, imagery, booking tools, Agent skills, SEO and plan limits. The [CHANGELOG](../CHANGELOG.md) lists every change in order; this file is the current state. Keep both in step.
 
@@ -10,10 +10,10 @@ Status: **built, in final pre-launch checks.** This spec describes the template 
 
 | | |
 |---|---|
-| Who it is for | Wedding videographers and small film studios (1–3 people) who want a calm, premium site that sells by photos and clear packages |
-| Demo studio | **Hollis & Wren Films**, a fictional two-person team (Ana & Tom) in Lisbon, filming across Europe. Prices in €. All couples, venues, quotes, press titles, availability and prices are made up and labelled as examples on the demo. |
-| Core idea | **Film-first.** Every wedding is a story film: a short clip (or a Vimeo/YouTube film) that leads the story page, plus four photos from the day. Clips only load when seen, hovered or played, so the site stays light. A real film can be added per story with a Vimeo or YouTube link (click to load). |
-| Plan | Fits Framer's **Basic** plan: 16 page layouts (well under 30) and **2 CMS collections** (Films, Journal). Booking tools are code components with controls, not extra collections. |
+| Who it is for | Wedding photographers and small photo studios (1–3 people) who want a calm, premium site that sells by photos and clear packages |
+| Demo studio | **Hollis & Wren**, a fictional two-person team (Ana & Tom) in Lisbon, photographing across Europe. Prices in €. All couples, venues, quotes, press titles, availability and prices are made up and labelled as examples on the demo. |
+| Core idea | **Photo-first.** Every wedding is a story: four photos, a short written story, a gallery and a quote. The demo has no video or audio files. A story can carry an optional Vimeo/YouTube film link, which stays invisible while it is empty. |
+| Plan | Fits Framer's **Basic** plan: 16 page layouts (well under 30) and **2 CMS collections** (Stories, Journal). Booking tools are code components with controls, not extra collections. |
 | Language | UK English (en-GB): "enquiry", "Enquire", "Licences", long UK dates (19 September 2026) |
 | Agent Template | 16 project skills, a Design System page, a Components page and a How to edit guide with a Start here prompt list |
 
@@ -26,8 +26,8 @@ Status: **built, in final pre-launch checks.** This spec describes the template 
 | Page | Path | Indexed |
 |---|---|---|
 | Home | `/` | yes |
-| Films | `/films` | yes |
-| Film story (CMS) | `/films/:slug` | yes |
+| Stories | `/stories` | yes |
+| Story (CMS) | `/stories/:slug` | yes |
 | Packages | `/packages` | yes |
 | About | `/about` | yes |
 | Enquire | `/enquire` | yes |
@@ -42,7 +42,7 @@ Status: **built, in final pre-launch checks.** This spec describes the template 
 | Design System | `/design-system` | no |
 | Components | `/components` | no |
 | Forward: old enquiry link | `/inquire` → `/enquire` (keeps the package choice) | no |
-| Forward: old story link | `/films/clara-amir` → `/films/clara-oliver` | no |
+| Forward: old story links | `/films/clara-amir`, `/films/elena-marta`, `/films/hannah-theo` → the couple's new `/stories/…` page | no |
 
 Forward pages exist because the free plan has no redirects. They are noindex and stay out of the sitemap.
 
@@ -54,26 +54,24 @@ Every page has one H1 and a main landmark. A "Skip to content" link (site-wide c
 
 ### 3.1 Home
 1. **Hero:** Photo Strip (4 tall photo panels on desktop, 2 on tablet and phone), each crossfading 3 photos with a slow zoom, staggered. Headline (Display style, one italic word), "Ask about your date" and "View the story" (opens the Story Lightbox). A small "Fictional demo" line by the story button. No hero face repeats a story cover.
-   - Demo setting **Hero media = Panel videos**: each of the 4 panels plays a short muted loop (Clip, and a lighter Phone clip on phones). Photo 1 is the poster (the loop's first frame), shown first; clips load after the page load event and only once their panel is on screen or within 200px of it (no video element before that), fade in over the poster, start a little staggered, play only while on screen and pause when the tab is hidden. Reduced motion, Save-Data and Pause motion: posters only (with reduced motion no clip is requested). Tablet and phone show panels 1 and 3. Optional per panel: Phone poster and Phone focus X, so a phone clip cut around a moving face gets a matching poster and crop. The hero clips are for preview only. Replace them with your own footage before you publish.
    - Optional **Hero media = Video** (Photo Strip control, default Photos): poster image (Focus X / Y) renders first; after page load a muted, looping, inline video fades in over it: an uploaded MP4/WebM (desktop and tablet) or a Vimeo/YouTube background embed (youtube-nocookie / Vimeo dnt, desktop and tablet only). Phones play the optional Phone video or keep the poster. Reduced motion and Save-Data: poster only, nothing loads. Pause motion pauses the file (frame stays) or swaps an embed back to the poster. Pauses off screen. Extra shade 0–0.6 (default 0.15) on top of the hero shade for AA. In Photos mode no video element or request exists.
 2. **Meet Ana & Tom:** studio portrait, two short paragraphs.
 3. **As featured in:** sample press titles, labelled "Fictional press examples".
-4. **Recent stories:** Film Rows for the featured stories.
+4. **Recent stories:** Story Rows for the featured stories.
 5. **Packages:** the shared Package Cards component (same as /packages).
-6. **Vows:** the one cream band per page, with the Vows Player (Vows, Toast and Ambience sample tracks, labelled "Sample audio").
-7. **Kind words:** example testimonials (initials in a 4px square, no faces), labelled "Fictional testimonials".
-8. **How it works:** four steps with timeframes.
-9. **Little moments:** social strip of 5 vertical photos (Reel Cards) with a slow staggered zoom, in a carousel with 48px previous/next buttons. Reel Card has an optional Clip and Phone clip: the clip is created only once the card is on screen or within 200px of it (after page load), fades in over the Still (the poster), plays while on screen and pauses off screen. The demo gives 4 of the 5 cards a clip; Into the sea stays a photo.
-10. **FAQ:** four general questions (Accordion: real buttons, aria-expanded).
-11. **CTA Band** ("Now booking 2027 & 2028") and Footer (from the layout).
+6. **Kind words:** example testimonials (initials in a 4px square, no faces), labelled "Fictional testimonials".
+7. **How it works:** four steps with timeframes.
+8. **Little moments:** social strip of 5 vertical photos (Moment Cards) with a slow staggered zoom, in a carousel with 48px previous/next buttons.
+9. **FAQ:** four general questions (Accordion: real buttons, aria-expanded).
+10. **CTA Band** ("Now booking 2027 & 2028") and Footer (from the layout).
 
 Home uses tighter spacing (72–96px desktop, 40–64px phone between sections). "Ask about your date" appears only in the nav, hero, package buttons and closing CTA.
 
-### 3.2 Films (`/films`)
-Page header, Film Wall (desktop only: a curved, draggable, slowly drifting wall of single-face stills, paused under keyboard focus), then all stories as Film Rows on desktop and tablet and a grid on phone. Films / Index switch (Index rows float a still beside the pointer).
+### 3.2 Stories (`/stories`)
+Page header, Story Wall (desktop only: a curved, draggable, slowly drifting wall of single-face stills, paused under keyboard focus), then all stories as Story Rows on desktop and tablet and a grid on phone. Stories / Index switch (Index rows float a still beside the pointer).
 
-### 3.3 Film story (`/films/:slug`, CMS)
-Reading Line, header (back link, couple names, venue line) with the film player right under it (poster loads with the page in a fixed 16:9 box; with a Film URL: "Watch film", nothing loads before the click, YouTube no-cookie, Vimeo do-not-track; with a CMS Clip: "Play sample clip · 0:08" (length read from the file, or typed in Clip length) opens our own player: play/pause, thin progress bar, time, mute, full screen, keyboard Space/K, M, F and arrows, 4px corners, muted to start, only an 8 KB header read before the click, Clip (phone) on phones, always plays on click even with reduced motion; neither: the cover as a still), meta grid (venue, place, date, type; "Full film 12:48" only with a Film URL), story text (The day, What we loved, The edit), gallery (F1–F4), couple quote, credits (Camera, Vendors; Music only with a Film URL; empty rows hide) and the next story. Cards are labelled "Highlight film" without a Film URL, "Film" with one.
+### 3.3 Story (`/stories/:slug`, CMS)
+Reading Line, header (back link, couple names, venue line) with the cover photo right under it in a fixed 16:9 box (it loads with the page). Then the meta grid (venue, place, date, type), story text (The day, What we loved, The edit), gallery (F1–F4 plus two crops; a contact-sheet frame on desktop and tablet, plain photos on phone), couple quote, credits (Camera, Vendors; empty rows hide) and the next story. Optional film: with a Film URL in the CMS the cover gets a "Watch film" button (nothing loads before the click, YouTube no-cookie, Vimeo do-not-track), the Runtime shows and the Music credit appears. With no Film URL none of that is visible. Cards are labelled "Wedding story", or "Story and film" with a Film URL.
 
 ### 3.4 Packages (`/packages`)
 1. Page header (Body Large intro that reads well with prices on or off).
@@ -82,12 +80,12 @@ Reading Line, header (back link, couple names, venue line) with the film player 
 4. **Example availability:** Availability List (see 6.2). Open months link to the form.
 5. **How it works:** six steps from enquiry to delivery.
 6. **Working with your photographer.**
-7. **Add-ons:** Super 8 film €600, Second filmmaker €700, Rehearsal dinner €900, Drone €350, Ceremony and speech films €500, Extra hours €300 / hour.
+7. **Add-ons:** Second photographer €700, Fine-art album €500, Sunset portraits €350, 35mm film €600, Rehearsal dinner €900, Extra hours €300 / hour.
 8. **Your estimate:** Package Calculator (see 6.1), set closer to Add-ons (120 / 96 / 72px) because it continues that section.
 9. **Travel note:** Portugal included, flat fee across Europe, flights and two nights at cost outside Europe.
 10. **FAQ:** six questions (payments and the 30% deposit, custom packages, travel, VAT, moving the date, music). None repeat Home's.
 
-Package promises (filmmakers, delivery weeks, teaser, gallery, travel, deposit) read the same on cards, table, add-ons, calculator, FAQ, How it works, Terms and the thank-you page.
+Package promises (photographers, delivery weeks, sneak peek, gallery, travel, deposit) read the same on cards, table, add-ons, calculator, FAQ, How it works, Terms and the thank-you page.
 
 ### 3.5 About (`/about`)
 Hero (heading centred beside the portrait), story, stats, approach, kit list, recognition and kind words.
@@ -111,17 +109,17 @@ Thank-you message and "While you wait" links (stories, packages, journal).
 List of posts (category · date · read time on one line). Post: Reading Line, header, body, more stories, "Fictional demo" label.
 
 ### 3.9 Legal, 404 and guide pages
-- **Privacy, Terms, Licences:** sample texts. Licences lists the photos, the sample sound and the fonts, with the photo reuse terms.
-- **404:** "Missing reel" with a decorative film-leader countdown (plain aria-hidden text, not a heading).
-- **How to edit:** a 10-minute quick start (01 Brand & name, 02 One story, 03 Enquiry form, 04 Prices & estimate, 05 Film URL, 06 Newsletter & contact links, 07 Remove the demo content) and six optional extras (08 Fonts, 09 Film Wall, 10 Journal, 11 About & photos, 12 SEO & social links, 13 Domain & publish).
+- **Privacy, Terms, Licences:** sample texts. Licences lists the photos and the fonts, with the photo reuse terms.
+- **404:** "This page is missing." with a decorative countdown (plain aria-hidden text, not a heading).
+- **How to edit:** Start here (all 16 skills with a ready prompt), a 10-minute quick start (01 Brand & name, 02 One story, 03 Enquiry form, 04 Prices & estimate, 05 Film URL (optional), 06 Newsletter & contact links, 07 Remove the demo content) and seven extras (08 Fonts, 09 Story Wall, 10 Journal, 11 About & photos, 12 Hero & moments, 13 SEO & social links, 14 Domain & publish).
 - **Design System** and **Components:** see section 9.
 
 ---
 
 ## 4. CMS (2 collections)
 
-### 4.1 Films (6 demo stories)
-Title, Slug, Venue, Location, Date, Type (Wedding / Elopement / Destination), Runtime, Shot on, Featured, Cover (F1, also the share image), Photo 2–4 (F2–F4), Scope cover, Summary, The day, What we loved, The edit (rich text), Gallery (F1–F4 plus two close crops of F1 and F2), Couple quote, SEO description, Music, Camera, Vendors, Film URL, Clip, Clip (phone). Clip is an optional short MP4: it plays muted on hover on desktop film rows (loaded on the first hover) and in the story page player.
+### 4.1 Stories (6 demo stories)
+Title, Slug, Venue, Location, Date, Type (Wedding / Elopement / Destination), Runtime, Shot on, Featured, Cover (F1, also the share image), Photo 2–4 (F2–F4), Scope cover, Summary, The day, What we loved, The edit (rich text), Gallery (F1–F4 plus two close crops of F1 and F2), Couple quote, SEO description, Music, Camera, Vendors, Film URL. Runtime, Music and Film URL are only for the optional film link and stay empty in the demo.
 
 Every image has alt text and a focal point on the faces; code components crop around it.
 
@@ -160,7 +158,7 @@ About 240 / 176 / 136px between sections (desktop / tablet / phone) on every pag
 4px buttons, inputs and controls; 6px cards; 0 for full-bleed images and the CTA band. No pill shapes. Cards are flat; one overlay shadow (`0 24px 64px rgba(0,0,0,.45)`) for overlays and menus only.
 
 ### 5.5 Wordmark
-HOLLIS & WREN in Italiana caps, +0.15em, with Italiana's swash ampersand. Live text, never an image. Champagne foil in dark mode, warm ink in light mode. The footer adds CINEMATIC WEDDING FILMS (Label, +0.4em).
+HOLLIS & WREN in Italiana caps, +0.15em, with Italiana's swash ampersand. Live text, never an image. Champagne foil in dark mode, warm ink in light mode. The footer adds WEDDING PHOTOGRAPHY (Label, +0.4em).
 
 ---
 
@@ -195,10 +193,10 @@ HOLLIS & WREN in Italiana caps, +0.15em, with Italiana's swash ampersand. Live t
 
 ## 7. Components
 
-**Canvas components (19):** Header, Footer, Button, Submit Button, Cursor, Film Card, Film Row, Reel Card, Package Card, Package Cards, Testimonial Card, FAQ Item, CTA Band, Booking Line, Filter Chip, Social Link (11 network variants), Studio Name, Studio Email, Studio City.
+**Canvas components (19):** Header, Footer, Button, Submit Button, Cursor, Story Card, Story Row, Moment Card, Package Card, Package Cards, Testimonial Card, FAQ Item, CTA Band, Booking Line, Filter Chip, Social Link (11 network variants), Studio Name, Studio Email, Studio City.
 
 **Code files (21):**
-- **16 code components with controls:** ThemeToggle, PhotoStrip, FilmWall, FilmPreview, CinemaLightbox (Story Lightbox), FilmsView, FilmEmbed, VowsPlayer, SmoothScroll, MenuHelper, MotionPause, ReadingLine, DemoFormLock, PackagePrefill (Form Prefill), AvailabilityList, PackageCalculator.
+- **15 code components with controls:** ThemeToggle, PhotoStrip, FilmWall, FilmPreview, CinemaLightbox (Story Lightbox), FilmsView, FilmEmbed, SmoothScroll, MenuHelper, MotionPause, ReadingLine, DemoFormLock, PackagePrefill (Form Prefill), AvailabilityList, PackageCalculator.
 - **5 override files:** Motion, ReducedMotion, AmbientLoops, Accordion, BackToTop.
 
 Code is used only where Framer has no native option. Every component:
@@ -218,7 +216,7 @@ Hover never moves or resizes a box:
 - Section headings rise 14px line by line (0.7s, 80ms per line, once), not the hero H1. The hero H1 waits for its font (1.2s at most) so nothing shifts.
 - Images: clip-path reveal settling from 1.07 to 1. Story and journal cards: photo-only zoom 1.00 → 1.04 (0.8s) inside the frame, a cream "View story" label on desktop and a "View story →" link on touch.
 - Pages crossfade in 0.4s. Smooth scroll (off for reduced motion, paused in overlays).
-- Always moving, gently: hero strip crossfade (fade 1.2s, hold 5s, stagger 1.3s, zoom 1.00 → 1.06), social strip zoom, Film Wall drift. No tickers or counters.
+- Always moving, gently: hero strip crossfade (fade 1.2s, hold 5s, stagger 1.3s, zoom 1.00 → 1.06), social strip zoom, Story Wall drift. No tickers or counters.
 - Reduced motion: everything still (first hero photos only). **Pause motion** (header, phone menu) freezes the same loops for the visit.
 - Transform and opacity only; never fade media from opacity 0.
 
@@ -232,7 +230,7 @@ Hover never moves or resizes a box:
 - Tips for editing with the Framer Agent.
 
 ### 9.2 Components page (`/components`, noindex)
-Header, buttons, Film Card, Package Card, Testimonial Card, FAQ Item, Cursor, CTA Band and Footer, with real example content and alt text.
+Header, buttons, Story Card, Package Card, Testimonial Card, FAQ Item, Cursor, CTA Band and Footer, with real example content and alt text.
 
 ### 9.3 Skills (16, made in Framer, text kept in `skills/`)
 | Skill | What it does |
@@ -265,30 +263,28 @@ A short walkthrough of the template and its skills, recorded last, once everythi
 
 | Name | Range | Notes |
 |---|---|---|
-| Desktop | 1200px and up | Hero 4 panels, Film Wall, film rows |
-| Tablet | 810–1199px | Hero 2 panels, film rows, two-column How it works |
-| Phone | up to 809px | Hero 2 panels, Films grid, phone menu (closed menu not rendered), Pause motion in the menu |
+| Desktop | 1200px and up | Hero 4 panels, Story Wall, story rows |
+| Tablet | 810–1199px | Hero 2 panels, story rows, two-column How it works |
+| Phone | up to 809px | Hero slider (one photo at a time), Stories grid, phone menu (closed menu not rendered), Pause motion in the menu |
 
 Checked at 320, 360, 390, 834, 1024 and 1440px in light and dark.
 
 ---
 
-## 11. Imagery and sound
+## 11. Imagery
 
 - **Light, daytime photos only,** real-looking with one film grade (about 1 in 4 black-and-white).
 - **Story photos:** close-ups, 2400 × 1350 JPG. **Hero and social photos:** 1080 × 1920. Framer serves AVIF/WebP.
 - Every image has alt text. Story photos have a focal point on the faces; faces stay whole from 320 to 1440px.
-- **Loading:** the first photo of each hero panel loads with the page; the rest load after it. With Hero media = Panel videos, only the posters load with the page and the clips (desktop ~0.7–1.5 MB each, phone ~0.3–0.7 MB) load after it. With Hero media = Video, only the poster loads with the page; the video starts loading after the page load event.
+- **Loading:** the first photo of each hero panel loads with the page; the rest load after it.
 - **Demo photos:** made for this template, showing fictional couples. Buyers may keep them in sites built with Firstlook, but never as their own clients' weddings.
-- **Sample sound:** short placeholder clips made for this template, with no voices.
-- **Video files:** the four hero clips, four Little moments clips (desktop 150–480 KB, phone 80–210 KB) and six story clips (desktop 0.9–1.4 MB, phone 0.3–0.7 MB). None load with the page: moment clips when their card is near the screen, story clips on hover or on "Play sample clip · 0:08" (length read from the file, or typed in Clip length). Full films come from a buyer's own Vimeo or YouTube link or their own Clip.
 
 ---
 
 ## 12. SEO
 
 - Every indexed page has its own title (under 60 characters, ending in " · studio name") and description (under 155).
-- Films and Journal pages build theirs from the CMS (Title or SEO title, plus SEO description) and use the Cover as the share image.
+- Stories and Journal pages build theirs from the CMS (Title or SEO title, plus SEO description) and use the Cover as the share image.
 - Default share image 1200 × 630 and an H&W monogram favicon for light and dark tabs.
 - noindex and out of the sitemap: How to edit, Design System, Components, thank-you, 404 and the two forward pages.
 - One H1 per page; decorative text is never a heading.

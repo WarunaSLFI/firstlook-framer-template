@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-24 · Photos only, and Stories URLs
+
+- No video or audio in the demo. Story clips, the Little moments clips, the "Preview" tag and the clip controls are gone, and the Stories CMS no longer has Clip fields. "View gallery" opens the photo gallery on desktop, tablet and phone.
+- The "Every word, kept." audio section on Home and the VowsPlayer component are removed. Licences no longer has a Sound section.
+- Optional film link kept for studios that also offer film: Film URL, Runtime and Music stay in the CMS and nothing about film shows while Film URL is empty.
+- URLs: /films is now /stories and story pages are /stories/[couple]. The Home anchor is #stories. Old demo story links forward to the new pages.
+- Journal slugs: how-to-plan-your-day-for-better-wedding-photos, why-we-stay-quiet-during-the-vows, elopement-vs-small-wedding-photos.
+- Names: the CMS collection is Stories; components are Story Card, Story Row and Moment Card; the guide says Story Wall.
+- Wording: Packages has "Working with your planner and videographer.", the Home FAQ asks "Do you work alongside videographers?", About describes a two-person team, and the 404 line, guide pages and skills use photography words.
+- Footer and phone menu socials: Instagram, Pinterest, TikTok (placeholder links).
+- Story gallery on phones: plain photos without the black frame; the label reads "Gallery".
+- Light/dark switch: fixed a case where the icon changed but the colours did not (when the page styles load after the switch first runs). The switch now reads the colour rules on every change.
+- How to edit: step 12 is now "Hero & moments". All 16 skills updated to match.
+
 ## 2026-12-19 · Sharper hero and a phone slider
 
 - Hero shows 4 still couple close-ups, one per panel, in full resolution. Photo Strip now asks the browser for a large enough image, so the panels stay sharp on Retina screens and phones. Zoom 1 = fully still.
