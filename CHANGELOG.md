@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 · Story lightbox: closes after the link, and works with Pause motion
+
+- After "Read the full story" the lightbox now always closes, also in the Framer preview. It closes on a plain click or Enter on the link, and whenever the page it was opened from is gone (for example the browser Back button). It no longer reads the browser address, which does not change in the preview.
+- cmd/ctrl/shift-click and middle click still open the story in a new tab and leave the lightbox open.
+- The link is hidden on the story's own page without reading the address.
+- Pause motion: lightbox photos show at once, with no fade and no zoom, the same as reduced motion. This also holds when Pause motion was on before the page loaded or is pressed while a photo is fading in. Before, the photo could stay invisible.
+
 ## 2026-12-24 · Links inside code components
 
 - "Read the full story" in the story lightbox now moves to the story page inside the site, with no full page load. It also works in the Framer preview, where it used to show "404 page not found".
