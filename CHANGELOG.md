@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 · Links inside code components
+
+- "Read the full story" in the story lightbox now moves to the story page inside the site, with no full page load. It also works in the Framer preview, where it used to show "404 page not found".
+- The link keeps a real address, so cmd/ctrl-click, middle click, "open in new tab" and the Enter key work as before.
+- The lightbox closes itself when the page changes (that link or the browser Back button): the page is shown again, scrolling is unlocked and focus moves to the new page.
+- The same change for the other links inside code components: Story Wall stills, Availability List rows and the Package Calculator button. A drag on the Story Wall never opens a link.
+
 ## 2026-12-24 · Photos only, and Stories URLs
 
 - No video or audio in the demo. Story clips, the Little moments clips, the "Preview" tag and the clip controls are gone, and the Stories CMS no longer has Clip fields. "View gallery" opens the photo gallery on desktop, tablet and phone.
