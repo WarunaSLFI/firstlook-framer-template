@@ -16,6 +16,6 @@ Fill these fields:
 - **Excerpt:** one or two sentences, under 160 characters. It shows on the Journal list and on cards.
 - **Cover:** a light daytime photo, landscape about 2400×1350. Set the focal point on the faces or the main subject (click the image in the CMS item) and write real alt text ("Two chairs under an olive tree before the ceremony").
 - **Body:** short paragraphs and H2 subheadings in the rich text (no H1; the title is the H1). Images inside the body get alt text too. Link to a story or the Packages page where it helps.
-- If the post is about a real wedding, link its story page and keep names and venue the same as in Films.
+- If the post is about a real wedding, link its story page and keep names and venue the same as in Stories.
 
-Check after adding: the Journal list (card shows category · date · read time on one line), the new post page at desktop and phone in light and dark mode, the page title length, and that "More stories" at the end shows other posts. If the post replaces a demo post, delete the demo item; remove the "Fictional demo" label once no demo posts are left.
+Check after adding: Home "Recent stories", /stories (rows on desktop and tablet, grid on phone) and the new story page in light and dark mode. Rows say "View gallery" and open the photo gallery. If the story replaces a demo story, delete the demo item.

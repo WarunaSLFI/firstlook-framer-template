@@ -14,7 +14,7 @@ Where each thing lives:
 - **Add-ons** section on Packages: one card per add-on with price and a short line. Say which packages already include it.
 - **Package Calculator** ("Your estimate" section on Packages): its controls hold the packages ("From €" and "Includes": add-on names already in that package, comma separated), the add-ons (price, "Per hour") and **Deposit %**. Names must match the add-on cards. Turn **Show prices** off whenever Show card prices is off.
 - **FAQ** (Packages, and the short FAQ on Home): the payments answer says the same deposit % as the calculator, the balance date and any instalments. No question repeated between Home and Packages; at most 6 on Packages.
-- **How it works** (Home and Packages): filmmaker count, delivery weeks and teaser timing match the cards.
+- **How it works** (Home and Packages): photographer count, delivery weeks and sneak peek timing match the cards.
 - **Deposit outside Packages:** the Enquire page ("What happens next", step 03), the Enquiry sent thank-you page and the Terms page (booking and cancellation) all repeat the deposit %. Change them with the calculator's Deposit %.
 - **Enquire form**: the Package select has one option per package name plus "Not sure yet". Card buttons link to /enquire#package-<name in lowercase with hyphens>, so a new or renamed package needs a matching option, or the prefill quietly does nothing. The Guest count and Budget ranges must not overlap ("€2,500 to €3,999", "€4,000 to €5,999") and should still make sense for the new prices.
 

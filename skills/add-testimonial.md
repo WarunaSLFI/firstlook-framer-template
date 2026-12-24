@@ -10,7 +10,7 @@ Kind words use the **Testimonial Card** component (Quote, Names, Venue, Initials
 Rules:
 - **Real words only.** Use a quote the couple actually wrote, with their permission. Never invent, merge or polish a quote into something they did not say. Small fixes (typos, curly quotes) are fine.
 - **Short:** one to three sentences, under about 220 characters, so the cards stay the same height. Curly quotes “ ” and apostrophes ’.
-- **Names:** "Clara & Oliver". **Venue:** "Venue · Place", the same spelling as their story in Films, if they have one. **Initials:** two letters with "&" ("C&O"); no face photos.
+- **Names:** "Clara & Oliver". **Venue:** "Venue · Place", the same spelling as their story in Stories, if they have one. **Initials:** two letters with "&" ("C&O"); no face photos.
 - **Each quote once.** A quote on a card is not also the quote on a story page or the About page.
 - **Honest label:** while any card is still a demo quote, the section keeps the "Fictional testimonials" label. Remove the label only when every card is real.
 
