@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 · New top photo on About
+
+- /about, hero: a new close-up of Ana and Tom laughing at a photo on the back of Ana's camera. New alt text.
+- Layout and motion are unchanged.
+
 ## 2026-12-28 · "Into the sea" card: phone height
 
 - Home, "Little moments": the last card is now 264 × 469 on phone, the same as the other four (it was 264 × 533). The photo shows whole there and the row is no longer taller than its cards.
