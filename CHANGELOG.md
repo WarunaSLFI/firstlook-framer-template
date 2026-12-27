@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 · "Little moments" slider: last card clear of the edge fade
+
+- Home, "Little moments": an empty spacer after the last card lets it scroll out of the soft fade on the right, so the last photo shows clean at the end of the row.
+- The start of the row, the fade, the cards, the gaps and the photos are unchanged.
+
 ## 2026-12-28 · Final "Into the sea" photo
 
 - Home, "Little moments", "Into the sea": a new photo of a laughing bride and groom hugging by the sea. New alt text. Title and place are unchanged.
