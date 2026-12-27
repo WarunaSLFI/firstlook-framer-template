@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 · Final "Into the sea" photo
+
+- Home, "Little moments", "Into the sea": a new photo of a laughing bride and groom hugging by the sea. New alt text. Title and place are unchanged.
+- All five "Little moments" cards now show the same couple in one look. Layout, shade and motion are unchanged.
+
 ## 2026-12-28 · Final "Vows & rings" photo
 
 - Home, "Little moments", "Vows & rings": a new photo with faces. Groom and bride stand face to face and he slides a gold ring onto her finger, in front of a light wall. New alt text. Title and place are unchanged.
