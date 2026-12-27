@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 · New album photo
+
+- About, "Made to revisit": the photo is now an open wedding album, with the couple on one page and a white bouquet on the other.
+- Its focal point keeps both faces whole at every width. New alt text. The old editing desk photo is no longer used.
+
 ## 2026-12-27 · New vows photos
 
 - About, "Every moment kept": the photo is now a close-up of a bride during the vows.
