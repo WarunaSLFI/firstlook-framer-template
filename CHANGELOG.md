@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 · New vows photos
+
+- About, "Every moment kept": the photo is now a close-up of a bride during the vows.
+- Journal post "Why we stay quiet during the vows": new wide cover of the same moment, with its focal point set on her face so list cards, the post cover and the share image keep her whole face in frame.
+- New alt text on both. The old microphone photo is no longer used.
+
 ## 2026-12-24 · Story lightbox: closes after the link, and works with Pause motion
 
 - After "Read the full story" the lightbox now always closes, also in the Framer preview. It closes on a plain click or Enter on the link, and whenever the page it was opened from is gone (for example the browser Back button). It no longer reads the browser address, which does not change in the preview.
