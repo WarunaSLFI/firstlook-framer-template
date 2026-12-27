@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 · Final "Vows & rings" photo
+
+- Home, "Little moments", "Vows & rings": a new photo with faces. Groom and bride stand face to face and he slides a gold ring onto her finger, in front of a light wall. New alt text. Title and place are unchanged.
+- Moment Card component: the default photo is now the "Hand in hand" photo, with its alt text. No card on any page changes.
+- Layout, shade and motion are unchanged.
+
 ## 2026-12-27 · Final photos for "Hand in hand" and "The big hug"
 
 - Home, "Little moments", "Hand in hand": a new photo of a smiling bride and groom cheek to cheek, holding hands, in front of a light wall. New alt text.
