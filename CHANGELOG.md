@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 · New Ana & Tom photo on Home, whole portrait on About
+
+- Home, "Meet Ana & Tom": a new photo of the two photographers smiling at the camera. New alt text.
+- /about, hero: on tablet and phone the portrait frame is now 4:5 (full width, up to 560 px wide, in line with the text), so the whole photo shows on every screen size. Desktop is unchanged.
+
 ## 2026-12-28 · New top photo on About
 
 - /about, hero: a new close-up of Ana and Tom laughing at a photo on the back of Ana's camera. New alt text.
