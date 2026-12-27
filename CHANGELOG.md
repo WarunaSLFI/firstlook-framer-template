@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 · New hero photos
+
+- Home hero: the four panels now show one couple in four moments: a look, a whisper, a quiet moment with foreheads together, and a laugh.
+- Heads sit at the same height in every panel, so the row reads as one calm line. Each photo keeps its own Focus X.
+- Photos are full size (1530 × 2720), so the panels stay sharp on large and Retina screens. New alt text on all four.
+- Tablet shows panels 1 and 3 (the look and the quiet moment). The phone slider goes through all four as before.
+
 ## 2026-12-27 · New album photo
 
 - About, "Made to revisit": the photo is now an open wedding album, with the couple on one page and a white bouquet on the other.
