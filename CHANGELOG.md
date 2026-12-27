@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 · Final photos for "Hand in hand" and "The big hug"
+
+- Home, "Little moments", "Hand in hand": a new photo of a smiling bride and groom cheek to cheek, holding hands, in front of a light wall. New alt text.
+- Home, "Little moments", "The big hug": a wider version of the same photo, so the bride's head has the same size and height as in the cards next to it.
+- Titles, places, layout, shade and motion are unchanged.
+
 ## 2026-12-27 · "The big hug" replaces "Happy tears"
 
 - Home, "Little moments": the third card is now "The big hug", a smiling bride with closed eyes hugging her mother, who is seen from behind, in front of a light wall. It replaces "Happy tears". The place stays Douro.
