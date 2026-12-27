@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 · "The big hug" replaces "Happy tears"
+
+- Home, "Little moments": the third card is now "The big hug", a smiling bride with closed eyes hugging her mother, who is seen from behind, in front of a light wall. It replaces "Happy tears". The place stays Douro.
+- New alt text and focal point. Layout, shade and motion are unchanged.
+
 ## 2026-12-27 · New "Vows & rings" photo
 
 - Home, "Little moments", "Vows & rings": a new close-up of a groom sliding a gold ring onto the bride's finger, in front of a light wall. Title and place are unchanged.
