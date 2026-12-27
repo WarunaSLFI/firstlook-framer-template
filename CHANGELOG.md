@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 · New "Vows & rings" photo
+
+- Home, "Little moments", "Vows & rings": a new close-up of a groom sliding a gold ring onto the bride's finger, in front of a light wall. Title and place are unchanged.
+- New alt text and a focal point on the hands. Layout, shade and motion are unchanged.
+
 ## 2026-12-27 · New "Happy tears" photo
 
 - Home, "Little moments", "Happy tears": a new photo of a bridesmaid with a gentle smile, dabbing a happy tear with a white handkerchief, in front of a light wall. Title and place are unchanged.
