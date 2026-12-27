@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 · "Into the sea" card: phone height
+
+- Home, "Little moments": the last card is now 264 × 469 on phone, the same as the other four (it was 264 × 533). The photo shows whole there and the row is no longer taller than its cards.
+
 ## 2026-12-28 · "Little moments" slider: last card clear of the edge fade
 
 - Home, "Little moments": an empty spacer after the last card lets it scroll out of the soft fade on the right, so the last photo shows clean at the end of the row.
