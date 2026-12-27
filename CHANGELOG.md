@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 · New "Happy tears" photo
+
+- Home, "Little moments", "Happy tears": a new photo of a bridesmaid with a gentle smile, dabbing a happy tear with a white handkerchief, in front of a light wall. Title and place are unchanged.
+- New alt text. The focal point keeps her whole head and the hand with the handkerchief in view. Layout and motion are unchanged.
+
 ## 2026-12-27 · Sharper "Petal toss" photo
 
 - Home, "Little moments", "Petal toss": the same moment in a sharper, larger file (2295 × 4080) with a light wall behind the couple.
