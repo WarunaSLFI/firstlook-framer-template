@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 · Three new photos
+
+- Home, "Little moments": the third card is now "Happy tears", the mother of the bride wiping a happy tear. It replaces "On 35mm". The place stays Douro.
+- About, "Made to revisit": a new photo of the open wedding album, with a smiling bride and groom on one page and a white bouquet on the other.
+- About, kit list: the heading photo is now a camera with a leather strap and two spare lenses on a pale table.
+- All three are full size, with new alt text. The focal points are set so faces and the camera stay whole on phone, tablet and desktop. Layout and motion are unchanged.
+
 ## 2026-12-27 · New hero photos
 
 - Home hero: the four panels now show one couple in four moments: a look, a whisper, a quiet moment with foreheads together, and a laugh.
