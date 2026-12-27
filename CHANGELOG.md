@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 · New "Petal toss" photo
+
+- Home, "Little moments": the second card, "Petal toss", has a new close-up of the bride and groom laughing at each other while cream rose petals fall. Title and place are unchanged.
+- The photo is full size (1530 × 2720) with new alt text. Its focal point sits between the two faces, so the slow zoom keeps both faces and their hair in view. Layout and motion are unchanged.
+
 ## 2026-12-27 · Three new photos
 
 - Home, "Little moments": the third card is now "Happy tears", the mother of the bride wiping a happy tear. It replaces "On 35mm". The place stays Douro.
