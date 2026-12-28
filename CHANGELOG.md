@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-28 · Story page: new order, open gallery, less empty space
+
+- Story page order: names, line and cover as before, then "The day" as one row, the gallery, "What we loved" and "The edit", the couple quote, credits and the next story.
+- The facts grid (couple, venue, location, date) is gone: all of it is in the title and the line under it.
+- Gallery: no black box, no fill, no padding. Plain photos with 6 px corners, gap 24 / 16 / 12 px (desktop / tablet / phone).
+- Gallery layout on desktop and tablet: the first photo is full width, the rest sit two in a row, and a last photo alone in its row is full width too. Phone: one column. Works with any number of photos, landscape or portrait: a photo is never cropped, tops are aligned.
+- Demo galleries show three photos (F3, F2, F4). The cover is not repeated and the two crops are no longer used.
+- A click, Enter or Space on a gallery photo opens the Story Lightbox with all photos of the story, cover first, on the photo that was chosen. No "Read the full story" link there.
+- New override file components/StoryGallery.tsx (on the gallery grid). The photos stay native layers, so responsive images, lazy loading and alt texts are Framer's own.
+- CinemaLightbox: the open event can name the photo to start on. FilmEmbed: the story cover is marked so the gallery can put it first in the big view.
+- Gallery label: "Gallery" left, "Frames from the day" right, never stuck together.
+- Spacing: 72 / 56 / 48 px from the cover to "The day", 112 / 88 / 72 px above each section and below the next story (was 240 / 176 / 136).
+- Skills /add-story and /swap-photos describe the new gallery.
+
 ## 2026-12-28 · Phone hero: label, headline, two buttons
 
 - Home on phone: the lead text under the headline is hidden, so the hero shows only the label, the headline, the two buttons and the dots. Tablet and desktop keep the lead text.
