@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 · Inês & Daniel photo update
+
+- The photos of the demo story Inês & Daniel are replaced by an updated set (cover, photos 2 to 4, the gallery, the journal cover and the Story Wall card). Alt text, focus points, texts and layout are unchanged.
+
 ## 2026-12-28 · New look for Inês & Daniel
 
 - The demo story Inês & Daniel has a new set of photos (cover, photos 2 to 4, the gallery, the journal cover and the Story Wall card), with new alt text and focus points. The journal cover is the wide photo 3, so nothing is cut on the Journal list or the post page.
