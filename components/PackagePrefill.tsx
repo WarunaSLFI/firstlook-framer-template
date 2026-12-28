@@ -11,6 +11,30 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 // Fields are split first, then each value is decoded, so names with "&" arrive intact.
 // The estimate is cleared as soon as the visitor picks a different package.
 // Also works with ?package=Feature. Shows a small note above the fields only when something was filled.
+// On the enquiry page itself, a link to this same page (the closing band button, the header button) scrolls to the form.
+
+// A plain click on a link to the page we are already on (Framer marks it) goes to the form.
+// Links with a #hash, links inside the form, and cmd / ctrl / shift / middle clicks are left alone.
+function sameLinkToForm(e: MouseEvent, fieldName: string) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false
+    const target = e.target as Element | null
+    const link = target && target.closest ? (target.closest("a[data-framer-page-link-current]") as HTMLAnchorElement | null) : null
+    if (!link || (link.getAttribute("href") || "").includes("#") || link.target === "_blank") return false
+    const field = document.querySelector('select[name="' + fieldName + '"]')
+    const form = (field && field.closest("form")) || document.querySelector("main form") || document.querySelector("form")
+    if (!form || form.contains(link)) return false
+    e.preventDefault()
+    e.stopPropagation()
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.getAttribute("data-firstlook-motion") === "paused"
+    const top = Math.max(0, form.getBoundingClientRect().top + window.scrollY - 104)
+    const lenis = (window as any).__lenis
+    if (lenis && lenis.scrollTo) lenis.scrollTo(top, { immediate: still })
+    else window.scrollTo({ top, behavior: still ? "auto" : "smooth" })
+    // keyboard and mouse visitors land in the first field; on touch screens the keyboard stays closed
+    const first = form.querySelector("input:not([type=hidden]), select, textarea") as HTMLElement | null
+    if (first && !window.matchMedia("(pointer: coarse)").matches) first.focus({ preventScroll: true })
+    return true
+}
 
 /**
  * @framerSupportedLayoutWidth any-prefer-fixed
@@ -152,6 +176,13 @@ export default function PackagePrefill(props) {
             document.removeEventListener("change", onChange, true)
         }
     }, [fieldName, dateField, isCanvas])
+
+    React.useEffect(() => {
+        if (isCanvas) return
+        const onClick = (e: MouseEvent) => sameLinkToForm(e, fieldName)
+        document.addEventListener("click", onClick, true)
+        return () => document.removeEventListener("click", onClick, true)
+    }, [fieldName, isCanvas])
 
     if (isCanvas) {
         return (

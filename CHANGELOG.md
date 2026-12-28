@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 · Last holes
+
+- About: the camera photo beside the kit list ends with the list on desktop and tablet, and both lenses are whole. On tablet the three "never skip" photos are 4:5, so the whole open album shows.
+- Stories (desktop): the space between the Story Wall and the filters is one section gap.
+- Enquire: the label "What happens next" has air above its line. The wide Email box under the form is gone (the address is already beside the form and in the closing band); the "Other ways" section stays in the file, hidden, with its two optional contact cards.
+- Enquire: the "Ask about your date" buttons in the closing band and the header scroll to the form instead of reloading the page (Form Prefill).
+- Footer: the year follows the current year (new override file CurrentYear.tsx). The typed year, now 2027, is the fallback.
+- How to edit says the footer year changes by itself.
+
 ## 2026-12-28 · One spacing system
 
 - About, Stories, Enquire, the thank-you page, Journal, journal posts, Privacy, Terms and Licences now use the same section spacing as Packages and the story pages: 112 / 88 / 72 px (desktop / tablet / phone) between sections and before the closing band. The big empty gaps are gone.

@@ -100,7 +100,7 @@ Heading "Ask about your date." and the form:
 - One true thing about you two (optional).
 - Consent checkbox (required) and "Send enquiry" (Sending / Sent / Error states; error reads "Something went wrong. Try again."). Redirects to `/enquire/thank-you`.
 
-"Other ways" section: What happens next 01 / 02 / 03 (the only numbered list on the site) and the studio email from Studio Email.
+Beside the form (sticky on desktop): What happens next 01 / 02 / 03 (the only numbered list on the site) and "Prefer email?" with the studio email from Studio Email. The "Other ways" section below the form is hidden: it holds two optional contact cards (Instagram, WhatsApp) for studios that want them. On this page, a button that links to the page itself (the closing band, the header) scrolls to the form.
 
 ### 3.7 Enquiry sent (`/enquire/thank-you`, noindex)
 Thank-you message and "While you wait" links (stories, packages, journal).
@@ -195,9 +195,9 @@ HOLLIS & WREN in Italiana caps, +0.15em, with Italiana's swash ampersand. Live t
 
 **Canvas components (19):** Header, Footer, Button, Submit Button, Cursor, Story Card, Story Row, Moment Card, Package Card, Package Cards, Testimonial Card, FAQ Item, CTA Band, Booking Line, Filter Chip, Social Link (11 network variants), Studio Name, Studio Email, Studio City.
 
-**Code files (21):**
+**Code files (22):**
 - **15 code components with controls:** ThemeToggle, PhotoStrip, FilmWall, FilmPreview, CinemaLightbox (Story Lightbox), FilmsView, FilmEmbed, SmoothScroll, MenuHelper, MotionPause, ReadingLine, DemoFormLock, PackagePrefill (Form Prefill), AvailabilityList, PackageCalculator.
-- **6 override files:** Motion, ReducedMotion, AmbientLoops, Accordion, BackToTop, StoryGallery.
+- **7 override files:** Motion, ReducedMotion, AmbientLoops, Accordion, BackToTop, StoryGallery, CurrentYear (the footer year follows the current year; the typed year is the fallback).
 
 Code is used only where Framer has no native option. Every component:
 - respects reduced motion;
