@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 · Home portrait frame on phone
+
+- Home, "Meet Ana & Tom": on phone the photo frame is now 4:5 (full width, up to 560 px wide), the same shape as on desktop and tablet.
+
 ## 2026-12-28 · New Ana & Tom photo on Home, whole portrait on About
 
 - Home, "Meet Ana & Tom": a new photo of the two photographers smiling at the camera. New alt text.
