@@ -14,7 +14,7 @@ The demo studio is **Hollis & Wren**, a fictional two-person team in Lisbon that
 - **2 CMS collections:** Stories and Journal, so it fits Framer's Basic plan
 - **Photo hero:** four tall couple photos side by side on desktop (2 on tablet). On phones it is one full-width photo that slides through all four (swipe works; it stays still for reduced motion and Pause motion). Each photo has its own Focus X, so faces stay whole.
 - **Photos only:** the demo has no video or audio files, so pages stay light and fast. View the story opens the story lightbox.
-- **Stories:** each wedding is a story with four photos (F1–F4), a short written story, a gallery and a quote. Story pages live at /stories/your-couple.
+- **Stories:** each wedding is a story with four photos (F1–F4), a short written story, a gallery and a quote. The gallery shows the other photos of the day (never the cover again): the first one full width, the rest two in a row, no photo cropped; a click opens the big view. Story pages live at /stories/your-couple.
 - **Little moments:** five vertical photo cards (Moment Card) with a slow, staggered zoom.
 - **Optional film link:** if you also offer film, paste a Vimeo or YouTube link in a story's Film URL. The story page then shows a “Watch film” button that loads the player only after a click. Leave it empty and nothing about film shows anywhere.
 - **Light and dark mode:** one toggle, every colour has both modes
@@ -40,7 +40,7 @@ Full details: [`docs/spec.md`](docs/spec.md).
 ## Tech and how it's built
 
 - **Framer** is where the design, CMS and pages live. Framer canvas designs can't be stored in git, so this repo holds everything around them.
-- **20 code files** (React + TypeScript) only where Framer has no native option: 15 components with editable controls (light/dark toggle, FilmPreview, CinemaLightbox, PhotoStrip, FilmWall, FilmsView, FilmEmbed, Form Prefill, MenuHelper, MotionPause, SmoothScroll, ReadingLine, DemoFormLock, AvailabilityList, PackageCalculator) and 5 override files for motion and accessibility. A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes, and a site-wide Skip to content link appears on keyboard focus.
+- **21 code files** (React + TypeScript) only where Framer has no native option: 15 components with editable controls (light/dark toggle, FilmPreview, CinemaLightbox, PhotoStrip, FilmWall, FilmsView, FilmEmbed, Form Prefill, MenuHelper, MotionPause, SmoothScroll, ReadingLine, DemoFormLock, AvailabilityList, PackageCalculator) and 6 override files for motion, accessibility and the story gallery. A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes, and a site-wide Skip to content link appears on keyboard focus.
 - **CMS content** is kept as JSON so it can be reviewed and re-imported.
 - **Demo media:** Demo photos are placeholders made for this template. Replace them with your own work before you publish. (Stories collection: Cover, Photo 2–4, Gallery; Moment Card: Still; Photo Strip: Panels; About and Journal images.)
 - **Social links:** the footer shows Instagram, Pinterest and TikTok as placeholder links. Each is a Social Link with a Link, a Label and a variant per network (Vimeo, YouTube, Facebook, LinkedIn, X, Threads, WhatsApp and Email are ready too).

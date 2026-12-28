@@ -12,7 +12,7 @@ Ask the user for anything you do not have (names, venue, date, photos, real quot
 Fill these fields:
 - **Title:** "Name & Name" (first names, ampersand). **Slug:** lowercase with hyphens, e.g. clara-oliver.
 - **Venue**, **Location** ("Town, Country"), **Date**, **Type** (Wedding, Elopement or Destination).
-- **Photos:** **Cover** = F1 (also the share image), **Photo 2–4** = F2–F4, all of the same couple and day, light daytime photos, landscape about 2400×1350. **Scope cover:** F1 again or a 2.39:1 crop of it. **Gallery:** F1–F4 only, in order.
+- **Photos:** **Cover** = F1 (also the share image), **Photo 2–4** = F2–F4, all of the same couple and day, light daytime photos, landscape about 2400×1350. **Scope cover:** F1 again or a 2.39:1 crop of it. **Gallery:** the other photos of the day, in the order you like (the demo uses F3, F2, F4). Never add the cover again: the story page shows it right above the gallery. Any number of photos, landscape or portrait: the first one is full width, the rest sit two in a row, and no photo is cropped.
 - **Focal point:** on every photo, set the focal point on the faces (click the image in the CMS item). Cards, rows, the Story Wall and the story header all crop around it, so faces stay whole at every width.
 - **Alt text on every photo:** what is in the picture, e.g. "Clara and Oliver laughing under the olive trees".
 - **Summary:** one line. **The day**, **What we loved**, **The edit:** one or two short paragraphs each, describing what the photos show. Fill all three: an empty one leaves a bare heading on the page.

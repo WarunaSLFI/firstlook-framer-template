@@ -71,7 +71,7 @@ Home uses tighter spacing (72–96px desktop, 40–64px phone between sections).
 Page header, Story Wall (desktop only: a curved, draggable, slowly drifting wall of single-face stills, paused under keyboard focus), then all stories as Story Rows on desktop and tablet and a grid on phone. Stories / Index switch (Index rows float a still beside the pointer).
 
 ### 3.3 Story (`/stories/:slug`, CMS)
-Reading Line, header (back link, couple names, venue line) with the cover photo right under it in a fixed 16:9 box (it loads with the page). Then the meta grid (venue, place, date, type), story text (The day, What we loved, The edit), gallery (F1–F4 plus two crops; a contact-sheet frame on desktop and tablet, plain photos on phone), couple quote, credits (Camera, Vendors; empty rows hide) and the next story. Optional film: with a Film URL in the CMS the cover gets a "Watch film" button (nothing loads before the click, YouTube no-cookie, Vimeo do-not-track), the Runtime shows and the Music credit appears. With no Film URL none of that is visible. Cards are labelled "Wedding story", or "Story and film" with a Film URL.
+Reading Line, header (back link, couple names, venue line) with the cover photo right under it in a fixed 16:9 box (it loads with the page). Then "The day" as one row (heading left, text right), the gallery, the rows "What we loved" and "The edit", couple quote, credits (Camera, Vendors; empty rows hide) and the next story. There is no facts grid: venue, place and date are in the line under the names. Gallery: plain photos with no frame or fill, 6 px corners, gap 24 / 16 / 12 px; on desktop and tablet the first photo is full width and the rest sit two in a row (a last photo alone in its row is full width too), on phone one column. Any number of photos, landscape or portrait, each in its own shape, never cropped, tops aligned. The label row says "Gallery" left and "Frames from the day" right. A click (or Enter / Space) on a photo opens the Story Lightbox with all photos of the story, cover first, on the photo that was chosen. The photos are native layers repeated over the CMS field Gallery; the small StoryGallery override on their grid does the full-width rule and the click. Spacing on this page: 72 / 56 / 48 px from the cover to "The day", then 112 / 88 / 72 px above each section and below the next story. Optional film: with a Film URL in the CMS the cover gets a "Watch film" button (nothing loads before the click, YouTube no-cookie, Vimeo do-not-track), the Runtime shows and the Music credit appears. With no Film URL none of that is visible. Cards are labelled "Wedding story", or "Story and film" with a Film URL.
 
 ### 3.4 Packages (`/packages`)
 1. Page header (Body Large intro that reads well with prices on or off).
@@ -119,7 +119,7 @@ List of posts (category · date · read time on one line). Post: Reading Line, h
 ## 4. CMS (2 collections)
 
 ### 4.1 Stories (6 demo stories)
-Title, Slug, Venue, Location, Date, Type (Wedding / Elopement / Destination), Runtime, Shot on, Featured, Cover (F1, also the share image), Photo 2–4 (F2–F4), Scope cover, Summary, The day, What we loved, The edit (rich text), Gallery (F1–F4 plus two close crops of F1 and F2), Couple quote, SEO description, Music, Camera, Vendors, Film URL. Runtime, Music and Film URL are only for the optional film link and stay empty in the demo.
+Title, Slug, Venue, Location, Date, Type (Wedding / Elopement / Destination), Runtime, Shot on, Featured, Cover (F1, also the share image), Photo 2–4 (F2–F4), Scope cover, Summary, The day, What we loved, The edit (rich text), Gallery (the other photos of the day, never the cover again; the demo uses F3, F2, F4), Couple quote, SEO description, Music, Camera, Vendors, Film URL. Runtime, Music and Film URL are only for the optional film link and stay empty in the demo.
 
 Every image has alt text and a focal point on the faces; code components crop around it.
 
@@ -197,7 +197,7 @@ HOLLIS & WREN in Italiana caps, +0.15em, with Italiana's swash ampersand. Live t
 
 **Code files (21):**
 - **15 code components with controls:** ThemeToggle, PhotoStrip, FilmWall, FilmPreview, CinemaLightbox (Story Lightbox), FilmsView, FilmEmbed, SmoothScroll, MenuHelper, MotionPause, ReadingLine, DemoFormLock, PackagePrefill (Form Prefill), AvailabilityList, PackageCalculator.
-- **5 override files:** Motion, ReducedMotion, AmbientLoops, Accordion, BackToTop.
+- **6 override files:** Motion, ReducedMotion, AmbientLoops, Accordion, BackToTop, StoryGallery.
 
 Code is used only where Framer has no native option. Every component:
 - respects reduced motion;
