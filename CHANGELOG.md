@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 · New photo in "Three things we never skip"
+
+- /about, step 1: a new photo of Ana and Tom, each holding a camera. New alt text.
+- Text and layout are unchanged.
+
 ## 2026-12-28 · Home portrait frame on phone
 
 - Home, "Meet Ana & Tom": on phone the photo frame is now 4:5 (full width, up to 560 px wide), the same shape as on desktop and tablet.
