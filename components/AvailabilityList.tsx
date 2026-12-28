@@ -13,9 +13,9 @@ export default function AvailabilityList(props) {
     const { rows, formLink, actionLabel, textColor, mutedColor, lineColor, style } = props
     const [hover, setHover] = React.useState(-1)
     const label: React.CSSProperties = {
-        fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif',
-        fontSize: 12,
-        fontWeight: 500,
+        fontFamily: 'var(--fl-text-font, "Lato", sans-serif)',
+        fontSize: 13,
+        fontWeight: 400,
         lineHeight: 1.4,
         letterSpacing: "0.15em",
         textTransform: "uppercase",
@@ -23,8 +23,8 @@ export default function AvailabilityList(props) {
         margin: 0,
     }
     const month: React.CSSProperties = {
-        fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif',
-        fontWeight: 450,
+        fontFamily: 'var(--fl-text-font, "Lato", sans-serif)',
+        fontWeight: 400,
         lineHeight: 1.65,
         color: textColor,
         margin: 0,

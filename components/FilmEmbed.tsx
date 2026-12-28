@@ -63,7 +63,7 @@ export default function FilmEmbed(props) {
         if (!onCanvas) return null
         return (
             <div style={wrap(sidePadding, topSpace, bottomSpace)}>
-                <div style={{ ...frame(maxSize), display: "flex", alignItems: "center", justifyContent: "center", border: `1px dashed ${lineColor}`, color: textColor, font: "500 12px/1.5 'Instrument Sans', sans-serif", letterSpacing: "0.15em", textTransform: "uppercase", textAlign: "center", padding: 24, boxSizing: "border-box", aspectRatio: "auto", minHeight: 96 }}>
+                <div style={{ ...frame(maxSize), display: "flex", alignItems: "center", justifyContent: "center", border: `1px dashed ${lineColor}`, color: textColor, font: "400 13px/1.5 var(--fl-text-font, 'Lato', sans-serif)", letterSpacing: "0.15em", textTransform: "uppercase", textAlign: "center", padding: 24, boxSizing: "border-box", aspectRatio: "auto", minHeight: 96 }}>
                     {url ? "Film URL not recognised. Paste a Vimeo or YouTube link." : "Film player: add a Film URL in the CMS (or a Poster to show a still)"}
                 </div>
             </div>
@@ -97,7 +97,7 @@ export default function FilmEmbed(props) {
                                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: poster.positionX ? `${poster.positionX} ${poster.positionY || "50%"}` : undefined }} />
                         )}
                         <span style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(14,14,13,0.05), rgba(14,14,13,0.45))" }} />
-                        <span className="fe-pill" style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", display: "inline-flex", alignItems: "center", gap: 12, padding: "14px 22px", minHeight: 44, boxSizing: "border-box", borderRadius: 4, background: fill, color: textColor, font: "500 12px/1 'Instrument Sans', sans-serif", letterSpacing: "0.15em", textTransform: "uppercase", whiteSpace: "nowrap", backdropFilter: "blur(8px)" }}>
+                        <span className="fe-pill" style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", display: "inline-flex", alignItems: "center", gap: 12, padding: "14px 22px", minHeight: 44, boxSizing: "border-box", borderRadius: 4, background: fill, color: textColor, font: "400 13px/1 var(--fl-text-font, 'Lato', sans-serif)", letterSpacing: "0.15em", textTransform: "uppercase", whiteSpace: "nowrap", backdropFilter: "blur(8px)" }}>
                             <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor" /></svg>
                             {button}
                         </span>
@@ -233,7 +233,7 @@ function ClipPlayer({ src, poster, title, textColor }) {
                         <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1h3.4v12H1zM7.6 1H11v12H7.6z" fill="currentColor" /></svg>
                     )}
                 </button>
-                <span aria-hidden="true" style={{ font: "500 12px/1 'Instrument Sans', sans-serif", letterSpacing: "0.06em", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", padding: "0 6px", opacity: 0.9 }}>
+                <span aria-hidden="true" style={{ font: "400 13px/1 var(--fl-text-font, 'Lato', sans-serif)", letterSpacing: "0.06em", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", padding: "0 6px", opacity: 0.9 }}>
                     {clock(t)} / {clock(dur)}
                 </span>
                 <div className="fe-track" style={{ position: "relative", flex: 1, height: 44, display: "flex", alignItems: "center" }}>

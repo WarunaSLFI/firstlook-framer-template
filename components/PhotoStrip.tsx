@@ -474,7 +474,7 @@ function useNear(ref: React.RefObject<HTMLElement>, margin = "200px") {
 function PanelClip({ panel, clip, slot, count, radius, placeholder, canPlay, phone }) {
     // Phones can use their own framing: a phone clip cut around the face, its first frame as the poster.
     const poster: Img = (phone && panel.phonePoster?.src ? panel.phonePoster : panel.photo1) || {}
-    const focus = (phone ? panel.phoneFocus ?? panel.focus1 : panel.focus1) ?? 50
+    const focus = (phone && panel.phoneFocus != null ? panel.phoneFocus : panel.focus1) ?? 50
     const [mounted, setMounted] = React.useState(false)
     const [playing, setPlaying] = React.useState(false)
     const vid = React.useRef<HTMLVideoElement>(null)

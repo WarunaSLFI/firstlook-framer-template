@@ -53,11 +53,11 @@ export default function PackageCalculator(props) {
         .filter(Boolean)
         .join("&")
 
-    const font = '"Instrument Sans", "Instrument Sans Placeholder", sans-serif'
+    const font = 'var(--fl-text-font, "Lato", sans-serif)'
     const serif = '"Instrument Serif", "Instrument Serif Placeholder", serif'
-    const label: React.CSSProperties = { fontFamily: font, fontSize: 12, fontWeight: 500, lineHeight: 1.4, letterSpacing: "0.15em", textTransform: "uppercase", color: mutedColor, margin: 0, padding: 0 }
-    const body: React.CSSProperties = { fontFamily: font, fontSize: 15, fontWeight: 450, lineHeight: 1.5, color: textColor, margin: 0 }
-    const small: React.CSSProperties = { ...body, fontSize: 14, color: mutedColor }
+    const label: React.CSSProperties = { fontFamily: font, fontSize: 13, fontWeight: 400, lineHeight: 1.4, letterSpacing: "0.15em", textTransform: "uppercase", color: mutedColor, margin: 0, padding: 0 }
+    const body: React.CSSProperties = { fontFamily: font, fontSize: 16, fontWeight: 400, lineHeight: 1.5, color: textColor, margin: 0 }
+    const small: React.CSSProperties = { ...body, fontSize: 15, color: mutedColor }
     const box = (on: boolean): React.CSSProperties => ({
         display: "flex",
         alignItems: "center",
@@ -124,9 +124,9 @@ export default function PackageCalculator(props) {
                                             {price ? <span style={small}>{price}</span> : null}
                                         </span>
                                         <span style={{ display: "flex", alignItems: "center", gap: 6 }} role="group" aria-labelledby={`ad-${uid}-${i}`}>
-                                            <button type="button" onClick={() => step(i, -1)} disabled={q === 0} aria-label={a.name.toLowerCase().includes("hour") ? "Remove one extra hour" : `Remove one hour of ${a.name}`} style={{ width: 44, height: 44, border: `1px solid ${lineColor}`, borderRadius: 4, background: "transparent", color: textColor, font: `450 18px/1 ${font}`, cursor: q === 0 ? "default" : "pointer", opacity: q === 0 ? 0.4 : 1 }}>−</button>
+                                            <button type="button" onClick={() => step(i, -1)} disabled={q === 0} aria-label={a.name.toLowerCase().includes("hour") ? "Remove one extra hour" : `Remove one hour of ${a.name}`} style={{ width: 44, height: 44, border: `1px solid ${lineColor}`, borderRadius: 4, background: "transparent", color: textColor, font: `400 18px/1 ${font}`, cursor: q === 0 ? "default" : "pointer", opacity: q === 0 ? 0.4 : 1 }}>−</button>
                                             <span aria-live="polite" style={{ ...body, minWidth: 22, textAlign: "center" }}>{q}</span>
-                                            <button type="button" onClick={() => step(i, 1)} disabled={q >= 6} aria-label={a.name.toLowerCase().includes("hour") ? "Add one extra hour" : `Add one hour of ${a.name}`} style={{ width: 44, height: 44, border: `1px solid ${lineColor}`, borderRadius: 4, background: "transparent", color: textColor, font: `450 18px/1 ${font}`, cursor: q >= 6 ? "default" : "pointer", opacity: q >= 6 ? 0.4 : 1 }}>+</button>
+                                            <button type="button" onClick={() => step(i, 1)} disabled={q >= 6} aria-label={a.name.toLowerCase().includes("hour") ? "Add one extra hour" : `Add one hour of ${a.name}`} style={{ width: 44, height: 44, border: `1px solid ${lineColor}`, borderRadius: 4, background: "transparent", color: textColor, font: `400 18px/1 ${font}`, cursor: q >= 6 ? "default" : "pointer", opacity: q >= 6 ? 0.4 : 1 }}>+</button>
                                         </span>
                                     </div>
                                 )
@@ -176,12 +176,12 @@ export default function PackageCalculator(props) {
                     )}
                 </div>
                 <Link href={`${formLink}#${hash}`}>
-                <a href={`${formLink}#${hash}`} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10, minHeight: 48, padding: "12px 22px", borderRadius: 4, background: buttonFill, color: buttonText, textDecoration: "none", fontFamily: font, fontSize: 15, fontWeight: 500, lineHeight: 1.7, boxSizing: "border-box" }}>
+                <a href={`${formLink}#${hash}`} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10, minHeight: 48, padding: "12px 22px", borderRadius: 4, background: buttonFill, color: buttonText, textDecoration: "none", fontFamily: font, fontSize: 16, fontWeight: 400, lineHeight: 1.7, boxSizing: "border-box" }}>
                     <span className="fl-u">{buttonLabel}</span>
-                    <span aria-hidden className="fl-arrow" style={{ fontSize: 13 }}>↗</span>
+                    <span aria-hidden className="fl-arrow" style={{ fontSize: 14 }}>↗</span>
                 </a>
                 </Link>
-                {note ? <p style={{ ...small, fontSize: 13 }}>{note}</p> : null}
+                {note ? <p style={{ ...small, fontSize: 14 }}>{note}</p> : null}
             </div>
         </div>
     )

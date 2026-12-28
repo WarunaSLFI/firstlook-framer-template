@@ -45,8 +45,8 @@ export default function ViewToggle({ filmsLabel, indexLabel, color, activeColor 
                 onClick={() => setView(value)}
                 style={{
                     background: "none", border: "none", padding: "6px 0", cursor: "pointer", position: "relative",
-                    color: active ? activeColor : color, fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif',
-                    fontSize: 12, fontWeight: 500, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1.4,
+                    color: active ? activeColor : color, fontFamily: 'var(--fl-text-font, "Lato", sans-serif)',
+                    fontSize: 13, fontWeight: 400, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1.4,
                     transition: `color 250ms ${EASE}`,
                 }}
             >

@@ -248,11 +248,11 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
     }, [open, story, photo, list])
 
     if (RenderTarget.current() === RenderTarget.canvas)
-        return <div style={{ width: "100%", height: "100%", border: `1px dashed ${lineColor}`, color: mutedColor, font: "12px Instrument Sans, sans-serif", display: "flex", alignItems: "center", justifyContent: "center", letterSpacing: "0.15em", textTransform: "uppercase" }}>Story lightbox</div>
+        return <div style={{ width: "100%", height: "100%", border: `1px dashed ${lineColor}`, color: mutedColor, font: "13px var(--fl-text-font, Lato, sans-serif)", display: "flex", alignItems: "center", justifyContent: "center", letterSpacing: "0.15em", textTransform: "uppercase" }}>Story lightbox</div>
     if (!open || typeof document === "undefined") return <div aria-hidden="true" style={{ width: 1, height: 1 }} />
 
     const cur = list[story]
-    const label: React.CSSProperties = { fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif', fontSize: 12, fontWeight: 500, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1.4 }
+    const label: React.CSSProperties = { fontFamily: 'var(--fl-text-font, "Lato", sans-serif)', fontSize: 13, fontWeight: 400, letterSpacing: "0.15em", textTransform: "uppercase", lineHeight: 1.4 }
     // Link to the full story page: the Story link set on the preview, or the link around the card.
     // Hidden when the visitor is already on that page (StoryAnchor below; Framer's Link marks such links).
     let storyHref: string | null = null

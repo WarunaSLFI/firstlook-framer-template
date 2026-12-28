@@ -155,7 +155,7 @@ export default function PackagePrefill(props) {
 
     if (isCanvas) {
         return (
-            <div style={{ ...style, width: "100%", font: "500 10px/1.3 sans-serif", color: "#9C968C", padding: 4, border: "1px dashed #9C968C", borderRadius: 4, boxSizing: "border-box" }}>
+            <div style={{ ...style, width: "100%", font: "400 10px/1.3 sans-serif", color: "#9C968C", padding: 4, border: "1px dashed #9C968C", borderRadius: 4, boxSizing: "border-box" }}>
                 Form prefill (shows a note only when a link filled the form)
             </div>
         )
@@ -174,9 +174,9 @@ export default function PackagePrefill(props) {
                         border: `1px solid ${lineColor}`,
                         borderRadius: 4,
                         color: textColor,
-                        fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif',
-                        fontSize: 14,
-                        fontWeight: 450,
+                        fontFamily: 'var(--fl-text-font, "Lato", sans-serif)',
+                        fontSize: 15,
+                        fontWeight: 400,
                         lineHeight: 1.5,
                         boxSizing: "border-box",
                     }}

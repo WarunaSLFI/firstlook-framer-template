@@ -156,7 +156,7 @@ export function maskedLines(Component: any): ComponentType<any> {
 // scales 1.00 to 1.04 over 800ms. The frame, title and buttons never move.
 // storyZoom also shows a cream "View story" label that follows the pointer (desktop only).
 // Off on touch screens; reduced motion and Pause motion keep the photo still (the label still shows).
-const CURSOR_LABEL_CSS = "position:absolute;left:0;top:0;z-index:5;pointer-events:none;padding:7px 12px;border-radius:4px;background:#F3EFE8;color:#24201C;font:500 12px/1.4 'Instrument Sans','Instrument Sans Placeholder',sans-serif;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity 250ms " + EASE_OUT
+const CURSOR_LABEL_CSS = "position:absolute;left:0;top:0;z-index:5;pointer-events:none;padding:7px 12px;border-radius:4px;background:#F3EFE8;color:#24201C;font:400 12px/1.4 var(--fl-text-font,'Lato','Lato Placeholder',sans-serif);letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity 250ms " + EASE_OUT
 
 function makeZoom(Component: any, label: string): ComponentType<any> {
     return (props: any) => {

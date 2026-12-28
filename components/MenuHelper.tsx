@@ -50,7 +50,7 @@ export default function MenuHelper({ closeLabel }) {
     }, [closeLabel])
 
     if (RenderTarget.current() === RenderTarget.canvas)
-        return <div ref={ref} style={{ font: "500 10px/1.3 sans-serif", color: "#9C968C", border: "1px dashed #9C968C", borderRadius: 4, padding: 2 }}>menu helper</div>
+        return <div ref={ref} style={{ font: "400 10px/1.3 sans-serif", color: "#9C968C", border: "1px dashed #9C968C", borderRadius: 4, padding: 2 }}>menu helper</div>
     return <div ref={ref} aria-hidden="true" style={{ width: 0, height: 0, overflow: "hidden" }} />
 }
 
