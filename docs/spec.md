@@ -142,7 +142,7 @@ Title, Slug, Category, Date, Read time, Cover, Excerpt, Body (rich text), SEO ti
 | On photos (same in both modes) | On Media, On Media Muted, On Media Faint, On Media Line, Media Scrim, Media Shade |
 | States | Error Fill, Error Line, Rec |
 
-Dark is the default; one toggle switches the whole site. A head script applies the saved theme before the first paint.
+Light is the default; one toggle switches the whole site. A head script applies the saved theme before the first paint.
 
 ### 5.2 Fonts and text styles (12)
 - **Instrument Serif** for headings, **Instrument Sans** for everything else, **Italiana** only for the wordmark. No mono font.
