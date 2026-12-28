@@ -30,7 +30,7 @@ The demo studio is **Hollis & Wren**, a fictional two-person team in Lisbon that
 | | |
 |---|---|
 | Look | Light first, warm, calm. One champagne accent. A dark look is one tap away. |
-| Type | Instrument Serif (headings), Lato (everything else), Italiana (wordmark only) |
+| Type | Instrument Serif (headings), Lato (everything else), Italiana (wordmark only). Code components read the text font from one CSS variable, `--fl-text-font` (fallback Lato). |
 | Corners | 4px on buttons, inputs and chips, 6px on cards. No pill shapes. |
 | Motion | Framer's built-in effects first (appear with stagger, page transition, scroll, hover, overlay, carousel), plus small code pieces for smooth scroll, image reveal and parallax, masked heading lines, a photo-only card zoom, a reading line on story and journal pages and the hero photo strip. All of it switches off for visitors who prefer reduced motion. |
 | Breakpoints | Desktop 1200+, tablet 810–1199, phone up to 809 |

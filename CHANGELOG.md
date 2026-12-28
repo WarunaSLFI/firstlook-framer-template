@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 · One font setting for the code components
+
+- The small text inside the code components (package calculator, availability list, Pause motion, lightbox labels, view switch, form notes, cursor label) reads the text font from one CSS variable, `--fl-text-font`, with Lato 400 and sans-serif as the fallback. The look is unchanged. To use another text font there, add one line in Site Settings → Custom code → head: `<style>:root{--fl-text-font:"Your Font",sans-serif}</style>`.
+- The code files in this repo are the same as in the Framer project again (Lato 400, 13px labels, 16px text).
+- Skills: /calm-check, /voice, /translate, /accessibility-check and /design-system name the real sizes (labels 13px, body 16px).
+
 ## 2026-12-28 · Footer bottom bar
 
 - Copyright reads "© 2026 Hollis & Wren" (the extra word "Stories" is gone). The year and the Studio Name component are unchanged.
