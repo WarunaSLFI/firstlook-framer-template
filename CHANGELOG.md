@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 · Light first, brighter main photos on phone
+
+- The site now opens in the light look on a first visit. The light/dark button works as before and a visitor's own choice is remembered. The device setting is not read.
+- Theme Toggle: "Default" is Light in the header on every size; the code default is Light too.
+- Home on phone: the label above the headline is "Wedding photography · Lisbon" on one line; the two buttons sit side by side at 390 px and wider (they wrap on narrower phones); the scroll line is hidden.
+- Home on phone: the dark layer now sits only behind the text at the bottom and fades out softly above it, so the upper part of the photo stays bright.
+- Button: two new variants with smaller side padding, "On Dark Solid Compact" and "On Dark Compact". Studio City: new variant "Label On Media Bright".
+- Desktop and tablet are unchanged.
+
 ## 2026-12-28 · Step photos on phone
 
 - /about, "Three things we never skip": on phone the three step photos are now 4:5 (full width, up to 560 px wide, in line with the text), so the whole photo shows on every phone. Desktop and tablet are unchanged.
