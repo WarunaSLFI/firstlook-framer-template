@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 · New photos for Inês & Daniel
+
+- The demo story Inês & Daniel has four new photos (cover, photos 2 to 4 and the gallery), with new alt text and focus points. They show on Home, Stories, the Story Wall, the story page and the thank-you page.
+- "The edit" on that story now matches the photos (the line about a white rose is gone).
+
 ## 2026-12-28 · Sticky intros stick again
 
 - Packages: the left intros ("Example availability.", "How it works.", "Working with your planner and videographer.", "Good to know.") were set to sticky but had no sticky top offset, so they scrolled away. They now have a sticky top of 120px on desktop and tablet: they stay beside their list, clear of the header, and stop at the end of their section. Phone is unchanged (no sticky).
