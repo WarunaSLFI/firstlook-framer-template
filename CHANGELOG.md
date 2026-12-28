@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 · New look for Inês & Daniel
+
+- The demo story Inês & Daniel has a new set of photos (cover, photos 2 to 4, the gallery, the journal cover and the Story Wall card), with new alt text and focus points.
+- "The edit" on that story now matches the photos (a plain pale wall, no carved stone).
+
 ## 2026-12-28 · Journal cover and Story Wall card
 
 - The journal post "Inês & Daniel: a rainy Sintra wedding" has a new tall cover photo with new alt text and focus point.
