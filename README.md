@@ -29,7 +29,7 @@ The demo studio is **Hollis & Wren**, a fictional two-person team in Lisbon that
 
 | | |
 |---|---|
-| Look | Dark, warm, filmic. One champagne accent. Real-looking wedding imagery with film grain. |
+| Look | Light first, warm, calm. One champagne accent. A dark look is one tap away. |
 | Type | Instrument Serif (headings), Instrument Sans (everything else) |
 | Corners | 4px on buttons, inputs and chips, 6px on cards. No pill shapes. |
 | Motion | Framer's built-in effects first (appear with stagger, page transition, scroll, hover, overlay, carousel), plus small code pieces for smooth scroll, image reveal and parallax, masked heading lines, a photo-only card zoom, a reading line on story and journal pages and the hero photo strip. All of it switches off for visitors who prefer reduced motion. |
@@ -55,7 +55,7 @@ Your studio name, email and city live in three tiny components: **Studio Name**,
 
 ## SEO and sharing
 
-- Every page has its own title and description. Film and Journal pages build theirs from the CMS (Title + SEO description) and use the Cover as the share image.
+- Every page has its own title and description. Story and Journal pages build theirs from the CMS (Title + SEO description) and use the Cover as the share image.
 - Default share image: `assets/og-default.jpg`. Favicon: an H&W monogram that reads on light and dark browser tabs.
 - Design System, Components, How to edit, thank-you and 404 pages are set to noindex and stay out of the sitemap.
 
