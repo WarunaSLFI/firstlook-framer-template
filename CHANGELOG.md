@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 · Phone hero: label, headline, two buttons
+
+- Home on phone: the lead text under the headline is hidden, so the hero shows only the label, the headline, the two buttons and the dots. Tablet and desktop keep the lead text.
+- Button variants "On Dark Solid Compact" and "On Dark Compact": no arrow, 16 px side padding. The two buttons sit side by side from 360 px wide.
+- Home on phone: the dark layer behind the text is shorter and lighter (0.60 at the label, 0.64 behind the headline and buttons, soft 110 px fade above).
+- Home on phone: the photo box starts 44 px higher, behind the header, so the faces sit a little higher and stay clear of the text on short phones.
+- Desktop and tablet are unchanged.
+
 ## 2026-12-28 · Light first, brighter main photos on phone
 
 - The site now opens in the light look on a first visit. The light/dark button works as before and a visitor's own choice is remembered. The device setting is not read.
