@@ -26,7 +26,7 @@ Every colour is a token with a light and a dark value. Never put raw hex on laye
 - One italic word per page, in the main heading, as its own text run in Instrument Serif italic. The wordmark's swash "&" is Italiana's own glyph, not an italic.
 
 ## Layout
-- About 240 / 176 / 136px between sections (desktop / tablet / phone).
+- 112 / 88 / 72px between sections (desktop / tablet / phone); Home uses 72–96 / 40–64.
 - Corners: 4px buttons, 6px cards, 0 for full-bleed images and the CTA band. No pill shapes.
 - Hover never moves or resizes a button or link: buttons show the 1px underline and nudge the arrow inside its fixed Arrow Slot; text links fade. Photos may zoom only inside a clipped frame.
 - One shadow only (0 24px 64px rgba(0,0,0,.45)) for overlays and menus. Cards are flat.

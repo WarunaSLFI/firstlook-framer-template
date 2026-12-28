@@ -152,7 +152,7 @@ Light is the default; one toggle switches the whole site. A head script applies 
 - One italic word per page, in the main heading.
 
 ### 5.3 Spacing
-About 240 / 176 / 136px between sections (desktop / tablet / phone) on most pages. Tighter rhythm, 112 / 88 / 72px with no double paddings, on the story page and the Packages page. Home uses 72–96 / 40–64. Phone cards have 24px side padding. Tap targets at least 44px.
+112 / 88 / 72px between sections (desktop / tablet / phone) and before the closing band on every page except Home, with no double paddings. Home uses 72–96 / 40–64. Phone cards have 24px side padding. Tap targets at least 44px.
 
 ### 5.4 Corners, borders, shadows
 4px buttons, inputs and controls; 6px cards; 0 for full-bleed images and the CTA band. No pill shapes. Cards are flat; one overlay shadow (`0 24px 64px rgba(0,0,0,.45)`) for overlays and menus only.

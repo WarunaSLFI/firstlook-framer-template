@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 · One spacing system
+
+- About, Stories, Enquire, the thank-you page, Journal, journal posts, Privacy, Terms and Licences now use the same section spacing as Packages and the story pages: 112 / 88 / 72 px (desktop / tablet / phone) between sections and before the closing band. The big empty gaps are gone.
+- Journal post on phone: the line with category, date and reading time wraps instead of running over the edge.
+- Licences: the "Last updated" date is the same on every screen size.
+- The Design System page, the spec and the skills calm-check, design-system and new-page name the new spacing.
+
 ## 2026-12-28 · Inês & Daniel photo update
 
 - The photos of the demo story Inês & Daniel are replaced by an updated set (cover, photos 2 to 4, the gallery, the journal cover and the Story Wall card). Alt text, focus points, texts and layout are unchanged.
