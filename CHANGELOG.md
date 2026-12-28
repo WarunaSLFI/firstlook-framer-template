@@ -2,7 +2,7 @@
 
 ## 2026-12-28 · New look for Inês & Daniel
 
-- The demo story Inês & Daniel has a new set of photos (cover, photos 2 to 4, the gallery, the journal cover and the Story Wall card), with new alt text and focus points.
+- The demo story Inês & Daniel has a new set of photos (cover, photos 2 to 4, the gallery, the journal cover and the Story Wall card), with new alt text and focus points. The journal cover is the wide photo 3, so nothing is cut on the Journal list or the post page.
 - "The edit" on that story now matches the photos (a plain pale wall, no carved stone).
 
 ## 2026-12-28 · Journal cover and Story Wall card
