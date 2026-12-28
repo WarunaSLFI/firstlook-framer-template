@@ -15,7 +15,7 @@ Check, then reply with a short list, one line each: OK, Fix (page, layer, what t
 - **Contrast (light and dark):** Text and Muted on Background and Surface at least 4.5:1; On Band and On Band Muted on Band at least 4.5:1; Control Border and focus rings at least 3:1; text on photos sits on the hero shade. If the user changed colour tokens, measure the new values on the Design System page.
 - **Motion:** with "reduce motion" on in the system, the site is still (first hero photos, no zooms, no drift, no smooth scroll). **Pause motion** in the header (phone: menu) freezes loops and is announced with aria-pressed.
 - **Keyboard:** phone menu opens and closes with Enter and Esc and returns focus to the menu button; the story lightbox traps focus, closes with Esc, and arrows move between photos; FAQ items open with Enter and Space; the Story Wall stops drifting while focused; the calculator and the forms work without a mouse.
-- **Text size:** body text 15px or larger, small labels 12px; at 200% zoom nothing overlaps or scrolls sideways.
+- **Text size:** body text 16px or larger, small labels 13px; at 200% zoom nothing overlaps or scrolls sideways.
 - **Language:** site locale matches the text (en-GB in the demo).
 
 Finish with the three most important fixes first. Suggest a free automatic check (for example Lighthouse accessibility in Chrome) on the published site after fixing.

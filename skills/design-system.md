@@ -20,8 +20,9 @@ Every colour is a token with a light and a dark value. Never put raw hex on laye
 
 ## Type
 - Instrument Serif for headings, Lato for everything else. Italiana is the one extra font, only for the wordmark: HOLLIS & WREN, all caps, +0.15em, live text so buyers can type their own studio name. The footer adds WEDDING PHOTOGRAPHY in the Label style.
-- Styles: Display, Heading 1 (84), Heading 2 (52), Heading 3 (30), Heading 4 (24, press names and card quotes), Body Large, Body, Small, Label (12px uppercase, +0.15em), Button (15px, 500, every button label), Wordmark, Header Wordmark (phone) (22px, 15px below 341px).
+- Styles: Display, Heading 1 (84), Heading 2 (52), Heading 3 (30), Heading 4 (24, press names and card quotes), Body Large, Body, Small, Label (13px uppercase, +0.15em), Button (15px, 500, every button label), Wordmark, Header Wordmark (phone) (22px, 15px below 341px).
 - Lato body text and labels use weight 400, for clear small text in both themes. Form fields and checkboxes use the Control Border colour (3:1 or more in both themes). Every small uppercase label, including the code components, is 12px / 500 / +0.15em / 1.4 line height. Serif sizes stay on the scale 144 (Display) / 84 / 52 / 30 / 24; use the presets, never a loose size.
+- Small text inside the code components (calculator, availability list, Pause motion, lightbox labels, view switch) follows the text font too: it reads the CSS variable --fl-text-font and falls back to Lato. A studio with another text font adds one line in Site Settings, Custom code, head: <style>:root{--fl-text-font:"Your Font",sans-serif}</style>.
 - One italic word per page, in the main heading, as its own text run in Instrument Serif italic. The wordmark's swash "&" is Italiana's own glyph, not an italic.
 
 ## Layout

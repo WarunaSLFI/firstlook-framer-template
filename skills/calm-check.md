@@ -10,7 +10,7 @@ Check the page (or the whole site) and reply with a short list: OK or Fix, with 
 - **Fonts:** Instrument Serif (headings) and Lato (the rest). The only third font is Italiana, and only for the HOLLIS & WREN wordmark (Header, Footer, Design System). Flag Italiana anywhere else. No mono font.
 - **Styles:** text uses the text styles, colours use the tokens. Text and lines on photos use the fixed On Media tokens (same in light and dark).
 - **Allowed literal colours:** the wordmark's foil gradient (built from the Foil tokens), transparent fills, and the dark gradient shades that sit over images. Everything else is a token.
-- **Labels:** 12px uppercase, +0.15em tracking, and only a few. No section numbers or "(01)" tags. The nav has no numbers.
+- **Labels:** 13px uppercase, +0.15em tracking, and only a few. No section numbers or "(01)" tags. The nav has no numbers.
 - **Italic:** one italic word per page, only in the main heading. The wordmark's swash "&" is Italiana's own glyph, not italic, so do not flag it.
 - **Wordmark:** live text in all caps, Italiana, about +0.15em tracking, champagne foil in dark mode and warm ink in light mode. The footer has the WEDDING PHOTOGRAPHY line under it (Label style). Never an image.
 - **Headings:** H1 84 / H2 52 / H3 30 / H4 24 on desktop (Display 144 only for the big hero words), always through the text styles. Flag any other serif size.

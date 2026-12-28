@@ -11,7 +11,7 @@ Calm, warm, plain British English. Short sentences. Say what the couple gets, no
 - **Punctuation:** curly apostrophes and quotes (’ “ ”), en dash for ranges in text (4–5 min); form options use "to" so ranges never overlap ("€2,500 to €3,999"), "·" between short items. No exclamation marks. No em dash chains.
 - **Dates and numbers:** long UK dates ("14 May 2027"), 24-hour times, € before the number with a comma for thousands (€3,600), "60-second teaser", "30-minute call".
 - **Headings:** short, sentence case, ending with a full stop ("A little extra."). At most one italic word per heading; in this template only the page's main heading uses one (Instrument Serif italic, its own text run). No questions as section headings, no "(01)" numbers.
-- **Buttons and labels:** a verb and an object, 1–5 words: "Ask about your date", "View the story", "Enquire with this". Small labels are 12px caps through the Label style.
+- **Buttons and labels:** a verb and an object, 1–5 words: "Ask about your date", "View the story", "Enquire with this". Small labels are 13px caps through the Label style.
 - **Watch and play:** never "Watch", "Play" or a runtime unless that story has a Film URL. Story rows say "View gallery".
 - **Honest demo labels:** keep "Fictional demo", "Fictional testimonials", "Fictional press examples", "Example availability" and the Demo Form Lock note until the content is real. Never invent client quotes, awards, press or numbers; leave a gap and ask.
 - **Words to avoid:** stunning, breathtaking, magical, unforgettable, dream, passionate, capture (as in "we capture memories"), elevate, seamless, unique, journey, curated. Prefer what you can see: light, stone, hands, laughter, vows.
