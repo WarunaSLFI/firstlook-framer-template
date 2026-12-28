@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 · Journal cover and Story Wall card
+
+- The journal post "Inês & Daniel: a rainy Sintra wedding" has a new tall cover photo with new alt text and focus point.
+- The Story Wall card of Inês & Daniel uses the same tall photo, so both heads fit the narrow card.
+
 ## 2026-12-28 · New photos for Inês & Daniel
 
 - The demo story Inês & Daniel has four new photos (cover, photos 2 to 4 and the gallery), with new alt text and focus points. They show on Home, Stories, the Story Wall, the story page and the thank-you page.
