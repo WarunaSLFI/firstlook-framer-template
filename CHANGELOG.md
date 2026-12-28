@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 · Sticky intros stick again
+
+- Packages: the left intros ("Example availability.", "How it works.", "Working with your planner and videographer.", "Good to know.") were set to sticky but had no sticky top offset, so they scrolled away. They now have a sticky top of 120px on desktop and tablet: they stay beside their list, clear of the header, and stop at the end of their section. Phone is unchanged (no sticky).
+- Enquire: the sticky intro on desktop had the same missing offset and got the same fix.
+
 ## 2026-12-28 · Packages page: less empty space
 
 - The sections of the Packages page use the same rhythm as the story page: 112 / 88 / 72px above each section (desktop / tablet / phone) instead of 240 / 176 / 136, and 112 / 88 / 72px before the closing band. "Your estimate" sits 72 / 56 / 48px under Add-ons because it continues that section.
