@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 · Tablet fixes
+
+- Package cards on tablet (Home and Packages): the button text has real side padding. New variants: Package Cards "Three columns (tablet)", Package Card "Tablet" and "Highlight Tablet".
+- Kind words on tablet: the place never breaks inside a word, and the three name rows start at the same height (new Testimonial Card variant "Tablet").
+- Home: the label above "Three ways to keep the day." is "Packages".
+- Stories on tablet: the filter row sits on two lines, so nothing touches or runs over the edge.
+- Design System: the Story Wall label row stacks on tablet, the wordmark note wraps, and the sample package card shows whole.
+
 ## 2026-12-29 · Two titles
 
 - 404 page: the word "frame." in the title is italic on every screen size.
