@@ -55,7 +55,7 @@ export default function FilmEmbed(props) {
             return (
                 <div style={wrap(sidePadding, topSpace, bottomSpace)}>
                     <div style={{ ...frame(maxSize), position: "relative", overflow: "hidden", borderRadius: 4, background: "#0E0E0D" }}>
-                        <img src={poster.src} srcSet={poster.srcSet} sizes={`min(100vw, ${maxSize}px)`} alt={poster.alt || ""} decoding="async" fetchPriority="high"
+                        <img data-fl-story-cover="" src={poster.src} srcSet={poster.srcSet} sizes={`min(100vw, ${maxSize}px)`} alt={poster.alt || ""} decoding="async" fetchPriority="high"
                             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: poster.positionX ? `${poster.positionX} ${poster.positionY || "50%"}` : undefined }} />
                     </div>
                 </div>

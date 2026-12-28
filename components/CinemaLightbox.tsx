@@ -76,8 +76,10 @@ export default function CinemaLightbox({ backdrop, textColor, mutedColor, lineCo
             if (!stories.length) return
             opener.current = (e.detail?.opener as HTMLElement) || null
             setList(stories)
-            setStory(Math.max(0, Math.min(stories.length - 1, e.detail?.index || 0)))
-            setPhoto(0)
+            const at = Math.max(0, Math.min(stories.length - 1, e.detail?.index || 0))
+            setStory(at)
+            // "photo" (optional) opens on that photo of the story, e.g. the one clicked in a Story Gallery.
+            setPhoto(Math.max(0, Math.min((stories[at].photos.length || 1) - 1, e.detail?.photo || 0)))
             setPrevKey(null)
         }
         window.addEventListener("fl-cinema", onOpen)
