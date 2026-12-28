@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 · One arrow, one gallery line, Lato in the docs
+
+- Home "Good to know": the link "More questions on Packages" had two arrows (one typed, one icon). Only the icon is left. All other links were checked: no other double arrow.
+- Package cards: the delivery row now reads "All photos within 6 weeks" on all three cards and on the Design System sample, so "Online gallery" is said once per card. Meaning and prices are unchanged.
+- Compare table on Packages: layer names now match the visible row labels.
+- Docs and guide pages name the real text font: Lato (headings stay Instrument Serif, the wordmark stays Italiana). README, spec, the Design System page, How to edit, Licences and the /design-system and /calm-check skills are updated, with the real sizes.
+
 ## 2026-12-28 · Photo words, first story after the last, link fix
 
 - Journal post "Inês & Daniel: a rainy Sintra wedding": the story link now goes to /stories/ines-daniel. Every other link in pages, components, the menu, the footer and the CMS was checked: no other old or dead address.

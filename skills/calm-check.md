@@ -7,7 +7,7 @@ trigger: on-demand
 # Calm check
 Check the page (or the whole site) and reply with a short list: OK or Fix, with the layer name. Change things only when the user asks.
 
-- **Fonts:** Instrument Serif (headings) and Instrument Sans (the rest). The only third font is Italiana, and only for the HOLLIS & WREN wordmark (Header, Footer, Design System). Flag Italiana anywhere else. No mono font.
+- **Fonts:** Instrument Serif (headings) and Lato (the rest). The only third font is Italiana, and only for the HOLLIS & WREN wordmark (Header, Footer, Design System). Flag Italiana anywhere else. No mono font.
 - **Styles:** text uses the text styles, colours use the tokens. Text and lines on photos use the fixed On Media tokens (same in light and dark).
 - **Allowed literal colours:** the wordmark's foil gradient (built from the Foil tokens), transparent fills, and the dark gradient shades that sit over images. Everything else is a token.
 - **Labels:** 12px uppercase, +0.15em tracking, and only a few. No section numbers or "(01)" tags. The nav has no numbers.
