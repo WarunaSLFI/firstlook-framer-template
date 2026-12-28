@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-28 · Photo words, first story after the last, link fix
+
+- Journal post "Inês & Daniel: a rainy Sintra wedding": the story link now goes to /stories/ines-daniel. Every other link in pages, components, the menu, the footer and the CMS was checked: no other old or dead address.
+- Story page: the last story now shows the first story under "Next story", so the page never just stops. It is a native one-item list that only shows when there is no next story.
+- Package Calculator defaults use the photo add-ons of the Packages page: Extra hours €300 / hour, Second photographer €700, Fine-art album €500, Sunset portraits €350 (where the venue allows), 35mm film €600, Rehearsal dinner €900. Totals and deposit are unchanged.
+- Labels: the story wall reads "Wedding photos" to screen readers, and the view switch default is "Stories" (control "Stories label"). File and prop names are unchanged, so nothing breaks.
+- Layer names: "Reel Card" is now "Moment Card", "Film Card" is now "Story Card", and the add-on layers on Packages carry their visible names.
+- Story Card label is the same on every size: "Wedding story", or "Story and film" when a story has a Film URL.
+- How to edit: "one colour grade across all photos".
+
 ## 2026-12-28 · New 404 page, slider end, Design System photo
 
 - 404 page: the "3 · 2 · 1" countdown is gone. New page: label "404", headline "This page is out of frame.", one short line, two buttons ("Back to home", "See the stories") and one photo (next to the text on desktop and tablet, below it on phone; shown in its own shape with alt text). Page title and noindex are unchanged.
