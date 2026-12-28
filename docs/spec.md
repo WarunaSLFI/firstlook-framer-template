@@ -110,7 +110,7 @@ List of posts (category · date · read time on one line). Post: Reading Line, h
 
 ### 3.9 Legal, 404 and guide pages
 - **Privacy, Terms, Licences:** sample texts. Licences lists the photos and the fonts, with the photo reuse terms.
-- **404:** "This page is missing." with a decorative countdown (plain aria-hidden text, not a heading).
+- **404:** small label "404", headline "This page is out of frame.", one line "The link may be old, or the page has moved." and two buttons: "Back to home" (Primary, to /) and "See the stories" (Secondary, to /stories). One photo sits next to the text on desktop and tablet and below it on phone, in its own shape with alt text, so nothing is cut. No countdown.
 - **How to edit:** Start here (all 16 skills with a ready prompt), a 10-minute quick start (01 Brand & name, 02 One story, 03 Enquiry form, 04 Prices & estimate, 05 Film URL (optional), 06 Newsletter & contact links, 07 Remove the demo content) and seven extras (08 Fonts, 09 Story Wall, 10 Journal, 11 About & photos, 12 Hero & moments, 13 SEO & social links, 14 Domain & publish).
 - **Design System** and **Components:** see section 9.
 
