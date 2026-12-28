@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 · Two titles
+
+- 404 page: the word "frame." in the title is italic on every screen size.
+- Journal: in the title, "things." is the italic word now ("quiet" is upright), so the second line starts with an upright letter.
+- Heading 1 style: the Italic mark on a word now shows Instrument Serif italic. The design-system skill says so.
+
 ## 2026-12-29 · Last holes
 
 - About: the camera photo beside the kit list ends with the list on desktop and tablet, and both lenses are whole. On tablet the three "never skip" photos are 4:5, so the whole open album shows.
