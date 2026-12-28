@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 · New 404 page, slider end, Design System photo
+
+- 404 page: the "3 · 2 · 1" countdown is gone. New page: label "404", headline "This page is out of frame.", one short line, two buttons ("Back to home", "See the stories") and one photo (next to the text on desktop and tablet, below it on phone; shown in its own shape with alt text). Page title and noindex are unchanged.
+- Home "Little moments": the last card now sits in a "Last Slot" frame and the "End Space" layer is removed, so the scroll ends exactly on the last card and the right arrow shows its end state without an extra tap. The look and the photos are unchanged.
+- Design System page: the Moment Card sample shows the current "Petal toss" photo.
+
 ## 2026-12-28 · Story page: new order, open gallery, less empty space
 
 - Story page order: names, line and cover as before, then "The day" as one row, the gallery, "What we loved" and "The edit", the couple quote, credits and the next story.
