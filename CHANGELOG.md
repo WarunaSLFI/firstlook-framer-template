@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 · Footer bottom bar
+
+- Copyright reads "© 2026 Hollis & Wren" (the extra word "Stories" is gone). The year and the Studio Name component are unchanged.
+- Desktop and tablet: one clean row with the copyright left, the legal links in the middle and "Back to top" right. "Fictional studio · Placeholder social links" sits on its own line below, left.
+- Phone: the legal links wrap with even gaps and without dots, so nothing runs over the edge from 320 to 430 wide. The copyright, the links, "Back to top" and the note stack in that order.
+- The legal links and "Back to top" are 32px high for easier taps.
+
 ## 2026-12-28 · One arrow, one gallery line, Lato in the docs
 
 - Home "Good to know": the link "More questions on Packages" had two arrows (one typed, one icon). Only the icon is left. All other links were checked: no other double arrow.
