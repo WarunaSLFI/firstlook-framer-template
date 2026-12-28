@@ -191,15 +191,15 @@ PackageCalculator.displayName = "Package Calculator"
 PackageCalculator.defaultProps = {
     packages: [
         { name: "Highlights", price: 2400, includes: "" },
-        { name: "Feature", price: 3600, includes: "Second filmmaker, Ceremony and speech films, Drone" },
-        { name: "Weekend", price: 5200, includes: "Second filmmaker, Ceremony and speech films, Drone" },
+        { name: "Feature", price: 3600, includes: "Second photographer, Fine-art album, Sunset portraits" },
+        { name: "Weekend", price: 5200, includes: "Second photographer, Fine-art album, Sunset portraits" },
     ],
     addons: [
         { name: "Extra hours", price: 300, perHour: true },
-        { name: "Second filmmaker", price: 700, perHour: false },
-        { name: "Ceremony and speech films", price: 500, perHour: false },
-        { name: "Drone", price: 350, perHour: false, condition: "where the venue allows" },
-        { name: "Super 8 film", price: 600, perHour: false },
+        { name: "Second photographer", price: 700, perHour: false },
+        { name: "Fine-art album", price: 500, perHour: false },
+        { name: "Sunset portraits", price: 350, perHour: false, condition: "where the venue allows" },
+        { name: "35mm film", price: 600, perHour: false },
         { name: "Rehearsal dinner", price: 900, perHour: false },
     ],
     depositPercent: 30,
@@ -227,7 +227,7 @@ addPropertyControls(PackageCalculator, {
             controls: {
                 name: { type: ControlType.String, title: "Name", defaultValue: "Feature", description: "Same as the Package option in the form." },
                 price: { type: ControlType.Number, title: "From €", defaultValue: 3600, min: 0, step: 50, displayStepper: true },
-                includes: { type: ControlType.String, title: "Includes", defaultValue: "", placeholder: "Drone, Second filmmaker", description: "Add-on names already in this package, comma separated." },
+                includes: { type: ControlType.String, title: "Includes", defaultValue: "", placeholder: "Sunset portraits, Second photographer", description: "Add-on names already in this package, comma separated." },
             },
         },
     },
@@ -238,7 +238,7 @@ addPropertyControls(PackageCalculator, {
         control: {
             type: ControlType.Object,
             controls: {
-                name: { type: ControlType.String, title: "Name", defaultValue: "Drone" },
+                name: { type: ControlType.String, title: "Name", defaultValue: "Second photographer" },
                 price: { type: ControlType.Number, title: "Price €", defaultValue: 350, min: 0, step: 50, displayStepper: true },
                 perHour: { type: ControlType.Boolean, title: "Per hour", defaultValue: false },
                 condition: { type: ControlType.String, title: "Condition", defaultValue: "", placeholder: "where the venue allows", description: "Optional. Shown after the price or after \"Included in …\"." },

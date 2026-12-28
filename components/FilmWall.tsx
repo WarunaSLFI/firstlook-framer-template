@@ -182,7 +182,7 @@ export default function FilmWall(props: Props) {
         <div
             role="region"
             aria-roledescription="carousel"
-            aria-label="Film stills. Drag or use the arrow keys to look around."
+            aria-label="Wedding photos. Drag or use the arrow keys to look around."
             tabIndex={0}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}

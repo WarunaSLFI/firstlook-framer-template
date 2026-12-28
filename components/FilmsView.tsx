@@ -62,9 +62,9 @@ export default function ViewToggle({ filmsLabel, indexLabel, color, activeColor 
         </div>
     )
 }
-ViewToggle.defaultProps = { filmsLabel: "Films", indexLabel: "Index", color: "rgba(242,238,231,0.5)", activeColor: "#F2EEE7" }
+ViewToggle.defaultProps = { filmsLabel: "Stories", indexLabel: "Index", color: "rgba(242,238,231,0.5)", activeColor: "#F2EEE7" }
 addPropertyControls(ViewToggle, {
-    filmsLabel: { type: ControlType.String, title: "Films label", defaultValue: "Films" },
+    filmsLabel: { type: ControlType.String, title: "Stories label", defaultValue: "Stories" },
     indexLabel: { type: ControlType.String, title: "Index label", defaultValue: "Index" },
     color: { type: ControlType.Color, title: "Color", defaultValue: "rgba(242,238,231,0.5)" },
     activeColor: { type: ControlType.Color, title: "Active", defaultValue: "#F2EEE7" },
