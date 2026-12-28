@@ -81,7 +81,7 @@ Reading Line, header (back link, couple names, venue line) with the cover photo 
 5. **How it works:** six steps from enquiry to delivery.
 6. **Working with your photographer.**
 7. **Add-ons:** Second photographer €700, Fine-art album €500, Sunset portraits €350, 35mm film €600, Rehearsal dinner €900, Extra hours €300 / hour.
-8. **Your estimate:** Package Calculator (see 6.1), set closer to Add-ons (120 / 96 / 72px) because it continues that section.
+8. **Your estimate:** Package Calculator (see 6.1), set closer to Add-ons (72 / 56 / 48px) because it continues that section.
 9. **Travel note:** Portugal included, flat fee across Europe, flights and two nights at cost outside Europe.
 10. **FAQ:** six questions (payments and the 30% deposit, custom packages, travel, VAT, moving the date, music). None repeat Home's.
 
@@ -152,7 +152,7 @@ Light is the default; one toggle switches the whole site. A head script applies 
 - One italic word per page, in the main heading.
 
 ### 5.3 Spacing
-About 240 / 176 / 136px between sections (desktop / tablet / phone) on every page except Home (72–96 / 40–64). Phone cards have 24px side padding. Tap targets at least 44px.
+About 240 / 176 / 136px between sections (desktop / tablet / phone) on most pages. Tighter rhythm, 112 / 88 / 72px with no double paddings, on the story page and the Packages page. Home uses 72–96 / 40–64. Phone cards have 24px side padding. Tap targets at least 44px.
 
 ### 5.4 Corners, borders, shadows
 4px buttons, inputs and controls; 6px cards; 0 for full-bleed images and the CTA band. No pill shapes. Cards are flat; one overlay shadow (`0 24px 64px rgba(0,0,0,.45)`) for overlays and menus only.

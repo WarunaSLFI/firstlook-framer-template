@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 · Packages page: less empty space
+
+- The sections of the Packages page use the same rhythm as the story page: 112 / 88 / 72px above each section (desktop / tablet / phone) instead of 240 / 176 / 136, and 112 / 88 / 72px before the closing band. "Your estimate" sits 72 / 56 / 48px under Add-ons because it continues that section.
+- The top of the page, the package cards and every gap inside cards, table, calculator and lists are unchanged. No text, colour, size or order changed. The page is about 1,070px shorter on desktop.
+
 ## 2026-12-28 · One font setting for the code components
 
 - The small text inside the code components (package calculator, availability list, Pause motion, lightbox labels, view switch, form notes, cursor label) reads the text font from one CSS variable, `--fl-text-font`, with Lato 400 and sans-serif as the fallback. The look is unchanged. To use another text font there, add one line in Site Settings → Custom code → head: `<style>:root{--fl-text-font:"Your Font",sans-serif}</style>`.
