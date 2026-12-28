@@ -57,7 +57,7 @@ function applyTheme(theme: Theme): boolean {
 }
 
 function systemTheme(): Theme {
-    if (typeof window === "undefined" || !window.matchMedia) return "dark"
+    if (typeof window === "undefined" || !window.matchMedia) return "light"
     return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"
 }
 
@@ -76,7 +76,7 @@ interface Props {
  */
 export default function ThemeToggle(props: Props) {
     const { iconColor, borderColor, hoverColor, size, defaultTheme, style } = props
-    const [theme, setTheme] = useState<Theme>("dark")
+    const [theme, setTheme] = useState<Theme>(defaultTheme === "dark" ? "dark" : "light")
     const [hover, setHover] = useState(false)
     const onCanvas = RenderTarget.current() !== RenderTarget.preview
 
@@ -92,7 +92,7 @@ export default function ThemeToggle(props: Props) {
         // Page styles not there yet: try again for a few seconds, keeping the visitor's latest choice.
         let tries = 0
         const timer = window.setInterval(() => {
-            const now = document.documentElement.getAttribute("data-firstlook-theme") === "light" ? "light" : "dark"
+            const now = document.documentElement.getAttribute("data-firstlook-theme") === "dark" ? "dark" : "light"
             if (applyTheme(now) || ++tries > 20) window.clearInterval(timer)
         }, 250)
         return () => window.clearInterval(timer)
@@ -154,13 +154,13 @@ ThemeToggle.defaultProps = {
     borderColor: "rgba(243, 238, 230, 0.32)",
     hoverColor: "rgb(243, 238, 230)",
     size: 16,
-    defaultTheme: "dark",
+    defaultTheme: "light",
 }
 
 addPropertyControls(ThemeToggle, {
     iconColor: { type: ControlType.Color, title: "Icon", defaultValue: "rgb(243, 238, 230)" },
     borderColor: { type: ControlType.Color, title: "Border", defaultValue: "rgba(243, 238, 230, 0.32)" },
     hoverColor: { type: ControlType.Color, title: "Hover", defaultValue: "rgb(243, 238, 230)" },
-    defaultTheme: { type: ControlType.Enum, title: "Default", options: ["dark", "light", "system"], optionTitles: ["Dark", "Light", "Device"], defaultValue: "dark" },
+    defaultTheme: { type: ControlType.Enum, title: "Default", options: ["dark", "light", "system"], optionTitles: ["Dark", "Light", "Device"], defaultValue: "light" },
     size: { type: ControlType.Number, title: "Icon Size", defaultValue: 16, min: 10, max: 32, step: 1 },
 })
