@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 · Step photos on phone
+
+- /about, "Three things we never skip": on phone the three step photos are now 4:5 (full width, up to 560 px wide, in line with the text), so the whole photo shows on every phone. Desktop and tablet are unchanged.
+
 ## 2026-12-28 · New photo in "Three things we never skip"
 
 - /about, step 1: a new photo of Ana and Tom, each holding a camera. New alt text.
