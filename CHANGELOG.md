@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 · Sofia & Rui photo update
+
+- The photos of the demo story Sofia & Rui are replaced by a new set (cover, photos 2 to 4, the gallery, the Story Wall cards and the sample story card on the Components page), with new alt text and focus points.
+- Three lines of that story ("The day", "What we loved", "The edit") describe the new photos. Layout and all other texts are unchanged.
+
 ## 2026-12-29 · Maya & Jonah photo update
 
 - The photos of the demo story Maya & Jonah are replaced by a new set (cover, photos 2 to 4, the gallery and the Story Wall cards), with new alt text and focus points.
