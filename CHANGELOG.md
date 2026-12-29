@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 · Story photos slide
+
+- Photos of one story now slide instead of wiping or fading: the next photo comes in from the right while the old one leaves to the left, side by side (Previous goes the other way; last to first keeps going forward). Calm, 0.85 to 0.9s, soft ease in and out, no bounce.
+- Story Lightbox (CinemaLightbox): slide inside a story, new "Slide" control (0.85s). Fast clicks carry on smoothly from where the photos are; the counter always shows the photo coming in. Moving on to another story is still the soft crossfade.
+- Story Rows with Story motion Auto or Scroll (FilmPreview): the feathered wipe is replaced by the same slide (0.9s; scrolling back slides the other way).
+- A photo only slides in once it is loaded and decoded. Reduced motion: Story Rows stay on photo 1, the lightbox changes photos with a short soft fade. Pause motion, autoplay timing, keys, labels and photo crops are unchanged.
+- Design System page: the Pause motion line says "story photo slide".
+
 ## 2026-12-29 · Story Wall cards
 
 - Story Wall (Stories and Design System): the Clara & Oliver card has a new tall photo, so the couple sits at the same height as the others.

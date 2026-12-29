@@ -216,6 +216,7 @@ Hover never moves or resizes a box:
 - Section headings rise 14px line by line (0.7s, 80ms per line, once), not the hero H1. The hero H1 waits for its font (1.2s at most) so nothing shifts.
 - Images: clip-path reveal settling from 1.07 to 1. Story and journal cards: photo-only zoom 1.00 → 1.04 (0.8s) inside the frame, a cream "View story" label on desktop and a "View story →" link on touch.
 - Pages crossfade in 0.4s. Smooth scroll (off for reduced motion, paused in overlays).
+- Photos of one story slide: the next photo comes in from the right while the old one leaves to the left, side by side, with a soft ease in and out and no bounce (Previous goes the other way; last to first keeps going forward). Story Rows with Story motion Auto: 0.9s, about every 4s. Story Lightbox: 0.85s (control "Slide"); moving on to another story is a 1.2s crossfade (control "Fade"). A photo only slides in once it is loaded and decoded. Reduced motion: Story Rows stay on photo 1, the lightbox uses a short fade (0.25s); Pause motion: photos change at once.
 - Always moving, gently: hero strip crossfade (fade 1.2s, hold 5s, stagger 1.3s, zoom 1.00 → 1.06), social strip zoom, Story Wall drift. No tickers or counters.
 - Reduced motion: everything still (first hero photos only). **Pause motion** (header, phone menu) freezes the same loops for the visit.
 - Transform and opacity only; never fade media from opacity 0.

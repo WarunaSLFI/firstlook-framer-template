@@ -15,12 +15,14 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  *   the cards by itself. "Opens" = Its own photos: it opens the photos set on this layer. A story
  *   that is on a button and on a card is counted once in the lightbox, at the card's place.
  * - "Story motion" (Hover mode): Auto = photos 1 → 4 step by themselves while in view (hold ~3 s,
- *   soft wipe) and the frame opens softly the first time it scrolls in; Still = photo 1 only;
- *   Scroll = desktop/tablet pin the row (the layer named in "Track layer",
- *   usually the list item) for a short scroll and step 1 → 2 → 3 → 4 with a soft crossfade and a
- *   1.00 → 1.04 zoom. Phones never pin: a slow automatic crossfade while on screen. Photo 1 is the
- *   card's own image underneath; photos 2-4 load after the page. Reduced motion, Pause motion and
- *   Save-Data: photo 1 only, still, no pin. Turn the switch off to go back to a still row.
+ *   then a calm slide: the next photo comes in from the right while the old one leaves to the
+ *   left, side by side; 4 → 1 slides on the same way) and the frame opens softly the first time
+ *   it scrolls in; Still = photo 1 only; Scroll = desktop/tablet pin the row (the layer named in
+ *   "Track layer", usually the list item) for a short scroll and slide 1 → 2 → 3 → 4 (scrolling
+ *   back slides the other way). Phones never pin: the automatic slide while on screen. Photo 1 is
+ *   the card's own image underneath; photos 2-4 load after the page, and a photo only slides in
+ *   once it is loaded and decoded. Reduced motion, Pause motion and Save-Data: photo 1 only,
+ *   still, no pin. Turn the switch off to go back to a still row.
  * Click opens the Story lightbox (add one Cinema Lightbox to the page or layout).
  * The lightbox links to the full story: the Story link, or the link around the card.
  * @framerSupportedLayoutWidth fixed
@@ -42,10 +44,12 @@ const KEYFRAMES =
     "@keyframes fpKbA{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--fp-z)) translate(var(--fp-dx),var(--fp-dy))}}" +
     "@keyframes fpKbB{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--fp-z)) translate(var(--fp-dx),var(--fp-dy))}}" +
     "@keyframes fpBreath{from{transform:scale(1)}to{transform:scale(var(--fp-z))}}" +
-    "@keyframes fpWipeA{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}" +
-    "@keyframes fpWipeB{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}" +
-    "@keyframes fpSettleA{from{transform:scale(1.04)}to{transform:scale(1)}}" +
-    "@keyframes fpSettleB{from{transform:scale(1.04)}to{transform:scale(1)}}"
+    // The story slide: the old and the new photo sit side by side on one track that moves one
+    // photo width (A / B are the same, the name change restarts it). Back = the other way.
+    "@keyframes fpSlideA{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}" +
+    "@keyframes fpSlideB{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}" +
+    "@keyframes fpBackA{from{transform:translate3d(0,0,0)}to{transform:translate3d(100%,0,0)}}" +
+    "@keyframes fpBackB{from{transform:translate3d(0,0,0)}to{transform:translate3d(100%,0,0)}}"
 
 // One key per story: its title and the file of its first photo.
 const storyKey = (f: Story) => f.title + ((f.photos[0] && f.photos[0].src) || "").split("?")[0]
@@ -197,13 +201,16 @@ export default function FilmPreview(props) {
     const motionKind: "auto" | "scroll" | "still" = storyMotion || (scrollStory ? "scroll" : "still")
     const scrollMode = motionKind === "scroll" && wide
     const storyOn = motionKind !== "still" && mode === "hover" && animate && !saveData && n > 1
-    // shown = the photo on top; prev = the one being wiped over; turn restarts the wipe.
-    const [story, setStory] = React.useState({ shown: 0, prev: -1, turn: 0 })
+    // shown = the photo sliding in; prev = the one sliding out; turn restarts the slide;
+    // dir 1 = in from the right, -1 = in from the left (scrolling back).
+    const [story, setStory] = React.useState({ shown: 0, prev: -1, turn: 0, dir: 1 })
     const want = React.useRef(0) // the photo the scroll (or the phone timer) asks for
     const lastChange = React.useRef(0)
     const gate = React.useRef<any>(0)
-    const WIPE = scrollMode ? 0.8 : 0.9 // seconds
-    const MIN_HOLD = 800 // ms a photo stays before the next change (never shorter than the wipe)
+    const WIPE = scrollMode ? 0.8 : 0.9 // seconds, the slide
+    const MIN_HOLD = 800 // ms a photo stays before the next change (never shorter than the slide)
+    const decoded = React.useRef(-1) // the photo whose pixels are ready for the next slide
+    const decodeJob = React.useRef(0)
     const live = React.useRef({ shown: 0, turn: 0 })
     const nRef = React.useRef(n)
     nRef.current = n
@@ -222,14 +229,28 @@ export default function FilmPreview(props) {
         const skip = !stepRef.current || (urgent.current && target === nRef.current - 1)
         const next = skip ? target : s.shown + (target > s.shown ? 1 : -1)
         const img = imgs.current[next]
-        if (!img || !img.complete || !img.naturalWidth) {
+        const old = imgs.current[s.shown]
+        if (!img || !img.complete || !img.naturalWidth || !old || !old.complete) {
             gate.current = setTimeout(commit, 250)
             return
         }
+        // Both photos of the slide are decoded first, so none slides blank or blurry.
+        if (decoded.current !== next) {
+            const job = ++decodeJob.current
+            const done = () => {
+                if (job !== decodeJob.current) return
+                decoded.current = next
+                commit()
+            }
+            Promise.all([img, old].map((im) => (im.decode ? im.decode().catch(() => {}) : null))).then(done, done)
+            return
+        }
+        decoded.current = -1
         lastChange.current = performance.now()
         const ns = { shown: next, turn: s.turn + 1 }
         live.current = ns
-        setStory({ shown: next, prev: s.shown, turn: ns.turn })
+        // Forward, also from the last photo to the first; only scrolling back goes the other way.
+        setStory({ shown: next, prev: s.shown, turn: ns.turn, dir: stepRef.current && next < s.shown ? -1 : 1 })
         if (next !== target) gate.current = setTimeout(commit, MIN_HOLD + 10)
     }, [])
     React.useEffect(() => () => clearTimeout(gate.current), [])
@@ -254,7 +275,7 @@ export default function FilmPreview(props) {
     // smoothed (settles in about half a second) before it picks a photo. Photos 1-4 are spread over
     // the first 70% of the pin, photo 4 holds for the rest. commit() keeps each photo at least
     // MIN_HOLD and walks one photo at a time; near the release (85%) it jumps straight to photo 4
-    // with one soft wipe, so photo 4 is always on screen before the row leaves.
+    // with one slide, so photo 4 is always on screen before the row leaves.
     const topRef = React.useRef(0)
     React.useLayoutEffect(() => {
         const el = ref.current
@@ -330,7 +351,7 @@ export default function FilmPreview(props) {
     }, [storyOn, scrollMode, n, pinDistance, trackLayer, commit])
 
     // Auto story (and Scroll on phones): each photo holds about 3 s of on-screen time, then one
-    // soft wipe to the next, 4 → 1 again. The clock only runs while the photo is in view.
+    // slide to the next, 4 → 1 again (still forward). The clock only runs while the photo is in view.
     React.useEffect(() => {
         if (!storyOn || scrollMode || !ready) return
         let seen = 0
@@ -392,11 +413,14 @@ export default function FilmPreview(props) {
         if (!storyOn) {
             want.current = 0
             clearTimeout(gate.current)
+            decodeJob.current++
+            decoded.current = -1
             live.current = { shown: 0, turn: 0 }
-            setStory({ shown: 0, prev: -1, turn: 0 })
+            setStory({ shown: 0, prev: -1, turn: 0, dir: 1 })
         }
     }, [storyOn])
-    // The photo under the wipe can be hidden once the wipe is done.
+    // Once the slide is done the old photo is hidden and the new one takes the track's first place
+    // (track back to 0 and photo from 100% to 0 in one paint, so nothing moves on screen).
     React.useEffect(() => {
         if (story.prev < 0) return
         const t = setTimeout(() => setStory((s) => (s.turn === story.turn ? { ...s, prev: -1 } : s)), WIPE * 1000 + 80)
@@ -614,67 +638,68 @@ export default function FilmPreview(props) {
             }}
         >
             <style>{KEYFRAMES}</style>
-            {storyOn && ready
-                ? photos.map((p, k) => {
-                      // Photo 1 lives in the card's own image underneath; this copy is only drawn
-                      // when the story wipes back to it.
-                      const top = k === story.shown
-                      const under = k === story.prev
-                      const wiping = top && story.turn > 0
-                      const visible = under || (top && (k > 0 || story.turn > 0))
-                      const ab = story.turn % 2 ? "A" : "B"
-                      const feather = "linear-gradient(90deg, #000 44%, transparent 52%)"
-                      return (
-                          <div
-                              key={"s" + k}
-                              aria-hidden="true"
-                              style={
-                                  {
-                                      position: "absolute",
-                                      inset: 0,
-                                      overflow: "hidden",
-                                      zIndex: top ? 2 : 1,
-                                      visibility: visible ? "visible" : "hidden",
-                                      WebkitMaskImage: wiping ? feather : undefined,
-                                      maskImage: wiping ? feather : undefined,
-                                      WebkitMaskSize: "300% 100%",
-                                      maskSize: "300% 100%",
-                                      WebkitMaskRepeat: "no-repeat",
-                                      maskRepeat: "no-repeat",
-                                      WebkitMaskPosition: "0 0",
-                                      maskPosition: "0 0",
-                                      animation: wiping ? `fpWipe${ab} ${WIPE}s cubic-bezier(0.65, 0, 0.35, 1) both` : "none",
-                                      pointerEvents: "none",
-                                  } as React.CSSProperties
-                              }
-                          >
-                              <img
-                                  ref={(el) => {
-                                      imgs.current[k] = el
-                                  }}
-                                  src={p.src}
-                                  srcSet={p.srcSet}
-                                  sizes={imageSizes || (boxW ? `${boxW}px` : "(max-width: 809px) 100vw, 60vw")}
-                                  alt=""
-                                  loading="lazy"
-                                  decoding="async"
-                                  draggable={false}
-                                  style={{
-                                      position: "absolute",
-                                      inset: 0,
-                                      width: "100%",
-                                      height: "100%",
-                                      objectFit: "cover",
-                                      objectPosition: `${p.positionX || focus + "%"} ${p.positionY || "50%"}`,
-                                      transformOrigin: `${p.positionX || focus + "%"} ${p.positionY || "50%"}`,
-                                      animation: wiping ? `fpSettle${ab} 1.6s ${EASE} both` : "none",
-                                      userSelect: "none",
-                                  }}
-                              />
-                          </div>
-                      )
-                  })
-                : null}
+            {storyOn && ready ? (
+                // The track. While a slide runs the old photo sits at 0 and the new one right
+                // beside it (100%, or -100% going back); the track moves one photo width, so
+                // both move together with no gap. Only its transform is animated.
+                <div
+                    aria-hidden="true"
+                    data-fp-track=""
+                    style={{
+                        position: "absolute",
+                        inset: 0,
+                        zIndex: 2,
+                        pointerEvents: "none",
+                        animation: story.prev >= 0 && story.turn > 0 ? `${story.dir < 0 ? "fpBack" : "fpSlide"}${story.turn % 2 ? "A" : "B"} ${WIPE}s cubic-bezier(0.65, 0, 0.35, 1) both` : "none",
+                        willChange: story.prev >= 0 ? "transform" : undefined,
+                    }}
+                >
+                    {photos.map((p, k) => {
+                        // Photo 1 lives in the card's own image underneath; this copy is only drawn
+                        // when it slides out or the story slides back to it.
+                        const top = k === story.shown
+                        const under = k === story.prev
+                        const sliding = story.prev >= 0 && story.turn > 0
+                        const visible = under || (top && (k > 0 || story.turn > 0))
+                        return (
+                            <div
+                                key={"s" + k}
+                                style={{
+                                    position: "absolute",
+                                    top: 0,
+                                    bottom: 0,
+                                    left: top && sliding ? (story.dir < 0 ? "-100%" : "100%") : 0,
+                                    width: "100%",
+                                    overflow: "hidden",
+                                    visibility: visible ? "visible" : "hidden",
+                                }}
+                            >
+                                <img
+                                    ref={(el) => {
+                                        imgs.current[k] = el
+                                    }}
+                                    src={p.src}
+                                    srcSet={p.srcSet}
+                                    sizes={imageSizes || (boxW ? `${boxW}px` : "(max-width: 809px) 100vw, 60vw")}
+                                    alt=""
+                                    loading="lazy"
+                                    decoding="async"
+                                    draggable={false}
+                                    style={{
+                                        position: "absolute",
+                                        inset: 0,
+                                        width: "100%",
+                                        height: "100%",
+                                        objectFit: "cover",
+                                        objectPosition: `${p.positionX || focus + "%"} ${p.positionY || "50%"}`,
+                                        userSelect: "none",
+                                    }}
+                                />
+                            </div>
+                        )
+                    })}
+                </div>
+            ) : null}
             {storyOn ? (
                 <div
                     aria-hidden="true"
@@ -830,7 +855,7 @@ addPropertyControls(FilmPreview, {
     imageSizes: { type: ControlType.String, title: "Image sizes", placeholder: "auto", description: "How wide the photos show, e.g. 320px. Leave empty to measure automatically." },
     focus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, description: "Used when a photo has no focal point of its own (set one on the image in the CMS)." },
     mode: { type: ControlType.Enum, title: "Mode", options: ["hover", "loop", "trigger"], optionTitles: ["Hover", "Loop", "Trigger"], displaySegmentedControl: true, defaultValue: "hover" },
-    storyMotion: { type: ControlType.Enum, title: "Story motion", options: ["auto", "scroll", "still"], optionTitles: ["Auto", "Scroll", "Still"], displaySegmentedControl: true, defaultValue: "still", description: "Auto: photos 1–4 step by themselves while in view, with a soft reveal on enter. Scroll: desktop/tablet pin the row and step with the scroll. Still: photo 1 only.", hidden: (p: any) => p.mode !== "hover" },
+    storyMotion: { type: ControlType.Enum, title: "Story motion", options: ["auto", "scroll", "still"], optionTitles: ["Auto", "Scroll", "Still"], displaySegmentedControl: true, defaultValue: "still", description: "Auto: photos 1–4 slide by themselves while in view, with a soft reveal on enter. Scroll: desktop/tablet pin the row and step with the scroll. Still: photo 1 only.", hidden: (p: any) => p.mode !== "hover" },
     scrollStory: { type: ControlType.Boolean, title: "Scroll story (old)", defaultValue: false, hidden: () => true },
     pinDistance: { type: ControlType.Number, title: "Pin distance", min: 60, max: 250, step: 10, unit: "vh", defaultValue: 190, hidden: (p: any) => (p.storyMotion || (p.scrollStory ? "scroll" : "still")) !== "scroll" || p.mode !== "hover" },
     trackLayer: { type: ControlType.String, title: "Track layer", defaultValue: "Row Item", description: "The layer the row pins inside (usually the list item).", hidden: (p: any) => (p.storyMotion || (p.scrollStory ? "scroll" : "still")) !== "scroll" || p.mode !== "hover" },
