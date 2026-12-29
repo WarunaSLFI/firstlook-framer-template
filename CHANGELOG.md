@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 · Sofia & Rui cover photo
+
+- The cover photo of the demo story Sofia & Rui is replaced (cover, Story Wall cards and the sample story card on the Components page), with new alt text and focus point. Photos 2 to 4 are unchanged.
+- One line of that story ("The edit") describes the new cover. Layout and all other texts are unchanged.
+
 ## 2026-12-29 · Cover photos no longer cut while scrolling
 
 - The cover photo in a story row no longer moves with scroll, so the top of the photo is never cut by the card. It sits exactly like the other photos of the card and keeps its soft settle (1.07 to 1.0, from the top edge) when the row comes into view.
