@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 · Story Wall cards
+
+- Story Wall (Stories and Design System): the Clara & Oliver card has a new tall photo, so the couple sits at the same height as the others.
+- Story Wall on Stories: card 6 now shows Inês & Daniel (photo, caption, link and alt text), so no picture is on the wall twice.
+
 ## 2026-12-29 · Clara & Oliver photo update
 
 - The photos of the demo story Clara & Oliver are replaced by a new set (cover, photos 2 to 4, the gallery, the Story Wall cards, the samples on the Design System and Components pages and the default photo of the Story Card and Story Row components), with new alt text and focus points.
