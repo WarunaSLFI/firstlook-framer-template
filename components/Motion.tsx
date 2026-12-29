@@ -48,42 +48,20 @@ export function clipReveal(Component: any): ComponentType<any> {
     }
 }
 
-// 2. Image drift: put on the image inside the clipping frame.
-// It settles from scale 1.07 to 1.0 over 1100ms, then drifts with scroll
-// (inner-frame parallax, up to 40px each way). Drawn 120% tall so no edge shows.
-// Uses the CSS `scale` and `translate` properties, so Framer hover effects keep working.
+// 2. Image settle: put on the image inside the clipping frame.
+// The image keeps its own box (same size and place as every other photo in the frame) and
+// settles from scale 1.07 to 1.0 over 1100ms. It grows from the top edge, so the top of a
+// photo is never cut. No scroll movement: a photo must never slide above its frame.
+// Uses the CSS `scale` property, so Framer hover effects keep working.
 export function imageDrift(Component: any): ComponentType<any> {
     return (props: any) => {
         const mark = useMarker("fl-drift-")
         useEffect(() => {
             if (!motionOk()) return
-            const els = all(mark)
-            const stops = els.map((el) => whenInView(el.parentElement || el, () => el.classList.add("fl-settled")))
-            let raf = 0
-            const update = () => {
-                cancelAnimationFrame(raf)
-                raf = requestAnimationFrame(() => {
-                    const vh = window.innerHeight
-                    els.forEach((el) => {
-                        const r = (el.parentElement || el).getBoundingClientRect()
-                        if (r.width === 0 || r.bottom < -100 || r.top > vh + 100) return
-                        const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)))
-                        const amp = Math.min(40, r.height * 0.09)
-                        el.style.translate = `0 ${(-p * amp).toFixed(1)}px`
-                    })
-                })
-            }
-            update()
-            window.addEventListener("scroll", update, { passive: true })
-            window.addEventListener("resize", update)
-            return () => {
-                stops.forEach((s) => s())
-                window.removeEventListener("scroll", update)
-                window.removeEventListener("resize", update)
-                cancelAnimationFrame(raf)
-            }
+            const stops = all(mark).map((el) => whenInView(el.parentElement || el, () => el.classList.add("fl-settled")))
+            return () => stops.forEach((s) => s())
         }, [mark])
-        const css = `@media ${MOTION_OK}{.${mark}{position:absolute!important;left:0!important;top:-10%!important;width:100%!important;height:120%!important;scale:1.07;transition:scale 1100ms ${EASE_OUT};will-change:translate,scale}.${mark}.fl-settled{scale:1}}`
+        const css = `@media ${MOTION_OK}{.${mark}{transform-origin:50% 0%;scale:1.07;transition:scale 1100ms ${EASE_OUT};will-change:scale}.${mark}.fl-settled{scale:1}}`
         return (
             <>
                 <style>{css}</style>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 · Cover photos no longer cut while scrolling
+
+- The cover photo in a story row no longer moves with scroll, so the top of the photo is never cut by the card. It sits exactly like the other photos of the card and keeps its soft settle (1.07 to 1.0, from the top edge) when the row comes into view.
+- Changed: `components/Motion.tsx` (override `imageDrift`). No photo, text, size or page height changed.
+
 ## 2026-12-29 · Sofia & Rui photo update
 
 - The photos of the demo story Sofia & Rui are replaced by a new set (cover, photos 2 to 4, the gallery, the Story Wall cards and the sample story card on the Components page), with new alt text and focus points.
