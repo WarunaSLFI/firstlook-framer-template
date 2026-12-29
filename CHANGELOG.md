@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 · Story lightbox counts only the stories with a card
+
+- Home: "View the story" on the hero now opens the first story of the page. The lightbox there lists the 3 stories with a card ("Story 1 of 3" to "3 of 3"); before it also counted a fourth story that had no card on Home.
+- `components/FilmPreview.tsx`: Trigger mode has a new control "Opens" (Its own photos / First story on the page). With "First story on the page" the button follows the story cards by itself, so it stays right when the first story changes.
+- A story that is on a button and on a card is counted once and opens from both. Focus returns to what was clicked. Same rule in `CinemaLightbox.tsx` and `StoryGallery.tsx`.
+
 ## 2026-12-29 · Sofia & Rui cover photo
 
 - The cover photo of the demo story Sofia & Rui is replaced (cover, Story Wall cards and the sample story card on the Components page), with new alt text and focus point. Photos 2 to 4 are unchanged.

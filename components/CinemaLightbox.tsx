@@ -13,19 +13,24 @@ import { addPropertyControls, ControlType, RenderTarget, Link } from "framer"
  */
 
 type Img = { src?: string; srcSet?: string; alt?: string }
-type Story = { id: string; title: string; photos: Img[]; el: HTMLElement; href?: string }
+type Story = { id: string; title: string; photos: Img[]; el: HTMLElement; href?: string; trigger?: boolean }
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)"
 const CURTAIN = "cubic-bezier(0.76, 0, 0.24, 1)"
 const FADE_EASE = "cubic-bezier(0.45, 0, 0.55, 1)"
 
+// Same rule as in FilmPreview (the two lists must match): on the page now, in page order, each
+// story once. A story on a button (Trigger) and on a card is counted once, at the card's place.
+const storyKey = (f: Story) => f.title + ((f.photos[0] && f.photos[0].src) || "").split("?")[0]
 function storiesInOrder(): Story[] {
     const all = Array.from(((window as any).__flFilms || new Map()).values() as Iterable<Story>).filter(
         (f) => f.photos && f.photos.length && f.el.isConnected && f.el.getClientRects().length > 0
     )
     all.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+    const cards = new Set(all.filter((f) => !f.trigger).map(storyKey))
     const seen = new Set<string>()
     return all.filter((f) => {
-        const key = f.title + (f.photos[0]?.src || "")
+        const key = storyKey(f)
+        if (f.trigger && cards.has(key)) return false
         return seen.has(key) ? false : (seen.add(key), true)
     })
 }

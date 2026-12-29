@@ -65,14 +65,18 @@ function galleryStory(grid, items) {
 }
 
 // Same order rule as the lightbox: stories that are on screen, in page order, no doubles.
+// A story on a button (Trigger) and on a card is counted once, at the card's place.
+const storyKey = (f) => f.title + ((f.photos[0] && f.photos[0].src) || "").split("?")[0]
 function storiesInOrder() {
     const all = (Array.from((((window as any).__flFilms as Map<string, any>) || new Map()).values()) as any[]).filter(
         (f) => f.photos && f.photos.length && f.el.isConnected && f.el.getClientRects().length > 0
     )
     all.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+    const cards = new Set(all.filter((f) => !f.trigger).map(storyKey))
     const seen = new Set()
     return all.filter((f) => {
-        const key = f.title + ((f.photos[0] && f.photos[0].src) || "")
+        const key = storyKey(f)
+        if (f.trigger && cards.has(key)) return false
         return seen.has(key) ? false : (seen.add(key), true)
     })
 }

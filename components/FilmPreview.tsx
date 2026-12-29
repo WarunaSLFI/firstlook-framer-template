@@ -10,7 +10,10 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  *   Touch screens and reduced motion keep photo 1, still.
  * - Mode "Loop": always crossfades with a slow Ken Burns (film page tops, social tiles).
  *   One photo only: a slow zoom. Reduced motion: photo 1, still.
- * - Mode "Trigger": draws nothing, only opens the story (put it over a button or link).
+ * - Mode "Trigger": draws nothing, only opens a story (put it over a button or link).
+ *   "Opens" = First story on the page: it opens the first story card of the page, so it follows
+ *   the cards by itself. "Opens" = Its own photos: it opens the photos set on this layer. A story
+ *   that is on a button and on a card is counted once in the lightbox, at the card's place.
  * - "Story motion" (Hover mode): Auto = photos 1 → 4 step by themselves while in view (hold ~3 s,
  *   soft wipe) and the frame opens softly the first time it scrolls in; Still = photo 1 only;
  *   Scroll = desktop/tablet pin the row (the layer named in "Track layer",
@@ -25,7 +28,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  */
 
 type Img = { src?: string; srcSet?: string; alt?: string; positionX?: string; positionY?: string }
-export type Story = { id: string; title: string; photos: Img[]; el: HTMLElement; href?: string }
+export type Story = { id: string; title: string; photos: Img[]; el: HTMLElement; href?: string; trigger?: boolean }
 
 declare global {
     interface Window {
@@ -44,24 +47,49 @@ const KEYFRAMES =
     "@keyframes fpSettleA{from{transform:scale(1.04)}to{transform:scale(1)}}" +
     "@keyframes fpSettleB{from{transform:scale(1.04)}to{transform:scale(1)}}"
 
+// One key per story: its title and the file of its first photo.
+const storyKey = (f: Story) => f.title + ((f.photos[0] && f.photos[0].src) || "").split("?")[0]
+
+// The stories of the lightbox: on the page now, in page order, each once. A story that is on a
+// button (Trigger) and on a card is counted once, at the card's place.
 export function filmsInOrder(): Story[] {
     const all = Array.from((window.__flFilms || new Map()).values()).filter(
         (f) => f.photos.length && f.el.isConnected && f.el.getClientRects().length > 0
     )
     all.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+    const cards = new Set(all.filter((f) => !f.trigger).map(storyKey))
     const seen = new Set<string>()
     return all.filter((f) => {
-        const key = f.title + (f.photos[0]?.src || "")
+        const key = storyKey(f)
+        if (f.trigger && cards.has(key)) return false
         return seen.has(key) ? false : (seen.add(key), true)
     })
+}
+
+// Focus goes back to what was used: the focused button or link, or else the layer itself.
+const openerFor = (el: HTMLElement | null) => {
+    const a = document.activeElement as HTMLElement | null
+    return a && a !== document.body ? a : el
 }
 
 export function openCinemaFor(el: HTMLElement | null) {
     if (!el) return false
     const list = filmsInOrder()
-    const i = list.findIndex((f) => f.el === el)
+    let i = list.findIndex((f) => f.el === el)
+    if (i < 0) {
+        // This layer's story is listed under another layer (the same story on a card).
+        const own = Array.from((window.__flFilms || new Map()).values()).find((f) => f.el === el)
+        if (own) i = list.findIndex((f) => storyKey(f) === storyKey(own))
+    }
     if (i < 0) return false
-    window.dispatchEvent(new CustomEvent("fl-cinema", { detail: { index: i, opener: document.activeElement } }))
+    window.dispatchEvent(new CustomEvent("fl-cinema", { detail: { index: i, opener: openerFor(el) } }))
+    return true
+}
+
+// A Trigger set to "First story on the page".
+export function openFirstStory(el: HTMLElement | null) {
+    if (!filmsInOrder().length) return false
+    window.dispatchEvent(new CustomEvent("fl-cinema", { detail: { index: 0, opener: openerFor(el) } }))
     return true
 }
 
@@ -116,7 +144,7 @@ function cardOf(el: HTMLElement, group: string) {
 }
 
 export default function FilmPreview(props) {
-    const { photo1, photo2, photo3, photo4, focus, mode, hoverPhotos, title, storyLink, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style, scrollStory, storyMotion, pinDistance, trackLayer, clip, phoneClip } = props
+    const { photo1, photo2, photo3, photo4, focus, mode, hoverPhotos, title, storyLink, opensWhat, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style, scrollStory, storyMotion, pinDistance, trackLayer, clip, phoneClip } = props
     const photos: Img[] = [photo1, photo2, photo3, photo4].filter((p) => p && p.src)
     const n = photos.length
     const loopMode = mode === "loop"
@@ -142,7 +170,10 @@ export default function FilmPreview(props) {
         ro.observe(el)
         return () => ro.disconnect()
     }, [])
-    const opens = openOnClick && n > 0
+    // A Trigger set to "First story on the page" has no story of its own.
+    const first = mode === "trigger" && opensWhat === "first"
+    const opens = openOnClick && (n > 0 || first)
+    const openIt = () => (first ? openFirstStory(ref.current) : openCinemaFor(ref.current))
 
     React.useEffect(() => {
         setCanHover(window.matchMedia("(hover: hover) and (pointer: fine)").matches)
@@ -447,13 +478,13 @@ export default function FilmPreview(props) {
     // Register for the lightbox (Previous / Next / Story 1 of 6).
     React.useEffect(() => {
         const el = ref.current
-        if (!el || isCanvas || !opens) return
+        if (!el || isCanvas || !opens || first || !n) return
         window.__flFilms = window.__flFilms || new Map()
-        window.__flFilms.set(id, { id, title: title || "", photos: photos.map((p) => ({ src: p.src, srcSet: p.srcSet, alt: p.alt, positionX: p.positionX, positionY: p.positionY })), el, href: storyLink || undefined })
+        window.__flFilms.set(id, { id, title: title || "", photos: photos.map((p) => ({ src: p.src, srcSet: p.srcSet, alt: p.alt, positionX: p.positionX, positionY: p.positionY })), el, href: storyLink || undefined, trigger: mode === "trigger" })
         return () => {
             window.__flFilms?.delete(id)
         }
-    }, [id, title, storyLink, opens, isCanvas, photos.map((p) => p.src).join("|")])
+    }, [id, title, storyLink, opens, first, mode, isCanvas, photos.map((p) => p.src).join("|")])
 
     // Crossfade loop.
     const hHold = loopMode ? hold : Math.min(hold, 1.6)
@@ -530,7 +561,7 @@ export default function FilmPreview(props) {
     }
     const click = (e: MouseEvent) => {
         if (!opens) return
-        if (openCinemaFor(ref.current)) {
+        if (openIt()) {
             e.preventDefault()
             e.stopPropagation()
         }
@@ -567,9 +598,9 @@ export default function FilmPreview(props) {
             data-fl-group={group || undefined}
             role={opens ? "button" : undefined}
             tabIndex={opens ? 0 : undefined}
-            aria-label={opens ? `View the story of ${title || "this wedding"}` : undefined}
+            aria-label={opens ? (first ? "View the first story" : `View the story of ${title || "this wedding"}`) : undefined}
             onKeyDown={(e) => {
-                if ((e.key === "Enter" || e.key === " ") && opens && openCinemaFor(ref.current)) e.preventDefault()
+                if ((e.key === "Enter" || e.key === " ") && opens && openIt()) e.preventDefault()
             }}
             style={{
                 ...style,
@@ -807,6 +838,7 @@ addPropertyControls(FilmPreview, {
     title: { type: ControlType.String, title: "Title" },
     storyLink: { type: ControlType.Link, title: "Story link", description: "The full story page. The lightbox shows a “Read the full story” link to it. Cards inside a link use that link automatically." },
     openOnClick: { type: ControlType.Boolean, title: "Open story", defaultValue: true },
+    opensWhat: { type: ControlType.Enum, title: "Opens", options: ["own", "first"], optionTitles: ["Its own photos", "First story on the page"], defaultValue: "own", description: "First story on the page: the button opens the first story card of the page and follows it when the cards change. No photos are needed on this layer.", hidden: (p: any) => p.mode !== "trigger" },
     label: { type: ControlType.String, title: "Cursor label", defaultValue: "View" },
     group: { type: ControlType.String, title: "Dim group", defaultValue: "films", description: "Cards with the same group dim each other." },
     dim: { type: ControlType.Number, title: "Dim to", min: 0.2, max: 1, step: 0.05, defaultValue: 0.5 },
