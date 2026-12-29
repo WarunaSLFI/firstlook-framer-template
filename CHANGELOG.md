@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 · Clara & Oliver photo update
+
+- The photos of the demo story Clara & Oliver are replaced by a new set (cover, photos 2 to 4, the gallery, the Story Wall cards, the samples on the Design System and Components pages and the default photo of the Story Card and Story Row components), with new alt text and focus points.
+- Two lines of that story ("What we loved", "The edit") describe the new photos. Layout, page heights and all other texts are unchanged.
+
 ## 2026-12-29 · Story lightbox counts only the stories with a card
 
 - Home: "View the story" on the hero now opens the first story of the page. The lightbox there lists the 3 stories with a card ("Story 1 of 3" to "3 of 3"); before it also counted a fourth story that had no card on Home.
