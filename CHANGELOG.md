@@ -6,6 +6,8 @@
 - Package Calculator: the Sunset portraits condition says "if the venue allows" too (also the default in the code).
 - Words with a hyphen no longer break in the middle in five places: "fine-art albums" (Weekend card), "in-house" (About), "in-between" (a Journal post) and "sign-ups" and "no-cookie" (How to edit). "01–07" on How to edit stays together too.
 - Skill `/packages` explains the shorter words.
+- Packages, "A little extra": the Sunset portraits card says "if the venue allows" too.
+- How to edit, step 13 on tablet and phone: the footer networks are now right (Instagram, Pinterest and TikTok), same text as on desktop.
 
 ## 2026-12-30 · Joined letters in couple names
 
