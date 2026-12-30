@@ -276,7 +276,7 @@ Checked at 320, 360, 390, 834, 1024 and 1440px in light and dark.
 ## 11. Imagery
 
 - **Light, daytime photos only,** real-looking with one film grade (about 1 in 4 black-and-white).
-- **Story photos:** close-ups, 2400 × 1350 JPG. **Hero and social photos:** 1080 × 1920. Framer serves AVIF/WebP.
+- **Story photos:** close-ups, 2400 × 1350 JPG. **Hero photos:** vertical, about 1500 × 2700 (at least 1200 wide). **Social photos:** 1080 × 1920. Framer serves AVIF/WebP.
 - Every image has alt text. Story photos have a focal point on the faces; faces stay whole from 320 to 1440px.
 - **Loading:** the first photo of each hero panel loads with the page; the rest load after it.
 - **Demo photos:** made for this template, showing fictional couples. Buyers may keep them in sites built with Firstlook, but never as their own clients' weddings.

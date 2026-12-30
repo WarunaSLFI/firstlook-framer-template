@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 · Photo skills up to date
+
+- Skill `/swap-photos`: the right size for the main photos on Home (vertical, about 1500 x 2700, at least 1200 wide), one photo per panel, panels 1 and 3 on tablet and the slider on phone. Story photos on Home are described as they move now: they slide in from the right.
+- Skill `/speed-check`: the same size for the main photos.
+- Pages, photos and page texts are unchanged.
+
 ## 2026-12-30 · Main photos clear of the header
 
 - Home on phone: the main photos start lower, so the hair is whole with clear space under the header in all four photos. The soft fade above the label is shorter, so the faces stay bright.
