@@ -4,6 +4,7 @@
 
 - Skill `/swap-photos`: the right size for the main photos on Home (vertical, about 1500 x 2700, at least 1200 wide), one photo per panel, panels 1 and 3 on tablet and the slider on phone. Story photos on Home are described as they move now: they slide in from the right.
 - Skill `/speed-check`: the same size for the main photos.
+- Skill `/add-journal`: the last check now looks at the Journal page and the new post (it named the story pages by mistake).
 - Pages, photos and page texts are unchanged.
 
 ## 2026-12-30 · Main photos clear of the header

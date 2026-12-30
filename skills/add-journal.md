@@ -18,4 +18,4 @@ Fill these fields:
 - **Body:** short paragraphs and H2 subheadings in the rich text (no H1; the title is the H1). Images inside the body get alt text too. Link to a story or the Packages page where it helps.
 - If the post is about a real wedding, link its story page and keep names and venue the same as in Stories.
 
-Check after adding: Home "Recent stories", /stories (rows on desktop and tablet, grid on phone) and the new story page in light and dark mode. Rows say "View gallery" and open the photo gallery. If the story replaces a demo story, delete the demo item.
+Check after adding: the Journal page (/journal) and the new post page on desktop, tablet and phone, in light and dark mode. The card shows the right cover, title, category and date, no face is cut, and it opens the new post. On the post page, check the cover, the headings and every link in the text. If the post replaces a demo post, delete the demo item.
