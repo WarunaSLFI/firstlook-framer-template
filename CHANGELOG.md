@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 · New share image
+
+- The site has a new share image (link previews): the couple from the Home hero beside the wordmark and the headline, in the light look. It is set in Site Settings, so every page without its own picture uses it. Story and Journal pages still use their cover.
+- `assets/og-default.jpg` is the same new image at 1200x630.
+- Pages, photos and texts are unchanged.
+
 ## 2026-12-30 · Journal covers and About photo
 
 - Three Journal posts have a new cover photo ("How to plan your day for better wedding photos", "Why we stay quiet during the vows", "Elopement or small wedding"), with new alt text and focus points. List cards, post pages, "More stories" and the share image of each post follow the cover.
