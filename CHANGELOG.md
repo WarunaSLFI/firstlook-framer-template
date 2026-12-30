@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-31 · Clearer texts and easier taps
+
+- Header buttons, footer social icons, legal links, "Back to top" and the small links on Home now have a touch area of at least 44px.
+- Home on tablet: the dark shade over the main photos starts lower, so the faces stay clear.
+- Footer: the big studio name stays on one line on tablet (80px). "Travels worldwide" is now "Travels across Europe".
+- Packages: the comparison table no longer lists "Engagement session" and "Second-day session". The Weekend album says "Two included".
+- Stories: the same intro on all sizes. Sofia & Rui are now under Wedding.
+- Journal: no dot hangs at the end of a date line. "More stories." under a post is now "More from the journal." The post about the vows is also true for one photographer.
+- Enquire: the send button uses the same arrow icon as the other buttons.
+- Privacy names every field of the enquiry form. The legal pages have a new date.
+- Design System and Components: no section numbers, and the samples match the site.
+- Photos are unchanged.
+
 ## 2026-12-30 · Photo skills up to date
 
 - Skill `/swap-photos`: the right size for the main photos on Home (vertical, about 1500 x 2700, at least 1200 wide), one photo per panel, panels 1 and 3 on tablet and the slider on phone. Story photos on Home are described as they move now: they slide in from the right.
