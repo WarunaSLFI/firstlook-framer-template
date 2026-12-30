@@ -37,15 +37,23 @@ export default function SmoothScroll({ smoothness }) {
             if (overlay && overlay.childElementCount > 0) return true
             if (document.querySelector('[aria-modal="true"], dialog[open]')) return true
             const o = (document.body.style.overflow || "") + (document.documentElement.style.overflow || "")
-            return o.includes("hidden") && !document.documentElement.classList.contains("lenis-stopped")
+            return o.includes("hidden")
         }
         const sync = () => (isModalOpen() ? lenis.stop() : lenis.start())
+        // Layers that come and go, and the scroll lock on <html> / <body> (the phone menu sets it).
+        // Style changes inside the page (photo slides, the wall) are not watched.
         const mo = new MutationObserver(sync)
-        mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "aria-modal", "open"] })
-        mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style"] })
+        mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-modal", "open"] })
+        const lock = new MutationObserver(sync)
+        lock.observe(document.body, { attributes: true, attributeFilter: ["style"] })
+        lock.observe(document.documentElement, { attributes: true, attributeFilter: ["style"] })
 
+        // Reduced motion switched on during the visit: everything stops, the page scrolls natively.
         const onMq = () => {
             if (!mq.matches) return
+            cancelAnimationFrame(raf)
+            mo.disconnect()
+            lock.disconnect()
             lenis.destroy()
             if ((window as any).__lenis === lenis) delete (window as any).__lenis
         }
@@ -53,6 +61,7 @@ export default function SmoothScroll({ smoothness }) {
         return () => {
             cancelAnimationFrame(raf)
             mo.disconnect()
+            lock.disconnect()
             mq.removeEventListener("change", onMq)
             lenis.destroy()
             if ((window as any).__lenis === lenis) delete (window as any).__lenis

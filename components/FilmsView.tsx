@@ -51,6 +51,8 @@ export default function ViewToggle({ filmsLabel, indexLabel, color, activeColor 
                 }}
             >
                 {text}
+                {/* Taller touch area (44px), nothing to see and no change in the layout. */}
+                <span aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: "50%", height: 44, transform: "translateY(-50%)" }} />
                 <span aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 1, background: "currentColor", transform: `scaleX(${active ? 1 : 0})`, transformOrigin: "left", transition: `transform 250ms ${EASE}` }} />
             </button>
         )

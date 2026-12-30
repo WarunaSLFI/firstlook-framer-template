@@ -6,6 +6,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 // small looping hints to hold still. While motion runs it shows a pause icon and "Pause motion";
 // when paused it shows a play icon and "Play motion". Visitors who prefer reduced motion already
 // get a still site, so for them it shows the play icon and does nothing.
+// Screen readers hear one steady name, "Pause motion", with aria-pressed on or off.
 const KEY = "firstlook-motion"
 const EVENT = "firstlook-motion"
 const STYLE_ID = "firstlook-motion-style"
@@ -93,7 +94,8 @@ export default function MotionPause(props: Props) {
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
             aria-disabled={reduce || undefined}
-            aria-label={current}
+            aria-pressed={reduce ? undefined : paused}
+            aria-label={reduce ? current : label}
             title={current}
             style={{
                 ...style,

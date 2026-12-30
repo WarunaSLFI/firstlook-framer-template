@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-31 · Calmer code, better keyboard use
+
+- Pause motion: screen readers now hear if it is on or off. Photos simply show while motion is paused, a panel with 2 or 3 photos never goes blank, and "Back to top" jumps at once.
+- Story Wall: a clear focus ring for keyboard users (new control "Focus ring"). It only works while it is on screen and moving, so it costs nothing on tablet and phone.
+- Smooth scroll: less work in the background, off while the phone menu is open, and it stops fully with reduced motion.
+- "Skip to content" now lands after the header.
+- Stories / Index switch: a touch area of 44px, same look.
+- Package Calculator: "Enquire with this" uses the same arrow icon as the other buttons, and a new add-on starts at €700.
+- Photo Strip: the old "Panel videos" choice and its clip controls are gone. Hero media is now Photos or Video. The optional film on a story (Film URL) works as before.
+- Pages, photos and page texts are unchanged.
+
 ## 2026-12-31 · Clearer texts and easier taps
 
 - Header buttons, footer social icons, legal links, "Back to top" and the small links on Home now have a touch area of at least 44px.

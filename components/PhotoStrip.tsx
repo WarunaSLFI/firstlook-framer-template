@@ -3,7 +3,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 import { createPortal } from "react-dom"
 
 type Img = { src?: string; srcSet?: string; alt?: string }
-type Panel = { photo1?: Img; photo2?: Img; photo3?: Img; focus1?: number; focus2?: number; focus3?: number; video?: string; phoneVideo?: string; phonePoster?: Img; phoneFocus?: number }
+type Panel = { photo1?: Img; photo2?: Img; photo3?: Img; focus1?: number; focus2?: number; focus3?: number }
 
 const FADE_EASE = "cubic-bezier(0.45, 0, 0.55, 1)"
 const KEYFRAMES =
@@ -54,13 +54,10 @@ function useLoadLater(delay = 2500) {
 /**
  * Photo Strip: vertical photo panels side by side. Each panel slowly crossfades through up to 3 photos
  * with a gentle Ken Burns zoom; panels are staggered so they never change at the same time.
- * Reduced motion and the Framer canvas show the first photo of each panel, still.
+ * Reduced motion, Pause motion and the Framer canvas show the first photo of each panel, still.
  * Arrange = Slider shows one full-width panel that slides through Photo 1 of each shown panel (phones):
  * auto-advance with a horizontal slide, finger swipe, small position dots; no auto-advance with reduced motion.
  * Space above keeps the slider photo clear of a fixed header; Focus Y 0% never crops the top of a photo (hair).
- * Hero media = Panel videos keeps the panels but plays a short muted loop in each one: Photo 1 is the
- * poster (shown first), the clip loads after the page and fades in over it, plays only while on screen,
- * and reduced motion, Pause motion and Save-Data keep the poster only.
  * Hero media = Video swaps the panels for one muted background video (file or Vimeo/YouTube link):
  * poster first, video after page load, poster only for reduced motion, Save-Data and phones without a phone video.
  * @framerSupportedLayoutWidth fixed
@@ -72,12 +69,9 @@ export default function PhotoStrip(props) {
 }
 
 function PhotoPanels(props) {
-    const { panels = [], show, gap, gapColor, inset, radius, fade, hold, zoom, stagger, placeholder, style, media } = props
+    const { panels = [], show, gap, gapColor, inset, radius, fade, hold, zoom, stagger, placeholder, style } = props
     const reduce = useReducedMotion()
-    const later = useLoadLater(media === "Panels" ? 600 : 2500)
-    const phone = useMatch("(max-width: 809.98px)")
-    const [saveData, setSaveData] = React.useState(false)
-    React.useEffect(() => setSaveData(!!(navigator as any).connection?.saveData), [])
+    const later = useLoadLater()
     const isCanvas = RenderTarget.current() === RenderTarget.canvas
     const animate = !reduce && !isCanvas
 
@@ -118,7 +112,7 @@ function PhotoPanels(props) {
         <div style={{ ...style, position: "relative", width: "100%", height: "100%", display: "flex", gap, padding: inset, boxSizing: "border-box", background: gapColor }}>
             <style>{KEYFRAMES}</style>
             {list.map((pi, slot) => (
-                <PanelView
+                <PanelPhotos
                     key={pi}
                     panel={panels[pi] || {}}
                     slot={slot}
@@ -132,19 +126,10 @@ function PhotoPanels(props) {
                     focusY={props.photoFocusY ?? 50}
                     animate={animate}
                     later={later || isCanvas}
-                    videoMode={media === "Panels"}
-                    canPlay={!isCanvas && !saveData && !reduce && later}
-                    phone={phone}
                 />
             ))}
         </div>
     )
-}
-
-function PanelView(props) {
-    const { panel, videoMode, phone } = props
-    const clip: string = videoMode ? (phone ? panel.phoneVideo || panel.video : panel.video) || "" : ""
-    return clip ? <PanelClip {...props} clip={clip} /> : <PanelPhotos {...props} />
 }
 
 function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, placeholder, focusY, animate, later }) {
@@ -153,8 +138,11 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
         .filter((p) => p.img && p.img.src)
     const n = photos.length
     const cycle = animate && n > 1
-    const [cur, setCur] = React.useState(0)
-    const [prev, setPrev] = React.useState(-1)
+    const [at, setCur] = React.useState(0)
+    const [from, setPrev] = React.useState(-1)
+    // Standing still (Pause motion, reduced motion): photo 1, at once, whatever photo was showing.
+    const cur = cycle ? at : 0
+    const prev = cycle ? from : -1
     const [runs, setRuns] = React.useState<number[]>([0, 0, 0])
     const [ready, setReady] = React.useState(1) // how many photos of this panel may load
     const imgs = React.useRef<(HTMLImageElement | null)[]>([])
@@ -175,7 +163,11 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
     }, [])
 
     React.useEffect(() => {
-        if (!cycle) return
+        if (!cycle) {
+            setCur(0)
+            setPrev(-1)
+            return
+        }
         let i = 0
         let timer: any
         let alive = true
@@ -245,7 +237,7 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
                                 transformOrigin: `${p.focus}% 50%`,
                                 zIndex: active ? 2 : leaving ? 1 : 0,
                                 opacity: active || leaving ? 1 : 0,
-                                transition: active && run > 1 ? `opacity ${fade}s ${FADE_EASE}` : active && k > 0 ? `opacity ${fade}s ${FADE_EASE}` : "none",
+                                transition: !cycle ? "none" : active && run > 1 ? `opacity ${fade}s ${FADE_EASE}` : active && k > 0 ? `opacity ${fade}s ${FADE_EASE}` : "none",
                                 animation: moving ? `${run % 2 ? "psKbA" : "psKbB"} ${hold + fade}s linear forwards` : "none",
                                 "--ps-z": String(zoom),
                                 "--ps-dx": `${dir * 1.2}%`,
@@ -453,13 +445,10 @@ function SlidePhotos({ photos, every, speed, dotsBottom, dotsLeft, dotsHost, can
     )
 }
 
-// ---------- Hero media: Panel videos ----------
+// ---------- Hero media: Video ----------
 
-// One panel with a muted loop. Photo 1 is the poster and stays underneath, so the clip can fade in
-// over the same frame without a milky flash. Mounted once motion is allowed; Pause motion / reduced
-// motion then pause it and show the poster again.
 // True once the element is on screen or within `margin` of it (stays true after that).
-// Clips are not even created before this, so offscreen panels download nothing.
+// The video is not even created before this, so a hero off screen downloads nothing.
 function useNear(ref: React.RefObject<HTMLElement>, margin = "200px") {
     const [near, setNear] = React.useState(false)
     React.useEffect(() => {
@@ -474,91 +463,6 @@ function useNear(ref: React.RefObject<HTMLElement>, margin = "200px") {
     }, [near, margin])
     return near
 }
-
-function PanelClip({ panel, clip, slot, count, radius, placeholder, canPlay, phone }) {
-    // Phones can use their own framing: a phone clip cut around the face, its first frame as the poster.
-    const poster: Img = (phone && panel.phonePoster?.src ? panel.phonePoster : panel.photo1) || {}
-    const focus = (phone && panel.phoneFocus != null ? panel.phoneFocus : panel.focus1) ?? 50
-    const [mounted, setMounted] = React.useState(false)
-    const [playing, setPlaying] = React.useState(false)
-    const vid = React.useRef<HTMLVideoElement>(null)
-    const root = React.useRef<HTMLDivElement>(null)
-    const onScreen = React.useRef(false)
-    const allow = React.useRef(canPlay)
-    allow.current = canPlay
-    const near = useNear(root)
-
-    // No <video> (so no download) until motion is allowed and the panel is on screen or about to be.
-    React.useEffect(() => {
-        if (!canPlay || !near || mounted) return
-        const t = setTimeout(() => setMounted(true), slot * 350)
-        return () => clearTimeout(t)
-    }, [canPlay, near, mounted, slot])
-
-    const sync = React.useCallback(() => {
-        const v = vid.current
-        if (!v) return
-        v.muted = true
-        if (allow.current && onScreen.current && !document.hidden) v.play().catch(() => {})
-        else {
-            v.pause()
-            if (!allow.current) setPlaying(false)
-        }
-    }, [])
-    React.useEffect(sync, [canPlay, mounted, clip, sync])
-    React.useEffect(() => {
-        const el = root.current
-        const io = el && typeof IntersectionObserver !== "undefined" ? new IntersectionObserver((e) => {
-            onScreen.current = e[0].isIntersecting
-            sync()
-        }) : null
-        if (el) io?.observe(el)
-        document.addEventListener("visibilitychange", sync)
-        return () => {
-            io?.disconnect()
-            document.removeEventListener("visibilitychange", sync)
-        }
-    }, [sync])
-
-    const pos = `${focus}% 50%`
-    return (
-        <div ref={root} style={{ position: "relative", flex: "1 1 0", minWidth: 0, height: "100%", overflow: "hidden", borderRadius: radius, background: placeholder, isolation: "isolate" }}>
-            {poster.src && (
-                <img
-                    src={poster.src}
-                    srcSet={poster.srcSet}
-                    sizes={`${Math.ceil(100 / Math.max(1, count))}vw`}
-                    alt={poster.alt || ""}
-                    loading="eager"
-                    decoding="async"
-                    // @ts-ignore fetchpriority is valid HTML
-                    fetchpriority={slot === 0 ? "high" : undefined}
-                    draggable={false}
-                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, userSelect: "none" }}
-                />
-            )}
-            {mounted && (
-                <video
-                    ref={vid}
-                    src={clip}
-                    muted
-                    loop
-                    playsInline
-                    autoPlay={canPlay}
-                    preload="auto"
-                    disablePictureInPicture
-                    aria-hidden
-                    tabIndex={-1}
-                    onPlaying={() => setPlaying(true)}
-                    onLoadedData={sync}
-                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, pointerEvents: "none", opacity: playing && canPlay ? 1 : 0, transition: "opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1)" }}
-                />
-            )}
-        </div>
-    )
-}
-
-// ---------- Hero media: Video ----------
 
 // A Vimeo or YouTube page link becomes a muted, looping background embed (no controls, no cookies where possible).
 export function embedUrl(link?: string): string | null {
@@ -714,7 +618,7 @@ const isPhotos = (p) => p.media !== "Video"
 const notSlider = (p) => p.media === "Video" || p.arrange !== "Slider"
 
 addPropertyControls(PhotoStrip, {
-    media: { type: ControlType.Enum, title: "Hero media", options: ["Photos", "Panels", "Video"], optionTitles: ["Photos", "Panel videos", "Video"], displaySegmentedControl: true, defaultValue: "Photos", description: "Panel videos: a short muted loop in each panel (Photo 1 = poster)." },
+    media: { type: ControlType.Enum, title: "Hero media", options: ["Photos", "Video"], optionTitles: ["Photos", "Video"], displaySegmentedControl: true, defaultValue: "Photos" },
     poster: { type: ControlType.ResponsiveImage, title: "Poster", hidden: isPhotos, description: "Shows first, on phones without a phone video, and when motion is paused or reduced." },
     posterFocus: { type: ControlType.Number, title: "Focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, hidden: isPhotos },
     posterFocusY: { type: ControlType.Number, title: "Focus Y", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, hidden: isPhotos, description: "Keep faces in frame: lower = show more of the top." },
@@ -736,10 +640,6 @@ addPropertyControls(PhotoStrip, {
                 focus2: { type: ControlType.Number, title: "Focus 2 X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50 },
                 photo3: { type: ControlType.ResponsiveImage, title: "Photo 3" },
                 focus3: { type: ControlType.Number, title: "Focus 3 X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50 },
-                video: { type: ControlType.File, title: "Clip", allowedFileTypes: ["mp4", "webm"], description: "Panel videos only. Vertical, muted, 6–10 s loop, about 720×1280, 1–2 MB. Photo 1 = its first frame." },
-                phoneVideo: { type: ControlType.File, title: "Phone clip", allowedFileTypes: ["mp4", "webm"], description: "Panel videos only. Lighter copy (about 540×960, under 1 MB). Phone panels are narrow: cut it around the face if it moves." },
-                phonePoster: { type: ControlType.ResponsiveImage, title: "Phone poster", description: "Panel videos only. First frame of the phone clip. Empty = Photo 1." },
-                phoneFocus: { type: ControlType.Number, title: "Phone focus X", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, description: "Panel videos only. Where the crop sits on phones." },
             },
         },
     },

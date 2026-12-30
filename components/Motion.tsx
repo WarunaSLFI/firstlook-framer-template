@@ -24,21 +24,32 @@ function whenInView(el: Element, cb: () => void, margin = "0px 0px -10% 0px") {
     return () => io.disconnect()
 }
 
+// "Pause motion" (MotionPause.tsx) marks <html>. The phone's button lives in the menu, so after a
+// reload the photo reveals set the mark themselves when the visitor's choice is still "paused".
+const PAUSED = 'html[data-firstlook-motion="paused"]'
+function keepPaused() {
+    try {
+        if (sessionStorage.getItem("firstlook-motion") === "paused") document.documentElement.setAttribute("data-firstlook-motion", "paused")
+    } catch {}
+}
+
 const motionOk = () => typeof window !== "undefined" && window.matchMedia(MOTION_OK).matches
 const all = (mark: string) => Array.from(document.querySelectorAll<HTMLElement>("." + mark))
 const withMark = (props: any, mark: string) => ({ ...props, className: `${props.className || ""} ${mark}` })
 
 // 1. Image reveal: put on the clipping frame (the image's parent).
 // A curtain opens upward: clip-path inset(12% 0 0 0) to 0 over 900ms.
+// Reduced motion and Pause motion: the photo simply shows.
 export function clipReveal(Component: any): ComponentType<any> {
     return (props: any) => {
         const mark = useMarker("fl-clip-")
         useEffect(() => {
             if (!motionOk()) return
+            keepPaused()
             const stops = all(mark).map((el) => whenInView(el, () => el.classList.add("fl-open")))
             return () => stops.forEach((s) => s())
         }, [mark])
-        const css = `@media ${MOTION_OK}{.${mark}{clip-path:inset(12% 0% 0% 0%);transition:clip-path 900ms ${EASE_CURTAIN}}.${mark}.fl-open{clip-path:inset(0% 0% 0% 0%)}}`
+        const css = `@media ${MOTION_OK}{.${mark}{clip-path:inset(12% 0% 0% 0%);transition:clip-path 900ms ${EASE_CURTAIN}}.${mark}.fl-open{clip-path:inset(0% 0% 0% 0%)}${PAUSED} .${mark}{clip-path:inset(0% 0% 0% 0%);transition:none}}`
         return (
             <>
                 <style>{css}</style>
@@ -58,10 +69,11 @@ export function imageDrift(Component: any): ComponentType<any> {
         const mark = useMarker("fl-drift-")
         useEffect(() => {
             if (!motionOk()) return
+            keepPaused()
             const stops = all(mark).map((el) => whenInView(el.parentElement || el, () => el.classList.add("fl-settled")))
             return () => stops.forEach((s) => s())
         }, [mark])
-        const css = `@media ${MOTION_OK}{.${mark}{transform-origin:50% 0%;scale:1.07;transition:scale 1100ms ${EASE_OUT};will-change:scale}.${mark}.fl-settled{scale:1}}`
+        const css = `@media ${MOTION_OK}{.${mark}{transform-origin:50% 0%;scale:1.07;transition:scale 1100ms ${EASE_OUT};will-change:scale}.${mark}.fl-settled{scale:1}${PAUSED} .${mark}{scale:1;transition:none}}`
         return (
             <>
                 <style>{css}</style>
@@ -74,7 +86,6 @@ export function imageDrift(Component: any): ComponentType<any> {
 // 3. Masked line reveal for serif headings (not the hero headline, so it paints at once).
 // Each line rises 14px and fades in inside its mask over 700ms, once, when it scrolls into view;
 // each new line starts 80ms after the one above. Pause motion shows the heading in place.
-const PAUSED = 'html[data-firstlook-motion="paused"]'
 const LINES_CSS = `@media ${MOTION_OK}{.fl-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .2em;margin:-.14em -.04em -.2em}.fl-word{display:inline-block;transform:translateY(14px);opacity:0;transition:transform 700ms ${EASE_OUT},opacity 700ms ${EASE_OUT}}.fl-in .fl-word{transform:none;opacity:1}${PAUSED} .fl-word{transform:none;opacity:1;transition:none}}`
 
 export function maskedLines(Component: any): ComponentType<any> {
@@ -134,7 +145,7 @@ export function maskedLines(Component: any): ComponentType<any> {
 // scales 1.00 to 1.04 over 800ms. The frame, title and buttons never move.
 // storyZoom also shows a cream "View story" label that follows the pointer (desktop only).
 // Off on touch screens; reduced motion and Pause motion keep the photo still (the label still shows).
-const CURSOR_LABEL_CSS = "position:absolute;left:0;top:0;z-index:5;pointer-events:none;padding:7px 12px;border-radius:4px;background:#F3EFE8;color:#24201C;font:400 12px/1.4 var(--fl-text-font,'Lato','Lato Placeholder',sans-serif);letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity 250ms " + EASE_OUT
+const CURSOR_LABEL_CSS = "position:absolute;left:0;top:0;z-index:5;pointer-events:none;padding:7px 12px;border-radius:4px;background:#F3EFE8;color:#24201C;font:400 13px/1.4 var(--fl-text-font,'Lato','Lato Placeholder',sans-serif);letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity 250ms " + EASE_OUT
 
 function makeZoom(Component: any, label: string): ComponentType<any> {
     return (props: any) => {

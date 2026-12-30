@@ -122,22 +122,6 @@ function useReducedMotion() {
     return reduce
 }
 
-// True once the element is on screen or within `margin` of it; stays true after that.
-function useNear(ref: React.RefObject<HTMLElement>, margin = "200px") {
-    const [near, setNear] = React.useState(false)
-    React.useEffect(() => {
-        const el = ref.current
-        if (!el || near) return
-        if (typeof IntersectionObserver === "undefined") return setNear(true)
-        const io = new IntersectionObserver((e) => {
-            if (e.some((x) => x.isIntersecting)) setNear(true)
-        }, { rootMargin: margin })
-        io.observe(el)
-        return () => io.disconnect()
-    }, [near, margin])
-    return near
-}
-
 // The card to dim: climb from the preview until the parent also holds another preview of the same group.
 function cardOf(el: HTMLElement, group: string) {
     const others = Array.from(document.querySelectorAll<HTMLElement>(`[data-fl-group="${group}"]`)).filter((o) => o !== el)
@@ -148,7 +132,7 @@ function cardOf(el: HTMLElement, group: string) {
 }
 
 export default function FilmPreview(props) {
-    const { photo1, photo2, photo3, photo4, focus, mode, hoverPhotos, title, storyLink, opensWhat, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style, scrollStory, storyMotion, pinDistance, trackLayer, clip, phoneClip } = props
+    const { photo1, photo2, photo3, photo4, focus, mode, hoverPhotos, title, storyLink, opensWhat, label, group, dim, fade, hold, zoom, delay, openOnClick, tagColor, tagFill, tagLine, imageSizes, style, scrollStory, storyMotion, pinDistance, trackLayer } = props
     const photos: Img[] = [photo1, photo2, photo3, photo4].filter((p) => p && p.src)
     const n = photos.length
     const loopMode = mode === "loop"
@@ -161,8 +145,8 @@ export default function FilmPreview(props) {
     const [canHover, setCanHover] = React.useState(false)
     const [hovering, setHovering] = React.useState(false)
     const [ready, setReady] = React.useState(false) // photos 2-4 mounted
-    const [cur, setCur] = React.useState(0)
-    const [prev, setPrev] = React.useState(-1)
+    const [at, setCur] = React.useState(0)
+    const [from, setPrev] = React.useState(-1)
     const [runs, setRuns] = React.useState<number[]>([0, 0, 0, 0])
     const onScreen = React.useRef(true)
     // Ask the browser for an image as wide as this element (not the whole screen).
@@ -184,6 +168,10 @@ export default function FilmPreview(props) {
     }, [])
 
     const animate = !reduce && !isCanvas
+    // Loop mode standing still (Pause motion, reduced motion): photo 1, whatever photo was showing.
+    const still = loopMode && !animate
+    const cur = still ? 0 : at
+    const prev = still ? -1 : from
     const trigger = mode === "trigger"
     // Scroll story: pinned scroll steps on desktop/tablet, a slow auto crossfade on phones.
     const [saveData, setSaveData] = React.useState(false)
@@ -253,7 +241,11 @@ export default function FilmPreview(props) {
         setStory({ shown: next, prev: s.shown, turn: ns.turn, dir: stepRef.current && next < s.shown ? -1 : 1 })
         if (next !== target) gate.current = setTimeout(commit, MIN_HOLD + 10)
     }, [])
-    React.useEffect(() => () => clearTimeout(gate.current), [])
+    // The card is gone: no timer, and no photo that is still decoding may start a new one.
+    React.useEffect(() => () => {
+        clearTimeout(gate.current)
+        decodeJob.current++
+    }, [])
     const cycling = !trigger && animate && n > 1 && (loopMode || (hoverPhotos !== false && canHover && hovering))
 
     // Loop mode: mount photos 2-4 after the page has loaded. Hover mode: on first hover.
@@ -355,18 +347,33 @@ export default function FilmPreview(props) {
     React.useEffect(() => {
         if (!storyOn || scrollMode || !ready) return
         let seen = 0
-        let last = performance.now()
-        const timer = setInterval(() => {
+        let last = 0
+        let timer: any = 0
+        const tick = () => {
             const now = performance.now()
-            if (!document.hidden && onScreen.current) seen += now - last
+            if (!document.hidden) seen += now - last
             last = now
             if (seen >= 3000 + WIPE * 1000) {
                 seen = 0
                 want.current = (live.current.shown + 1) % n
                 commit()
             }
-        }, 200)
-        return () => clearInterval(timer)
+        }
+        const run = (on: boolean) => {
+            clearInterval(timer)
+            timer = 0
+            if (!on) return
+            last = performance.now()
+            timer = setInterval(tick, 200)
+        }
+        const el = ref.current
+        const io = el && typeof IntersectionObserver !== "undefined" ? new IntersectionObserver((e) => run(e[e.length - 1].isIntersecting)) : null
+        if (io && el) io.observe(el)
+        else run(true)
+        return () => {
+            io?.disconnect()
+            run(false)
+        }
     }, [storyOn, scrollMode, ready, n, commit, WIPE])
 
     // Reveal on enter: the photo frame opens softly (inset clip + 1.04 → 1.00) the first time it
@@ -428,10 +435,6 @@ export default function FilmPreview(props) {
     }, [story.turn])
     const shown = storyOn && ready ? story.shown : 0
 
-    // Clip: mounted only when wanted (near the screen after load, or the first hover), then it
-    // plays while on screen / hovered and pauses otherwise. It fades in over the photo once it
-    // really plays, so a slow network only ever shows the photo.
-    const near = useNear(ref)
     const [pageLoaded, setPageLoaded] = React.useState(false)
     React.useEffect(() => {
         if (document.readyState === "complete") return setPageLoaded(true)
@@ -439,52 +442,6 @@ export default function FilmPreview(props) {
         window.addEventListener("load", go, { once: true })
         return () => window.removeEventListener("load", go)
     }, [])
-    const clipSrc = (!wide && phoneClip) || clip || ""
-    const clipOk = !!clipSrc && animate && !saveData && !trigger
-    const clipWant = clipOk && (loopMode ? near && pageLoaded : canHover && hovering)
-    const [clipMounted, setClipMounted] = React.useState(false)
-    const [clipShown, setClipShown] = React.useState(false)
-    const vid = React.useRef<HTMLVideoElement>(null)
-    React.useEffect(() => {
-        if (clipWant) setClipMounted(true)
-    }, [clipWant])
-    React.useEffect(() => {
-        if (!clipOk) {
-            setClipMounted(false)
-            setClipShown(false)
-        }
-    }, [clipOk])
-    React.useEffect(() => {
-        const v = vid.current
-        const el = ref.current
-        if (!v || !el || !clipMounted) return
-        v.muted = true
-        let inView = true
-        const sync = () => {
-            const go = (loopMode ? inView : hovering) && !document.hidden
-            if (go) v.play()?.catch(() => {})
-            else {
-                v.pause()
-                setClipShown(false)
-            }
-        }
-        // Loop mode: play only while the card is on screen.
-        const io = loopMode && typeof IntersectionObserver !== "undefined" ? new IntersectionObserver((e) => {
-            inView = e.some((x) => x.isIntersecting)
-            sync()
-        }) : null
-        if (io) inView = false
-        const onPlaying = () => setClipShown(true)
-        v.addEventListener("playing", onPlaying)
-        document.addEventListener("visibilitychange", sync)
-        io?.observe(el)
-        sync()
-        return () => {
-            io?.disconnect()
-            v.removeEventListener("playing", onPlaying)
-            document.removeEventListener("visibilitychange", sync)
-        }
-    }, [clipMounted, loopMode, hovering, clipSrc])
 
     // Zoom on photo 1 from the start in loop mode.
     React.useEffect(() => {
@@ -516,7 +473,7 @@ export default function FilmPreview(props) {
     React.useEffect(() => {
         if (!cycling || !ready) {
             // Hover mode: fade back to the card's own still when the pointer leaves.
-            if (!loopMode && !hovering && cur !== 0) {
+            if (still || (!loopMode && !hovering && cur !== 0)) {
                 setPrev(-1)
                 setCur(0)
             }
@@ -752,7 +709,7 @@ export default function FilmPreview(props) {
                                 transformOrigin: `${p.positionX || focus + "%"} ${p.positionY || "50%"}`,
                                 zIndex: active ? 2 : leaving ? 1 : 0,
                                 opacity: active || leaving ? 1 : 0,
-                                transition: active && (k > 0 || run > 1 || !loopMode) ? `opacity ${hFade}s ${FADE_EASE}` : "none",
+                                transition: !still && active && (k > 0 || run > 1 || !loopMode) ? `opacity ${hFade}s ${FADE_EASE}` : "none",
                                 animation: anim,
                                 "--fp-z": String(single ? Math.min(zoom, 1.06) : loopMode ? zoom : 1 + (zoom - 1) * 0.6),
                                 "--fp-dx": `${dir * 1.2}%`,
@@ -765,31 +722,6 @@ export default function FilmPreview(props) {
                     />
                 )
             })}
-            {clipMounted ? (
-                <video
-                    ref={vid}
-                    src={clipSrc}
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
-                    disablePictureInPicture
-                    aria-hidden="true"
-                    tabIndex={-1}
-                    style={{
-                        position: "absolute",
-                        inset: 0,
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        objectPosition: `${photo1?.positionX || focus + "%"} ${photo1?.positionY || "50%"}`,
-                        zIndex: 3,
-                        opacity: clipShown ? 1 : 0,
-                        transition: `opacity ${loopMode ? 0.8 : 0.4}s ${FADE_EASE}`,
-                        pointerEvents: "none",
-                    }}
-                />
-            ) : null}
             {label && canHover && opens ? (
                 <div
                     ref={tag}

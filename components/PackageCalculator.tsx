@@ -178,7 +178,12 @@ export default function PackageCalculator(props) {
                 <Link href={`${formLink}#${hash}`}>
                 <a href={`${formLink}#${hash}`} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10, minHeight: 48, padding: "12px 22px", borderRadius: 4, background: buttonFill, color: buttonText, textDecoration: "none", fontFamily: font, fontSize: 16, fontWeight: 400, lineHeight: 1.7, boxSizing: "border-box" }}>
                     <span className="fl-u">{buttonLabel}</span>
-                    <span aria-hidden className="fl-arrow" style={{ fontSize: 14 }}>↗</span>
+                    <span aria-hidden className="fl-arrow">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
+                            <path d="M6 18L13.125 10.875" />
+                            <path d="M8.25 6H18V15.75Z" />
+                        </svg>
+                    </span>
                 </a>
                 </Link>
                 {note ? <p style={{ ...small, fontSize: 14 }}>{note}</p> : null}
@@ -239,7 +244,7 @@ addPropertyControls(PackageCalculator, {
             type: ControlType.Object,
             controls: {
                 name: { type: ControlType.String, title: "Name", defaultValue: "Second photographer" },
-                price: { type: ControlType.Number, title: "Price €", defaultValue: 350, min: 0, step: 50, displayStepper: true },
+                price: { type: ControlType.Number, title: "Price €", defaultValue: 700, min: 0, step: 50, displayStepper: true },
                 perHour: { type: ControlType.Boolean, title: "Per hour", defaultValue: false },
                 condition: { type: ControlType.String, title: "Condition", defaultValue: "", placeholder: "if the venue allows", description: "Optional. Shown after the price or after \"Included in …\"." },
             },

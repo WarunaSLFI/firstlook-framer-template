@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react"
 import { addPropertyControls, ControlType, RenderTarget, Link } from "framer"
 
 interface Still {
@@ -20,6 +20,7 @@ interface Props {
     showCaptions: boolean
     captionColor: string
     fadeEdges: boolean
+    ringColor: string
     style?: CSSProperties
 }
 
@@ -29,6 +30,8 @@ const toRad = (d: number) => (d * Math.PI) / 180
 
 /**
  * Film Wall: a draggable, slowly drifting wall of film stills, curved like the inside of a cylinder.
+ * It only works while it is on screen and something moves (the drift, a drag or its glide), so it costs
+ * nothing off screen, where it is hidden, with reduced motion or with "Pause motion".
  *
  * @framerSupportedLayoutWidth any-prefer-fixed
  * @framerSupportedLayoutHeight fixed
@@ -47,6 +50,7 @@ export default function FilmWall(props: Props) {
         showCaptions = true,
         captionColor = "#E8E2D6",
         fadeEdges = true,
+        ringColor = "#8A8278",
         style,
     } = props
 
@@ -71,6 +75,9 @@ export default function FilmWall(props: Props) {
     // The wall holds still while keyboard focus is inside it, so a focused link never drifts away.
     const focused = useRef(false)
     const perspective = ringRadius * 1.25
+    const root = useRef<HTMLDivElement>(null)
+    const wake = useRef<() => void>(() => {}) // starts the loop again after it went to sleep
+    const mark = "fl-wall-" + useId().replace(/[^a-zA-Z0-9]/g, "")
 
     useEffect(() => {
         if (typeof window === "undefined" || !window.matchMedia) return
@@ -114,7 +121,9 @@ export default function FilmWall(props: Props) {
         layout()
         if (isCanvas) return
         let raf = 0
-        let prev = performance.now()
+        let prev = 0
+        let seen = false
+        const moving = () => !!dragging.current || Math.abs(velocity.current) > 0.01 || (!reduced && !focused.current && drift !== 0)
         const tick = (now: number) => {
             const dt = Math.min(0.05, (now - prev) / 1000)
             prev = now
@@ -126,10 +135,32 @@ export default function FilmWall(props: Props) {
                 if (!reduced && !focused.current) offset.current -= drift * dt
             }
             layout()
+            raf = seen && moving() ? requestAnimationFrame(tick) : 0
+        }
+        const start = () => {
+            if (raf || !seen || !moving()) return
+            prev = performance.now()
             raf = requestAnimationFrame(tick)
         }
-        raf = requestAnimationFrame(tick)
-        return () => cancelAnimationFrame(raf)
+        wake.current = start
+        const el = root.current
+        let io: IntersectionObserver | null = null
+        if (el && typeof IntersectionObserver !== "undefined") {
+            // A hidden wall (display: none) never counts as on screen.
+            io = new IntersectionObserver((e) => {
+                seen = e[e.length - 1].isIntersecting
+                start()
+            }, { rootMargin: "100px" })
+            io.observe(el)
+        } else {
+            seen = true
+            start()
+        }
+        return () => {
+            io?.disconnect()
+            cancelAnimationFrame(raf)
+            wake.current = () => {}
+        }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isCanvas, reduced, drift, ringRadius, panelAngle, span, items.length])
 
@@ -139,6 +170,7 @@ export default function FilmWall(props: Props) {
         if (!draggable || isCanvas) return
         dragging.current = { x: e.clientX, last: e.clientX, t: performance.now(), moved: 0 }
         velocity.current = 0
+        wake.current()
     }
     const onPointerMove = (e: React.PointerEvent) => {
         const d = dragging.current
@@ -172,6 +204,7 @@ export default function FilmWall(props: Props) {
     const onKeyDown = (e: React.KeyboardEvent) => {
         if (e.key === "ArrowLeft") velocity.current += 60
         if (e.key === "ArrowRight") velocity.current -= 60
+        wake.current()
     }
 
     const mask = fadeEdges
@@ -180,6 +213,8 @@ export default function FilmWall(props: Props) {
 
     return (
         <div
+            ref={root}
+            className={mark}
             role="region"
             aria-roledescription="carousel"
             aria-label="Wedding photos. Drag or use the arrow keys to look around."
@@ -191,7 +226,9 @@ export default function FilmWall(props: Props) {
             onKeyDown={onKeyDown}
             onFocus={() => (focused.current = true)}
             onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node)) focused.current = false
+                if (e.currentTarget.contains(e.relatedTarget as Node)) return
+                focused.current = false
+                wake.current()
             }}
             style={{
                 position: "relative",
@@ -199,18 +236,16 @@ export default function FilmWall(props: Props) {
                 height: "100%",
                 minWidth: 200,
                 minHeight: 120,
-                overflow: "hidden",
-                perspective: `${perspective}px`,
-                perspectiveOrigin: "50% 50%",
                 cursor: draggable ? "grab" : "default",
                 touchAction: "pan-y",
                 userSelect: "none",
-                WebkitMaskImage: mask,
-                maskImage: mask,
                 outline: "none",
                 ...style,
             }}
         >
+            {/* Focus rings for keyboard users. The wall's ring is drawn inside its own box, above the photos, so nothing cuts it. */}
+            <style>{`.${mark}:focus-visible::after{content:"";position:absolute;inset:0;z-index:2;border:2px solid ${ringColor};border-radius:4px;pointer-events:none}.${mark} a:focus-visible{outline:2px solid ${ringColor};outline-offset:2px}`}</style>
+            <div style={{ position: "absolute", inset: 0, overflow: "hidden", perspective: `${perspective}px`, perspectiveOrigin: "50% 50%", WebkitMaskImage: mask, maskImage: mask }}>
             <div
                 style={{
                     position: "absolute",
@@ -310,6 +345,7 @@ export default function FilmWall(props: Props) {
                     )
                 })}
             </div>
+            </div>
         </div>
     )
 }
@@ -339,4 +375,5 @@ addPropertyControls(FilmWall, {
     showCaptions: { type: ControlType.Boolean, title: "Captions", defaultValue: true },
     captionColor: { type: ControlType.Color, title: "Caption", defaultValue: "#E8E2D6", hidden: (p: Props) => !p.showCaptions },
     fadeEdges: { type: ControlType.Boolean, title: "Fade Edges", defaultValue: true },
+    ringColor: { type: ControlType.Color, title: "Focus ring", defaultValue: "#8A8278", description: "The line around the wall for keyboard users. Use the Text colour style." },
 })
