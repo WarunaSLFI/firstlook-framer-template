@@ -18,7 +18,7 @@ Check the page (or the whole site) and reply with a short list: OK or Fix, with 
 - **Shadows:** only the one overlay shadow, on overlays and menus. Cards are flat.
 - **Colour:** one champagne accent, used sparingly. At most one cream band per page.
 - **Spacing:** 112 / 88 / 72px between sections (desktop / tablet / phone) on every page except Home, and 112 / 88 / 72px before the closing band. Each section carries its top padding and 0 bottom; only the last section before the band has a bottom padding. No double paddings.
-- **Motion:** soft and slow. With reduced motion on (Site Settings keeps "respect reduced motion" on), the hero Photo Strip shows its first photos still, card crossfades, the social strip zoom, the scroll cue and the Story Wall drift stop. "Pause motion" stops the same loops. No video or audio files anywhere; stories are photos unless a Film URL is set.
+- **Motion:** soft and slow. With reduced motion on (Site Settings keeps "respect reduced motion" on), the hero Photo Strip shows its first photos still, the story photo slides, the social strip zoom, the scroll cue and the Story Wall drift stop. "Pause motion" stops the same loops. No video or audio files anywhere; stories are photos unless a Film URL is set.
 - **Clean file:** no layers or sections hidden on every breakpoint. Delete what is not used, never just hide it (hiding on one breakpoint for a phone layout is fine).
 - **Images:** real-looking photos with the same film grade, and every image has alt text.
 - **Calm Home:** Hero, Meet the studio, sample press titles, Recent stories, Package Cards (full card details), Kind words, How it works, social strip, short FAQ, closing CTA. No stat counters or marquees on Home.

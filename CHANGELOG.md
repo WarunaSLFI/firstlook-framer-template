@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 · Journal covers and About photo
+
+- Three Journal posts have a new cover photo ("How to plan your day for better wedding photos", "Why we stay quiet during the vows", "Elopement or small wedding"), with new alt text and focus points. List cards, post pages, "More stories" and the share image of each post follow the cover.
+- About: new photo at "Every moment kept", with new alt text.
+- Skills `/calm-check` and `/speed-check`: the words now match the sliding story photos. Layout, page heights and all page texts are unchanged.
+
 ## 2026-12-30 · Elin & Viktor photo update
 
 - The photos of the demo story Elin & Viktor are replaced by a new set (cover, photos 2 to 4, the gallery and the Story Wall cards on Stories and the Design System), with new alt text and focus points.
