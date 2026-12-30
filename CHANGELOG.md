@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 · Five demo stories
+
+- The demo story Beatriz & Tiago is removed. Five stories stay: Inês & Daniel, Maya & Jonah, Sofia & Rui, Clara & Oliver, Elin & Viktor. The lists and the lightbox counter follow the collection by themselves.
+- Fixed: the last story now really shows the first story as its next story (the "First Story" section stayed hidden before).
+- Story Wall: still 8 cards on Stories and 6 on the Design System. The free card shows Sofia & Rui (photo 2), and two cards on Stories swapped places so a couple is never next to itself.
+- The old link page `/films/hannah-theo` is removed with its story. The other old links still forward.
+
 ## 2026-12-30 · Story photos slide
 
 - Photos of one story now slide instead of wiping or fading: the next photo comes in from the right while the old one leaves to the left, side by side (Previous goes the other way; last to first keeps going forward). Calm, 0.85 to 0.9s, soft ease in and out, no bounce.

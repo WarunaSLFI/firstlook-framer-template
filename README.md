@@ -10,7 +10,7 @@ The demo studio is **Hollis & Wren**, a fictional two-person team in Lisbon that
 
 ## What's in the template
 
-- **16 page layouts:** 14 static pages (Home, Stories, Packages, About, Enquire, Thank-you, Journal, Privacy, Terms, Licences, 404, How to edit, Design system, Components) and 2 CMS pages (Story, Journal post), plus two tiny forward pages for old links
+- **16 page layouts:** 14 static pages (Home, Stories, Packages, About, Enquire, Thank-you, Journal, Privacy, Terms, Licences, 404, How to edit, Design system, Components) and 2 CMS pages (Story, Journal post), plus three tiny forward pages for old links
 - **2 CMS collections:** Stories and Journal, so it fits Framer's Basic plan
 - **Photo hero:** four tall couple photos side by side on desktop (2 on tablet). On phones it is one full-width photo that slides through all four (swipe works; it stays still for reduced motion and Pause motion). Each photo has its own Focus X, so faces stay whole.
 - **Photos only:** the demo has no video or audio files, so pages stay light and fast. View the story opens the story lightbox.

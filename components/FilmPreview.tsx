@@ -499,7 +499,7 @@ export default function FilmPreview(props) {
         return () => io.disconnect()
     }, [])
 
-    // Register for the lightbox (Previous / Next / Story 1 of 6).
+    // Register for the lightbox (Previous / Next / story counter).
     React.useEffect(() => {
         const el = ref.current
         if (!el || isCanvas || !opens || first || !n) return

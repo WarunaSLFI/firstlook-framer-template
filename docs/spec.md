@@ -21,7 +21,7 @@ Status: **built, in final pre-launch checks.** This spec describes the template 
 
 ## 2. Sitemap
 
-16 page layouts: 14 static pages and 2 CMS pages, plus two tiny forward pages.
+16 page layouts: 14 static pages and 2 CMS pages, plus three tiny forward pages.
 
 | Page | Path | Indexed |
 |---|---|---|
@@ -42,7 +42,7 @@ Status: **built, in final pre-launch checks.** This spec describes the template 
 | Design System | `/design-system` | no |
 | Components | `/components` | no |
 | Forward: old enquiry link | `/inquire` → `/enquire` (keeps the package choice) | no |
-| Forward: old story links | `/films/clara-amir`, `/films/elena-marta`, `/films/hannah-theo` → the couple's new `/stories/…` page | no |
+| Forward: old story links | `/films/clara-amir`, `/films/elena-marta` → the couple's new `/stories/…` page | no |
 
 Forward pages exist because the free plan has no redirects. They are noindex and stay out of the sitemap.
 
@@ -118,12 +118,12 @@ List of posts (category · date · read time on one line). Post: Reading Line, h
 
 ## 4. CMS (2 collections)
 
-### 4.1 Stories (6 demo stories)
+### 4.1 Stories (demo stories)
 Title, Slug, Venue, Location, Date, Type (Wedding / Elopement / Destination), Runtime, Shot on, Featured, Cover (F1, also the share image), Photo 2–4 (F2–F4), Scope cover, Summary, The day, What we loved, The edit (rich text), Gallery (the other photos of the day, never the cover again; the demo uses F3, F2, F4), Couple quote, SEO description, Music, Camera, Vendors, Film URL. Runtime, Music and Film URL are only for the optional film link and stay empty in the demo.
 
 Every image has alt text and a focal point on the faces; code components crop around it.
 
-Demo couples: Inês & Daniel (Quinta da Regaleira, Sintra), Maya & Jonah (Old Marylebone Town Hall, London), Clara & Oliver (a wooden chapel in Røros, Norway, in winter), Sofia & Rui (a museum courtyard in Porto), Elin & Viktor (the granite shore at Smögen, Sweden) and Beatriz & Tiago (Alfama, Lisbon). Old story links /films/elena-marta and /films/hannah-theo forward to the new pages.
+Demo couples: Inês & Daniel (Quinta da Regaleira, Sintra), Maya & Jonah (Old Marylebone Town Hall, London), Clara & Oliver (a wooden chapel in Røros, Norway, in winter), Sofia & Rui (a museum courtyard in Porto) and Elin & Viktor (the granite shore at Smögen, Sweden). Add as many as you like: the lists, the lightbox counter and the next story links follow the collection. Old story links /films/clara-amir and /films/elena-marta forward to the new pages.
 
 ### 4.2 Journal (4 demo posts)
 Title, Slug, Category, Date, Read time, Cover, Excerpt, Body (rich text), SEO title, SEO description. The page title is "SEO title · studio name" and stays under 60 characters.
@@ -287,14 +287,14 @@ Checked at 320, 360, 390, 834, 1024 and 1440px in light and dark.
 - Every indexed page has its own title (under 60 characters, ending in " · studio name") and description (under 155).
 - Stories and Journal pages build theirs from the CMS (Title or SEO title, plus SEO description) and use the Cover as the share image.
 - Default share image 1200 × 630 and an H&W monogram favicon for light and dark tabs.
-- noindex and out of the sitemap: How to edit, Design System, Components, thank-you, 404 and the two forward pages.
+- noindex and out of the sitemap: How to edit, Design System, Components, thank-you, 404 and the three forward pages.
 - One H1 per page; decorative text is never a heading.
 
 ---
 
 ## 13. Plan and limits
 
-- **Basic plan is enough** for a custom domain: 16 page layouts (18 pages counting the two forward pages, limit 30) and 2 CMS collections (limit 2).
+- **Basic plan is enough** for a custom domain: 16 page layouts (19 pages counting the three forward pages, limit 30) and 2 CMS collections (limit 2).
 - The free plan works for trying it on a framer.app address.
 - **Not included** (possible later paid edition): venues CMS, booked-dates calendar, local SEO pages and demo film playback.
 - **Not planned:** RSVP features.
