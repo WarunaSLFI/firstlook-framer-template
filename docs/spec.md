@@ -147,6 +147,7 @@ Light is the default; one toggle switches the whole site. A head script applies 
 ### 5.2 Fonts and text styles (12)
 - **Instrument Serif** for headings, **Lato** for everything else, **Italiana** only for the wordmark. No mono font.
 - Display 144 / 104 / 60 (hero only), Heading 1 84 / 68 / 46, Heading 2 52 / 44 / 36, Heading 3 30 / 28 / 24, Heading 4 24.
+- Display Joined and Heading 1 to 3 Joined: the same sizes with letter spacing 0, so the font joins "fi". For couple names and a few titles.
 - Body Large 19 / 18 / 18, Body 16, Small 14 (Lato 400). Label 13, 400, uppercase, +0.15em, 1.4 line height. Button 16, 400, 1.6. Small text inside the code components uses the same font through one CSS variable, `--fl-text-font` (fallback Lato 400, labels 13px).
 - Wordmark (Italiana 112 / 84 / 34) and Header Wordmark (phone) 22, 15 below 341px.
 - One italic word per page, in the main heading.

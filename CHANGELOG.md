@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 · Joined letters in couple names
+
+- Fixed: in names like "Sofia" the f and the dot of the i touched. Couple names now have letter spacing 0, so Instrument Serif joins "fi" by itself. It works for your own names too.
+- Four new text styles: Display Joined, Heading 1 Joined, Heading 2 Joined and Heading 3 Joined. They are the same as Display and Heading 1 to 3, only with letter spacing 0. If you change the size or font of a heading style, change its Joined style too.
+- Used on the story page title, the next story, story rows and cards, the index list, small Journal cards, the Stories title, "35mm film" on Packages and two Design System titles. Page heights, photos and texts are unchanged.
+
 ## 2026-12-30 · New share image
 
 - The site has a new share image (link previews): the couple from the Home hero beside the wordmark and the headline, in the light look. It is set in Site Settings, so every page without its own picture uses it. Story and Journal pages still use their cover.
