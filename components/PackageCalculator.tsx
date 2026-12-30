@@ -16,17 +16,6 @@ export default function PackageCalculator(props) {
     const uid = React.useId().replace(/:/g, "")
     const [pick, setPick] = React.useState(Math.min(1, Math.max(0, pk.length - 1)))
     const [chosen, setChosen] = React.useState<Record<number, number>>({})
-    const root = React.useRef<HTMLDivElement>(null)
-    const [wide, setWide] = React.useState(true)
-
-    React.useEffect(() => {
-        const el = root.current
-        if (!el || typeof ResizeObserver === "undefined") return
-        const ro = new ResizeObserver((e) => setWide(e[0].contentRect.width >= 760))
-        ro.observe(el)
-        return () => ro.disconnect()
-    }, [])
-
     const current = pk[pick] || { name: "", price: 0, includes: "" }
     const included = (name: string) =>
         (current.includes || "")
@@ -85,17 +74,24 @@ export default function PackageCalculator(props) {
         setChosen((c) => ({ ...c, [i]: Math.max(0, Math.min(6, (c[i] || 0) + d)) }))
 
     return (
-        <div ref={root} className={`fl-calc-${uid}`} style={{ ...style, width: "100%", display: "grid", gridTemplateColumns: wide ? "minmax(0,1.4fr) minmax(0,1fr)" : "minmax(0,1fr)", gap: wide ? 48 : 32, color: textColor, boxSizing: "border-box" }}>
-            <style>{`.fl-calc-${uid} input:focus-visible + span, .fl-calc-${uid} button:focus-visible, .fl-calc-${uid} a:focus-visible{outline:2px solid ${textColor};outline-offset:2px}
+        <div className={`fl-calc-${uid}`} style={{ ...style, width: "100%", containerType: "inline-size", color: textColor, boxSizing: "border-box" }}>
+            {/* One or two columns is decided in CSS by the width of this box, so the height is right from the first frame
+                and links to a place further down the page (/packages#faq) land in the right spot. */}
+            <style>{`.fl-calc-${uid} .fl-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.fl-calc-${uid} .fl-packs,.fl-calc-${uid} .fl-adds{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.fl-calc-${uid} .fl-sum{padding:24px}
+@container (min-width:760px){.fl-calc-${uid} .fl-cols{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px}.fl-calc-${uid} .fl-packs{grid-template-columns:repeat(${Math.max(1, pk.length)},minmax(0,1fr))}.fl-calc-${uid} .fl-adds{grid-template-columns:repeat(2,minmax(0,1fr))}.fl-calc-${uid} .fl-sum{padding:32px}}
+.fl-calc-${uid} input:focus-visible + span, .fl-calc-${uid} button:focus-visible, .fl-calc-${uid} a:focus-visible{outline:2px solid ${textColor};outline-offset:2px}
 .fl-calc-${uid} .fl-arrow{display:inline-block;width:14px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .fl-calc-${uid} .fl-u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
 @media (hover:hover){.fl-calc-${uid} a:hover .fl-arrow{transform:translate(2px,-2px)}.fl-calc-${uid} a:hover .fl-u{background-size:100% 1px}.fl-calc-${uid} label:hover>span:first-of-type{border-color:${accentColor}}}
 @media (prefers-reduced-motion:reduce){.fl-calc-${uid} *{transition:none!important}}`}</style>
 
+            <div className="fl-cols">
             <div style={{ display: "flex", flexDirection: "column", gap: 32, minWidth: 0 }}>
                 <fieldset style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
                     <legend style={{ ...label, marginBottom: 14 }}>Package</legend>
-                    <div style={{ display: "grid", gridTemplateColumns: wide ? `repeat(${Math.max(1, pk.length)}, minmax(0,1fr))` : "minmax(0,1fr)", gap: 10 }}>
+                    <div className="fl-packs">
                         {pk.map((p, i) => (
                             <label key={i} style={{ ...box(i === pick), position: "relative" }}>
                                 <input type="radio" name={`pk-${uid}`} checked={i === pick} onChange={() => setPick(i)} style={sr} />
@@ -111,7 +107,7 @@ export default function PackageCalculator(props) {
 
                 <fieldset style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
                     <legend style={{ ...label, marginBottom: 14 }}>Add-ons</legend>
-                    <div style={{ display: "grid", gridTemplateColumns: wide ? "repeat(2, minmax(0,1fr))" : "minmax(0,1fr)", gap: 10 }}>
+                    <div className="fl-adds">
                         {ad.map((a, i) => {
                             const inc = included(a.name)
                             const price = showPrices ? (a.perHour ? `${euro(a.price || 0)} / hour` : euro(a.price || 0)) : ""
@@ -153,7 +149,7 @@ export default function PackageCalculator(props) {
                 </fieldset>
             </div>
 
-            <div style={{ alignSelf: "start", border: `1px solid ${lineColor}`, borderRadius: 6, padding: wide ? 32 : 24, display: "flex", flexDirection: "column", gap: 20, minWidth: 0, boxSizing: "border-box" }}>
+            <div className="fl-sum" style={{ alignSelf: "start", border: `1px solid ${lineColor}`, borderRadius: 6, display: "flex", flexDirection: "column", gap: 20, minWidth: 0, boxSizing: "border-box" }}>
                 <p style={label}>Your estimate</p>
                 <div aria-live="polite" aria-atomic="true" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                     <p style={{ ...body, fontFamily: serif, fontSize: 30, lineHeight: 1.15, fontWeight: 400 }}>
@@ -187,6 +183,7 @@ export default function PackageCalculator(props) {
                 </a>
                 </Link>
                 {note ? <p style={{ ...small, fontSize: 14 }}>{note}</p> : null}
+            </div>
             </div>
         </div>
     )

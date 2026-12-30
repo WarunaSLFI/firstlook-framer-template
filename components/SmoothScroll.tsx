@@ -25,8 +25,15 @@ export default function SmoothScroll({ smoothness }) {
         // Shared so other parts (Back to top) can scroll with Lenis.
         ;(window as any).__lenis = lenis
         let raf = 0
+        let left = -1 // where the last glide step put the page
         const loop = (t: number) => {
+            // Something else moved the page during a glide (a new page opened at its top, Back, a link to a section):
+            // let go of the old target, or the glide would pull the page away again.
+            if (lenis.isScrolling === "smooth" && left >= 0 && Math.abs(window.scrollY - left) > 2) {
+                lenis.scrollTo(window.scrollY, { immediate: true, force: true })
+            }
             lenis.raf(t)
+            left = lenis.isScrolling === "smooth" ? window.scrollY : -1
             raf = requestAnimationFrame(loop)
         }
         raf = requestAnimationFrame(loop)

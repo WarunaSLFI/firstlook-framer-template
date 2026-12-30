@@ -180,8 +180,10 @@ export default function PackagePrefill(props) {
     React.useEffect(() => {
         if (isCanvas) return
         const onClick = (e: MouseEvent) => sameLinkToForm(e, fieldName)
-        document.addEventListener("click", onClick, true)
-        return () => document.removeEventListener("click", onClick, true)
+        // On window, not document: a published Framer site delays click listeners on document,
+        // and then it is too late to stop the link from jumping to the top of the page.
+        window.addEventListener("click", onClick, true)
+        return () => window.removeEventListener("click", onClick, true)
     }, [fieldName, isCanvas])
 
     if (isCanvas) {

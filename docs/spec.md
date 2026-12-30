@@ -100,7 +100,7 @@ Heading "Ask about your date." and the form:
 - One true thing about you two (optional).
 - Consent checkbox (required) and "Send enquiry" (Sending / Sent / Error states; error reads "Something went wrong. Try again."). Redirects to `/enquire/thank-you`.
 
-Beside the form (sticky on desktop): What happens next 01 / 02 / 03 (the only numbered list on the site) and "Prefer email?" with the studio email from Studio Email. The "Other ways" section below the form is hidden: it holds two optional contact cards (Instagram, WhatsApp) for studios that want them. On this page, a button that links to the page itself (the closing band, the header) scrolls to the form.
+Beside the form (sticky on desktop): What happens next 01 / 02 / 03 (the only numbered list on the site) and "Prefer email?" with the studio email from Studio Email. The "Other ways" section below the form is hidden: it holds two optional contact cards (Instagram, WhatsApp) for studios that want them. On this page, a button that links to the page itself (the closing band, the header) scrolls to the form. Links from a package, the calculator or a month open the page at the top: the three layers with a package id have a top scroll margin of 4000px.
 
 ### 3.7 Enquiry sent (`/enquire/thank-you`, noindex)
 Thank-you message and "While you wait" links (stories, packages, journal).
@@ -216,7 +216,7 @@ Hover never moves or resizes a box:
 - Easing cubic-bezier(0.22, 1, 0.36, 1); cubic-bezier(0.76, 0, 0.24, 1) for curtains, the menu and overlays. No bounce.
 - Section headings rise 14px line by line (0.7s, 80ms per line, once), not the hero H1. The hero H1 waits for its font (1.2s at most) so nothing shifts.
 - Images: clip-path reveal settling from 1.07 to 1. Story and journal cards: photo-only zoom 1.00 → 1.04 (0.8s) inside the frame, a cream "View story" label on desktop and a "View story →" link on touch.
-- Pages crossfade in 0.4s. Smooth scroll (off for reduced motion, paused in overlays).
+- Pages crossfade in 0.4s. Smooth scroll (off for reduced motion, paused in overlays, lets go of its target when a new page opens).
 - Photos of one story slide: the next photo comes in from the right while the old one leaves to the left, side by side, with a soft ease in and out and no bounce (Previous goes the other way; last to first keeps going forward). Story Rows with Story motion Auto: 0.9s, about every 4s. Story Lightbox: 0.85s (control "Slide"); moving on to another story is a 1.2s crossfade (control "Fade"). A photo only slides in once it is loaded and decoded. Reduced motion: Story Rows stay on photo 1, the lightbox uses a short fade (0.25s); Pause motion: photos change at once.
 - Gently moving: the phone hero slider (about every 4s, 0.7s slide), the story photo slides on Home, a slow zoom on Little moments and the Story Wall drift (only while the wall is on screen). The hero photos on desktop and tablet are still. No tickers or counters.
 - Reduced motion: everything still (the phone hero shows photo 1; swipe still works). **Pause motion** (header, phone menu) freezes the same loops for the visit.

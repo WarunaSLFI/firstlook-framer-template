@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-31 · The enquiry page opens at the top
+
+- "Ask about your date" on a package card, the calculator and the open months now always open Enquire at the top, with the package, month or estimate filled in. Before, a package button opened the page partway down.
+- Smooth scroll: a click while the page is still gliding no longer moves the next page.
+- On Enquire, a button that links to the same page scrolls to the form on the published site too.
+- Links to "Recent stories" on Home and to the FAQ on Packages land with the title clear of the header.
+- Package Calculator: one or two columns is now set in CSS. Same look.
+- Skill "packages": what a new package needs on the Enquire page.
+
 ## 2026-12-31 · Tablets held sideways, and guides that match
 
 - Home on a tablet held sideways (1000 to 1199px wide): all four main photos side by side, with the buttons beside the text, so the text sits under the faces and the hair is clear of the header. Photo Strip has a new control for it, "All sideways" (on by default). It uses the layer names in the hero, so keep them. Upright tablets, phones and desktop look the same as before.

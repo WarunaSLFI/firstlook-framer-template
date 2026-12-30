@@ -16,7 +16,7 @@ Where each thing lives:
 - **FAQ** (Packages, and the short FAQ on Home): the payments answer says the same deposit % as the calculator, the balance date and any instalments. No question repeated between Home and Packages; at most 6 on Packages.
 - **How it works** (Home and Packages): photographer count, delivery weeks and sneak peek timing match the cards.
 - **Deposit outside Packages:** the Enquire page ("What happens next", step 03), the Enquiry sent thank-you page and the Terms page (booking and cancellation) all repeat the deposit %. Change them with the calculator's Deposit %.
-- **Enquire form**: the Package select has one option per package name plus "Not sure yet". Card buttons link to /enquire#package-<name in lowercase with hyphens>, so a new or renamed package needs a matching option, or the prefill quietly does nothing. The Guest count and Budget ranges must not overlap ("€2,500 to €3,999", "€4,000 to €5,999") and should still make sense for the new prices.
+- **Enquire form**: the Package select has one option per package name plus "Not sure yet". Card buttons link to /enquire#package-<name in lowercase with hyphens>, so a new or renamed package needs a matching option, or the prefill quietly does nothing. The link needs a layer on Enquire with that id: turn on Scroll Target on a layer inside the form, name it package-<name> and give it a top scroll margin of 4000px, so the page still opens at the top (see Inquiry Form, Row and Package). The Guest count and Budget ranges must not overlap ("€2,500 to €3,999", "€4,000 to €5,999") and should still make sense for the new prices.
 
 Steps:
 1. List the change back to the user in one short table (package or add-on, old, new) and confirm.
