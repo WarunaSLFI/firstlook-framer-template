@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 · Shorter words on the package cards
+
+- Package cards: "optional add-on" is now "optional" and "where the venue allows" is now "if the venue allows", so these rows stay on one line on desktop and phone. Icons, prices and the comparison table are unchanged.
+- Package Calculator: the Sunset portraits condition says "if the venue allows" too (also the default in the code).
+- Words with a hyphen no longer break in the middle in five places: "fine-art albums" (Weekend card), "in-house" (About), "in-between" (a Journal post) and "sign-ups" and "no-cookie" (How to edit). "01–07" on How to edit stays together too.
+- Skill `/packages` explains the shorter words.
+
 ## 2026-12-30 · Joined letters in couple names
 
 - Fixed: in names like "Sofia" the f and the dot of the i touched. Couple names now have letter spacing 0, so Instrument Serif joins "fi" by itself. It works for your own names too.

@@ -75,7 +75,7 @@ Reading Line, header (back link, couple names, venue line) with the cover photo 
 
 ### 3.4 Packages (`/packages`)
 1. Page header (Body Large intro that reads well with prices on or off).
-2. **Package Cards:** Highlights (from €2,400), Feature (from €3,600, "Most booked"), Weekend (from €5,200). Same 8 rows on every card, each row one of three states (Included / Optional add-on / Where venue allows) with matching icons. "Show card prices" switch (off = "Prices on request"). Each button opens Enquire with that package picked.
+2. **Package Cards:** Highlights (from €2,400), Feature (from €3,600, "Most booked"), Weekend (from €5,200). Same 8 rows on every card, each row one of three states (Included / Optional add-on / Where venue allows; the row text says "optional" and "if the venue allows") with matching icons. "Show card prices" switch (off = "Prices on request"). Each button opens Enquire with that package picked.
 3. **Compare:** the same rows and states as a table (sideways scroll on phone, row and column header roles).
 4. **Example availability:** Availability List (see 6.2). Open months link to the form.
 5. **How it works:** six steps from enquiry to delivery.
@@ -167,7 +167,7 @@ HOLLIS & WREN in Italiana caps, +0.15em, with Italiana's swash ampersand. Live t
 
 ### 6.1 Package Calculator (`PackageCalculator.tsx`)
 - Package radio cards, add-on checkboxes, Extra hours stepper, and a summary card with the estimate and the deposit.
-- Add-ons a package already includes show "Included in …" (set per package in "Includes"). An add-on's optional Condition shows after its price or "Included in …" (Sunset portraits: "where the venue allows").
+- Add-ons a package already includes show "Included in …" (set per package in "Includes"). An add-on's optional Condition shows after its price or "Included in …" (Sunset portraits: "if the venue allows").
 - Extra hours stepper buttons are announced as "Add one extra hour" and "Remove one extra hour".
 - Controls: Packages (name, From €, Includes), Add-ons (name, price, per hour, condition), Deposit % (30), Show prices, Form page, Button label, Note, No-price note and colours.
 - "Enquire with this" opens `/enquire#package=<name>&addons=…&total=…&deposit=…&pct=…` (each value encoded, so names with "&" survive).
