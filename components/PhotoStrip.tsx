@@ -57,6 +57,7 @@ function useLoadLater(delay = 2500) {
  * Reduced motion and the Framer canvas show the first photo of each panel, still.
  * Arrange = Slider shows one full-width panel that slides through Photo 1 of each shown panel (phones):
  * auto-advance with a horizontal slide, finger swipe, small position dots; no auto-advance with reduced motion.
+ * Space above keeps the slider photo clear of a fixed header; Focus Y 0% never crops the top of a photo (hair).
  * Hero media = Panel videos keeps the panels but plays a short muted loop in each one: Photo 1 is the
  * poster (shown first), the clip loads after the page and fades in over it, plays only while on screen,
  * and reduced motion, Pause motion and Save-Data keep the poster only.
@@ -102,6 +103,8 @@ function PhotoPanels(props) {
                 radius={radius}
                 placeholder={placeholder}
                 inset={inset}
+                spaceAbove={props.spaceAbove ?? inset}
+                focusY={props.photoFocusY ?? 50}
                 gapColor={gapColor}
                 style={style}
                 reduce={reduce}
@@ -126,6 +129,7 @@ function PhotoPanels(props) {
                     stagger={stagger}
                     radius={radius}
                     placeholder={placeholder}
+                    focusY={props.photoFocusY ?? 50}
                     animate={animate}
                     later={later || isCanvas}
                     videoMode={media === "Panels"}
@@ -143,7 +147,7 @@ function PanelView(props) {
     return clip ? <PanelClip {...props} clip={clip} /> : <PanelPhotos {...props} />
 }
 
-function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, placeholder, animate, later }) {
+function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, placeholder, focusY, animate, later }) {
     const photos = [1, 2, 3]
         .map((n) => ({ img: panel[`photo${n}`] as Img, focus: (panel[`focus${n}`] ?? 50) as number }))
         .filter((p) => p.img && p.img.src)
@@ -237,7 +241,7 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
                                 width: "100%",
                                 height: "100%",
                                 objectFit: "cover",
-                                objectPosition: `${p.focus}% 50%`,
+                                objectPosition: `${p.focus}% ${focusY}%`,
                                 transformOrigin: `${p.focus}% 50%`,
                                 zIndex: active ? 2 : leaving ? 1 : 0,
                                 opacity: active || leaving ? 1 : 0,
@@ -265,7 +269,7 @@ const SLIDE_EASE = "cubic-bezier(0.65, 0, 0.35, 1)"
 // Auto-advances every `every` seconds (paused while touched, off screen, in a hidden tab, with reduced
 // motion or Pause motion). A finger swipe left/right always works. Photo 1 loads with the page; the
 // others load after page load (or on the first swipe). The canvas shows `canvasSlide`, still.
-function SlidePhotos({ photos, every, speed, dotsBottom, dotsLeft, dotsHost, canvasSlide, radius, placeholder, inset, gapColor, style, reduce, isCanvas, later }) {
+function SlidePhotos({ photos, every, speed, dotsBottom, dotsLeft, dotsHost, canvasSlide, radius, placeholder, inset, spaceAbove, focusY, gapColor, style, reduce, isCanvas, later }) {
     const n = photos.length
     // Track = [clone of last, ...photos, clone of first], so both directions can loop smoothly.
     // Starts on "Canvas slide" (1 on the live site), so editor screenshots can show any photo.
@@ -396,7 +400,7 @@ function SlidePhotos({ photos, every, speed, dotsBottom, dotsLeft, dotsHost, can
     const track = n > 1 ? [photos[n - 1], ...photos, photos[0]] : photos
     const offset = n > 1 ? shown : 0
     return (
-        <div style={{ ...style, position: "relative", width: "100%", height: "100%", padding: inset, boxSizing: "border-box", background: gapColor }}>
+        <div style={{ ...style, position: "relative", width: "100%", height: "100%", padding: `${spaceAbove}px ${inset}px ${inset}px`, boxSizing: "border-box", background: gapColor }}>
             <div
                 ref={root}
                 role="group"
@@ -435,7 +439,7 @@ function SlidePhotos({ photos, every, speed, dotsBottom, dotsLeft, dotsHost, can
                                         // @ts-ignore fetchpriority is valid HTML
                                         fetchpriority={first && !isClone ? "high" : "low"}
                                         draggable={false}
-                                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: `${p.focus}% 50%`, userSelect: "none" }}
+                                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: `${p.focus}% ${focusY}%`, userSelect: "none" }}
                                     />
                                 )}
                             </div>
@@ -703,7 +707,7 @@ function HeroVideo(props) {
     )
 }
 
-PhotoStrip.defaultProps = { media: "Photos", posterFocus: 50, posterFocusY: 50, videoShade: 0.15, panels: [], show: "1,2,3,4", gap: 6, gapColor: "rgba(0,0,0,0)", inset: 6, radius: 4, fade: 1.2, hold: 5, zoom: 1.06, stagger: 1.3, placeholder: "rgba(128,120,110,0.12)", arrange: "Panels", slideEvery: 4, slideSpeed: 0.7, dotsBottom: 74, dotsLeft: 20, dotsHost: "Hero", canvasSlide: 1 }
+PhotoStrip.defaultProps = { media: "Photos", posterFocus: 50, posterFocusY: 50, videoShade: 0.15, panels: [], show: "1,2,3,4", gap: 6, gapColor: "rgba(0,0,0,0)", inset: 6, radius: 4, fade: 1.2, hold: 5, zoom: 1.06, stagger: 1.3, placeholder: "rgba(128,120,110,0.12)", arrange: "Panels", slideEvery: 4, slideSpeed: 0.7, dotsBottom: 74, dotsLeft: 20, dotsHost: "Hero", canvasSlide: 1, spaceAbove: 6, photoFocusY: 50 }
 
 const isVideo = (p) => p.media === "Video"
 const isPhotos = (p) => p.media !== "Video"
@@ -743,6 +747,8 @@ addPropertyControls(PhotoStrip, {
     arrange: { hidden: isVideo, type: ControlType.Enum, title: "Arrange", options: ["Panels", "Slider"], optionTitles: ["Side by side", "Slider"], displaySegmentedControl: true, defaultValue: "Panels", description: "Slider: one full-width panel that slides through Photo 1 of each shown panel. Good for phones." },
     slideEvery: { hidden: notSlider, type: ControlType.Number, title: "Every", min: 2, max: 12, step: 0.5, unit: "s", defaultValue: 4 },
     slideSpeed: { hidden: notSlider, type: ControlType.Number, title: "Slide", min: 0.3, max: 1.5, step: 0.05, unit: "s", defaultValue: 0.7 },
+    photoFocusY: { hidden: isVideo, type: ControlType.Number, title: "Focus Y", min: 0, max: 100, step: 1, unit: "%", defaultValue: 50, description: "All photos. 0% keeps the top of every photo, so hair is never cut when the screen is short or wide." },
+    spaceAbove: { hidden: notSlider, type: ControlType.Number, title: "Space above", min: 0, max: 120, step: 1, unit: "px", defaultValue: 6, description: "Where the photo starts. Use it when a fixed header covers the top." },
     dotsBottom: { hidden: notSlider, type: ControlType.Number, title: "Dots bottom", min: 0, max: 400, step: 1, unit: "px", defaultValue: 74, description: "From the bottom of the Dots layer. Keep the dots between the buttons and the bottom line." },
     dotsLeft: { hidden: notSlider, type: ControlType.Number, title: "Dots left", min: 0, max: 200, step: 1, unit: "px", defaultValue: 20 },
     dotsHost: { hidden: notSlider, type: ControlType.String, title: "Dots layer", defaultValue: "Hero", description: "Name of the layer the dots sit in, so they show above the hero shade. Empty = inside the strip." },

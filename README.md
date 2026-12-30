@@ -46,7 +46,7 @@ Full details: [`docs/spec.md`](docs/spec.md).
 - **Social links:** the footer shows Instagram, Pinterest and TikTok as placeholder links. Each is a Social Link with a Link, a Label and a variant per network (Vimeo, YouTube, Facebook, LinkedIn, X, Threads, WhatsApp and Email are ready too).
 - **Light and dark:** the header switch changes the whole site and remembers the visitor's choice. It also works when the page styles load after the switch (for example in the Framer preview).
 - **Photo tips:** 16:9 photos about 2400 px wide (social photos 1080 × 1920), JPG around 80–85 quality. Framer serves smaller AVIF/WebP copies automatically. Give every photo real alt text.
-- **Hero strip tips:** select Photo Strip in the hero and edit its Panels: one vertical photo per panel (at least 1200px wide, about 1500 × 2700) and a Focus X so faces stay in frame. Show picks which panels appear per breakpoint (e.g. 1,3 on Tablet); Arrange = Slider turns the phone hero into a swipeable slider.
+- **Hero strip tips:** select Photo Strip in the hero and edit its Panels: one vertical photo per panel (at least 1200px wide, about 1500 × 2700) and a Focus X so faces stay in frame. Show picks which panels appear per breakpoint (e.g. 1,3 on Tablet); Arrange = Slider turns the phone hero into a swipeable slider. Focus Y at 0% keeps the top of every photo, so hair is never cut; on phone, Space above sets where the photo starts under the header.
 - **Licences:** Legal → Licences covers the photos and the fonts. Update it if you add stock photos.
 
 ## Edit once: studio details

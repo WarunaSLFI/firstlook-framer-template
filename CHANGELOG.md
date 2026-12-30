@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 · Main photos clear of the header
+
+- Home on phone: the main photos start lower, so the hair is whole with clear space under the header in all four photos. The soft fade above the label is shorter, so the faces stay bright.
+- Home on phone: the main area is at least 700 px high, so faces and text both fit on short screens.
+- Home on tablets held sideways and on very wide, low windows: the top of the photos is no longer cut behind the header. Other desktop and tablet sizes look the same.
+- Photo Strip: two new controls, **Focus Y** (0% keeps the top of every photo) and **Space above** (where the phone photo starts under a fixed header).
+
 ## 2026-12-30 · Shorter words on the package cards
 
 - Package cards: "optional add-on" is now "optional" and "where the venue allows" is now "if the venue allows", so these rows stay on one line on desktop and phone. Icons, prices and the comparison table are unchanged.
