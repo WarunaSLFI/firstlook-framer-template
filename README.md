@@ -12,7 +12,7 @@ The demo studio is **Hollis & Wren**, a fictional two-person team in Lisbon that
 
 - **16 page layouts:** 14 static pages (Home, Stories, Packages, About, Enquire, Thank-you, Journal, Privacy, Terms, Licences, 404, How to edit, Design system, Components) and 2 CMS pages (Story, Journal post), plus three tiny forward pages for old links
 - **2 CMS collections:** Stories and Journal, so it fits Framer's Basic plan
-- **Photo hero:** four tall couple photos side by side on desktop (2 on tablet). On phones it is one full-width photo that slides through all four (swipe works; it stays still for reduced motion and Pause motion). Each photo has its own Focus X, so faces stay whole.
+- **Photo hero:** four tall couple photos side by side on desktop. A tablet shows 2 of them upright and all four when it is held sideways. On phones it is one full-width photo that slides through all four (swipe works; it stays still for reduced motion and Pause motion). Each photo has its own Focus X, so faces stay whole.
 - **Photos only:** the demo has no video or audio files, so pages stay light and fast. View the story opens the story lightbox.
 - **Stories:** each wedding is a story with four photos (F1–F4), a short written story, a gallery and a quote. The gallery shows the other photos of the day (never the cover again): the first one full width, the rest two in a row, no photo cropped; a click opens the big view. Story pages live at /stories/your-couple.
 - **Little moments:** five vertical photo cards (Moment Card) with a slow, staggered zoom.
@@ -41,12 +41,12 @@ Full details: [`docs/spec.md`](docs/spec.md).
 
 - **Framer** is where the design, CMS and pages live. Framer canvas designs can't be stored in git, so this repo holds everything around them.
 - **22 code files** (React + TypeScript) only where Framer has no native option: 15 components with editable controls (light/dark toggle, FilmPreview, CinemaLightbox, PhotoStrip, FilmWall, FilmsView, FilmEmbed, Form Prefill, MenuHelper, MotionPause, SmoothScroll, ReadingLine, DemoFormLock, AvailabilityList, PackageCalculator) and 7 override files for motion, accessibility, the story gallery and the footer year. A tiny script in Site Settings → Custom Code applies the saved light/dark theme before the page paints, so it never flashes, and a site-wide Skip to content link appears on keyboard focus.
-- **CMS content** is kept as JSON so it can be reviewed and re-imported.
+- **CMS content** (stories and journal posts) lives in Framer. It is not in this repo.
 - **Demo media:** Demo photos are placeholders made for this template. Replace them with your own work before you publish. (Stories collection: Cover, Photo 2–4, Gallery; Moment Card: Still; Photo Strip: Panels; About and Journal images.)
 - **Social links:** the footer shows Instagram, Pinterest and TikTok as placeholder links. Each is a Social Link with a Link, a Label and a variant per network (Vimeo, YouTube, Facebook, LinkedIn, X, Threads, WhatsApp and Email are ready too).
 - **Light and dark:** the header switch changes the whole site and remembers the visitor's choice. It also works when the page styles load after the switch (for example in the Framer preview).
-- **Photo tips:** 16:9 photos about 2400 px wide (social photos 1080 × 1920), JPG around 80–85 quality. Framer serves smaller AVIF/WebP copies automatically. Give every photo real alt text.
-- **Hero strip tips:** select Photo Strip in the hero and edit its Panels: one vertical photo per panel (at least 1200px wide, about 1500 × 2700) and a Focus X so faces stay in frame. Show picks which panels appear per breakpoint (e.g. 1,3 on Tablet); Arrange = Slider turns the phone hero into a swipeable slider. Focus Y at 0% keeps the top of every photo, so hair is never cut; on phone, Space above sets where the photo starts under the header.
+- **Photo tips:** 16:9 photos at least 2400 px wide (Little moments photos at least 1080 × 1920), JPG around 80–85 quality. Framer serves smaller AVIF/WebP copies automatically. Give every photo real alt text.
+- **Hero strip tips:** select Photo Strip in the hero and edit its Panels: one vertical photo per panel (at least 1200px wide, about 1500 × 2700) and a Focus X so faces stay in frame. Show picks which panels appear per breakpoint (e.g. 1,3 on Tablet), and All sideways brings all of them back on a tablet held sideways; keep the layer names in the hero, that layout uses them. Arrange = Slider turns the phone hero into a swipeable slider. Focus Y at 0% keeps the top of every photo, so hair is never cut; on phone, Space above sets where the photo starts under the header.
 - **Licences:** Legal → Licences covers the photos and the fonts. Update it if you add stock photos.
 
 ## Edit once: studio details
@@ -56,12 +56,12 @@ Your studio name, email and city live in three tiny components: **Studio Name**,
 ## SEO and sharing
 
 - Every page has its own title and description. Story and Journal pages build theirs from the CMS (Title + SEO description) and use the Cover as the share image.
-- Default share image: `assets/og-default.jpg`. Favicon: an H&W monogram that reads on light and dark browser tabs.
+- Default share image: set in Site Settings, with a copy in `assets/og-default.jpg`. Favicon: an H&W monogram that reads on light and dark browser tabs.
 - Design System, Components, How to edit, thank-you and 404 pages are set to noindex and stay out of the sitemap.
 
 ## Agent skills
 
-Ask Framer AI with these project skills (texts in `skills/`):
+Ask Framer AI with these project skills. The texts in `skills/` are the same as in Framer, only without the links to layers and styles:
 - `/rebrand`: turns the template into your studio: name, wordmark, colours, fonts, photos, contact details and demo labels.
 - `/add-story`: adds a wedding story (four photos, optional film link) with every field, alt text and SEO line.
 - `/packages`: changes package names, prices, rows, add-ons or the deposit and keeps cards, comparison table, add-ons, calculator, FAQ, How it works and the form in sync.
@@ -85,13 +85,10 @@ New to the Framer Agent? Open How to edit → Start here: all 16 skills with a r
 
 ```
 docs/
-  spec.md                      Template spec: pages, sections, CMS, design system, motion, SEO, listing
-copy/                          Page copy (added during the build)
-cms/                           CMS seed data as JSON (added during the build)
+  spec.md                      Template spec: pages, sections, CMS, design system, motion, SEO, limits
 skills/                        Framer project skills (16), one .md file each
 assets/                        Default share image (1200x630), favicon and Apple touch icon
-components/                    Code components (.tsx) (added during the build)
-listing/                       Marketplace cover, previews and description (added at launch)
+components/                    The 22 code files (.tsx), the same as in Framer
 CHANGELOG.md
 ```
 

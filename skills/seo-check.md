@@ -14,7 +14,7 @@ Check, then reply with a short list, one line each: OK, Fix (page or CMS item, f
 - **Journal:** every item has an **SEO title** (with " · studio name" the page title must stay under 60 characters; empty leaves the title blank) and an SEO description under 155 characters.
 - **Alt text:** every image on every page and in every CMS item says what is in the photo ("Clara and Oliver laughing under the olive trees"). No file names, no "image of", no keyword lists. Purely decorative images only may be empty.
 - **Headings:** one H1 per page. Decorative or duplicate text is never a heading.
-- **Share image:** Site Settings share image is 1200×630, shows the user's own work and brand. Stories items use their Cover as the share image.
+- **Share image:** Site Settings share image is 1200×630 or the same shape twice as big (2400×1260), shows the user's own work and brand. Stories items use their Cover as the share image.
 - **Favicon:** set, readable at 16px, the user's own mark (not the H&W monogram).
 - **Noindex helpers:** forward pages (/inquire, and any old story slug kept as a forward page) are hidden from search and not in the sitemap. Guide pages (How to edit, Design System, Components) are deleted or hidden from search before launch.
 - **Links:** no links to pages that no longer exist; social links point to the studio's own profiles.

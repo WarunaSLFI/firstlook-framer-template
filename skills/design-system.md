@@ -12,9 +12,9 @@ Every colour is a token with a light and a dark value. Never put raw hex on laye
 - Background, Surface, Surface 2: page and card fills.
 - Text for headings, Muted for body text.
 - Accent: the one champagne accent. Use it sparingly. On Accent for text on it.
-- Line and Line Strong for borders. Rec only for the small status dot.
+- Line and Line Strong for borders. Status Dot only for the small status dot.
 - Foil / Shadow, Foil / Mid, Foil / Light: only the wordmark: champagne foil in dark mode, warm ink (#3C2E1E to #765C3E) in light mode.
-- On Media, On Media Muted, On Media Faint, On Media Line, Media Scrim, Media Shade: fixed light-on-dark colours for text, lines and scrims over photos (hero, story headers, social strip). They do not change with the theme.
+- On Media, On Media Muted, On Media Faint, On Media Line, Media Scrim, Media Shade: fixed light-on-dark colours for text, lines and scrims over photos (hero, story headers, Little moments). They do not change with the theme.
 - Error Fill and Error Line: the form button's error state.
 - Band: the one cream section per page. Text on it uses On Band, On Band Muted, On Band Accent, On Band Line.
 
@@ -35,8 +35,8 @@ Every colour is a token with a light and a dark value. Never put raw hex on laye
 
 ## Motion and code
 - Soft enters, Lenis smooth scroll, clip-path image reveals with a 1.07 to 1.0 settle from the top edge (a photo never moves with scroll, so its top is never cut), serif headings rise 14px line by line (0.7s, 80ms per line, once; not the hero headline), photos zoom 1.00 to 1.04 only inside their card frame, 0.1s card stagger, 0.4s page crossfade, a 1px reading line on story and journal pages. Easing cubic-bezier(0.22, 1, 0.36, 1), and (0.76, 0, 0.24, 1) for curtains and overlays. Always respect reduced motion; "Pause motion" stops loops, heading rise and card zoom.
-- Photo-first: every story is four photos (F1–F4). The hero is a Photo Strip of four still couple photos (a slider on phones). A film player appears only when a story has a Film URL. No video or audio files in the demo.
-- Code components: ThemeToggle (light/dark), PhotoStrip (hero), FilmPreview (story card cursor label, optional hover photo crossfade, opens the story lightbox), CinemaLightbox (one on the layout), FilmWall (curved, draggable wall on /stories), FilmsView (Stories / Index toggle), FilmEmbed (optional click-to-load Vimeo/YouTube film), PackagePrefill (package buttons prefill the Enquire form), MotionPause and AmbientLoops ("Pause motion"), MenuHelper (phone menu), Accordion (FAQ), ReadingLine (1px reading progress line on story and journal pages), SmoothScroll, Motion and ReducedMotion overrides (heading line rise, photo-only card zoom, hero fonts-first), BackToTop. Change them through their property controls, not their code.
+- Photo-first: every story is four photos (F1–F4) with a short written story. The hero is a Photo Strip of four still couple photos (four side by side on desktop, two on a tablet held upright, all four again when it is held sideways, and a slider on phones). No video or audio files in the demo. A film player appears only when a story has a Film URL, an optional extra for studios that also offer film.
+- Code components: ThemeToggle (light/dark), PhotoStrip (hero), FilmPreview (story card cursor label, optional hover photo crossfade, opens the story lightbox), CinemaLightbox (one on the layout), FilmWall (curved, draggable wall on /stories, with a Focus ring colour for keyboard users), FilmsView (Stories / Index toggle), FilmEmbed (optional click-to-load Vimeo/YouTube film), PackagePrefill (package buttons prefill the Enquire form), MotionPause and AmbientLoops ("Pause motion"), MenuHelper (phone menu), Accordion (FAQ), ReadingLine (1px reading progress line on story and journal pages), SmoothScroll, Motion and ReducedMotion overrides (heading line rise, photo-only card zoom, hero fonts-first), BackToTop. Change them through their property controls, not their code.
 
 ## Build a new page or section
 When asked for a new page or section (for example "a Destination weddings section"), reuse what exists: the page layout, a section from Home or Packages as the starting structure, the text styles and colour tokens above, the Button component, Story Card or Story Row for stories, Package Cards for prices and the CTA Band to close. Keep the section spacing and one italic word per page. Check desktop, tablet and phone in light and dark mode, then run /calm-check.

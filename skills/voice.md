@@ -13,7 +13,7 @@ Calm, warm, plain British English. Short sentences. Say what the couple gets, no
 - **Headings:** short, sentence case, ending with a full stop ("A little extra."). At most one italic word per heading; in this template only the page's main heading uses one (Instrument Serif italic, its own text run). No questions as section headings, no "(01)" numbers.
 - **Buttons and labels:** a verb and an object, 1–5 words: "Ask about your date", "View the story", "Enquire with this". Small labels are 13px caps through the Label style.
 - **Watch and play:** never "Watch", "Play" or a runtime unless that story has a Film URL. Story rows say "View gallery".
-- **Honest demo labels:** keep "Fictional demo", "Fictional testimonials", "Fictional press examples", "Example availability" and the Demo Form Lock note until the content is real. Never invent client quotes, awards, press or numbers; leave a gap and ask.
+- **Honest demo labels:** keep "Fictional testimonials", "Fictional press examples", "Example availability" and the Demo Form Lock note until the content is real. Never invent client quotes, awards, press or numbers; leave a gap and ask.
 - **Words to avoid:** stunning, breathtaking, magical, unforgettable, dream, passionate, capture (as in "we capture memories"), elevate, seamless, unique, journey, curated. Prefer what you can see: light, stone, hands, laughter, vows.
 - **Story text:** describe what the photos actually show (place, light, the moment). Present tense for the edit, past tense for the day.
 - **Length:** intros one or two sentences, FAQ answers under 50 words, SEO titles under 60 and descriptions under 155 characters.

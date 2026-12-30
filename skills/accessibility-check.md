@@ -13,8 +13,9 @@ Check, then reply with a short list, one line each: OK, Fix (page, layer, what t
 - **Alt text:** every meaningful image says what is in it; decorative images are empty. CMS items included (Stories, Journal).
 - **Headings:** one H1 per page; headings go in order (H2 then H3); decorative or duplicate text is never a heading.
 - **Contrast (light and dark):** Text and Muted on Background and Surface at least 4.5:1; On Band and On Band Muted on Band at least 4.5:1; Control Border and focus rings at least 3:1; text on photos sits on the hero shade. If the user changed colour tokens, measure the new values on the Design System page.
-- **Motion:** with "reduce motion" on in the system, the site is still (first hero photos, no zooms, no drift, no smooth scroll). **Pause motion** in the header (phone: menu) freezes loops and is announced with aria-pressed.
-- **Keyboard:** phone menu opens and closes with Enter and Esc and returns focus to the menu button; the story lightbox traps focus, closes with Esc, and arrows move between photos; FAQ items open with Enter and Space; the Story Wall stops drifting while focused; the calculator and the forms work without a mouse.
+- **Motion:** with "reduce motion" on in the system, the site is still (first hero photos, no zooms, no drift, no smooth scroll). **Pause motion** in the header (phone: menu) freezes loops, and screen readers hear if it is on or off (aria-pressed).
+- **Keyboard:** phone menu opens and closes with Enter and Esc and returns focus to the menu button; the story lightbox traps focus, closes with Esc, and arrows move between photos; FAQ items open with Enter and Space; the Story Wall shows a focus ring and stops drifting while focused; the calculator and the forms work without a mouse.
+- **Touch:** buttons and small links have a touch area of at least 44px.
 - **Text size:** body text 16px or larger, small labels 13px; at 200% zoom nothing overlaps or scrolls sideways.
 - **Language:** site locale matches the text (en-GB in the demo).
 

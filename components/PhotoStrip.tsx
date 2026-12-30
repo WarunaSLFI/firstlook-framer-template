@@ -10,6 +10,25 @@ const KEYFRAMES =
     "@keyframes psKbA{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--ps-z)) translate(var(--ps-dx),var(--ps-dy))}}" +
     "@keyframes psKbB{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--ps-z)) translate(var(--ps-dx),var(--ps-dy))}}"
 
+// A tablet held sideways (1000 to 1199 wide, wider than high): all panels side by side, and the text block
+// low enough to stay under the faces. Plain CSS, so it is right from the first paint.
+// It uses the layer names Hero, Shade, Shade Left, Hero Content, Headline, Lead + Actions and Bottom Row.
+const SIDE = "(min-width: 1000px) and (max-width: 1199.98px) and (orientation: landscape)"
+const INK = (a: number) => `rgba(14,14,13,${a})`
+const HERO = '[data-framer-name="Hero"]'
+const SIDEWAYS_CSS =
+    ".fl-side-only{display:none}" +
+    `@media ${SIDE}{.fl-side-only{display:block}` +
+    // Headline size, gaps and the space below shrink a little with the height of the screen.
+    `${HERO}{--fl-h:clamp(52px,calc(60px + (100vh - 768px) * .1),68px);--fl-g:clamp(14px,calc(20px + (100vh - 768px) * .06),28px);padding-bottom:28px!important}` +
+    `${HERO} [data-framer-name="Hero Content"]{gap:var(--fl-g)!important}` +
+    `${HERO} [data-framer-name="Headline"] h1{font-size:var(--fl-h)!important;line-height:1!important}${HERO} [data-framer-name="Headline"] h1 *{font-size:inherit!important}` +
+    `${HERO} [data-framer-name="Lead + Actions"]{flex-direction:row!important;justify-content:space-between!important;align-items:flex-end!important}` +
+    // The shade starts 40px above the small label, so the chins stay clear.
+    `${HERO}>[data-framer-name="Shade"],${HERO}>[data-framer-name="Shade Left"]{height:calc(182px + 2 * var(--fl-h) + 3 * var(--fl-g))!important}` +
+    `${HERO}>[data-framer-name="Shade"]{background:linear-gradient(180deg,${INK(0)} 0,${INK(0.01)} 13px,${INK(0.05)} 21px,${INK(0.14)} 29px,${INK(0.24)} 40px,${INK(0.34)} 82px,${INK(0.5)} 65%,${INK(0.55)} 100%)!important}` +
+    `${HERO}>[data-framer-name="Shade Left"]{-webkit-mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.04) 11px,rgba(0,0,0,.12) 19px,rgba(0,0,0,.5) 29px,rgba(0,0,0,.9) 38px,#000 47px)!important;mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.04) 11px,rgba(0,0,0,.12) 19px,rgba(0,0,0,.5) 29px,rgba(0,0,0,.9) 38px,#000 47px)!important}}`
+
 // Still when the visitor prefers reduced motion OR pressed "Pause motion" (MotionPause.tsx, kept for the visit).
 function motionPaused() {
     try {
@@ -58,6 +77,7 @@ function useLoadLater(delay = 2500) {
  * Arrange = Slider shows one full-width panel that slides through Photo 1 of each shown panel (phones):
  * auto-advance with a horizontal slide, finger swipe, small position dots; no auto-advance with reduced motion.
  * Space above keeps the slider photo clear of a fixed header; Focus Y 0% never crops the top of a photo (hair).
+ * All sideways: a tablet held sideways shows every panel, also the ones "Show" leaves out, with the text under the faces.
  * Hero media = Video swaps the panels for one muted background video (file or Vimeo/YouTube link):
  * poster first, video after page load, poster only for reduced motion, Save-Data and phones without a phone video.
  * @framerSupportedLayoutWidth fixed
@@ -80,6 +100,11 @@ function PhotoPanels(props) {
         .map((s) => parseInt(s, 10) - 1)
         .filter((i) => i >= 0 && i < panels.length)
     const list = order.length ? order : panels.map((_, i) => i)
+
+    // Panels that only show on a tablet held sideways. The extra photos load only there.
+    const rising = list.every((pi, i) => i === 0 || pi > list[i - 1])
+    const sideways = (props.sideways ?? true) && !isCanvas && rising && list.length < panels.length
+    const drawn = sideways ? panels.map((_, i) => i) : list
 
     if (props.arrange === "Slider") {
         const photos = list
@@ -110,13 +135,15 @@ function PhotoPanels(props) {
 
     return (
         <div style={{ ...style, position: "relative", width: "100%", height: "100%", display: "flex", gap, padding: inset, boxSizing: "border-box", background: gapColor }}>
-            <style>{KEYFRAMES}</style>
-            {list.map((pi, slot) => (
+            <style>{sideways ? KEYFRAMES + SIDEWAYS_CSS : KEYFRAMES}</style>
+            {drawn.map((pi) => (
                 <PanelPhotos
                     key={pi}
                     panel={panels[pi] || {}}
-                    slot={slot}
+                    slot={list.includes(pi) ? list.indexOf(pi) : pi}
                     count={list.length}
+                    sideOnly={!list.includes(pi)}
+                    sideCount={sideways ? drawn.length : 0}
                     fade={fade}
                     hold={hold}
                     zoom={zoom}
@@ -132,7 +159,7 @@ function PhotoPanels(props) {
     )
 }
 
-function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, placeholder, focusY, animate, later }) {
+function PanelPhotos({ panel, slot, count, sideOnly, sideCount, fade, hold, zoom, stagger, radius, placeholder, focusY, animate, later }) {
     const photos = [1, 2, 3]
         .map((n) => ({ img: panel[`photo${n}`] as Img, focus: (panel[`focus${n}`] ?? 50) as number }))
         .filter((p) => p.img && p.img.src)
@@ -200,9 +227,10 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
     // Panels crop a tall photo with object-fit: cover, so the photo is drawn about as wide as
     // 0.6 × the panel height (a 100vh hero, min 680px), not just one panel wide. Tell the browser
     // that, so it picks a sharp enough file on Retina screens and phones.
-    const sizes = `max(${Math.ceil(100 / Math.max(1, count))}vw, 60vh, 408px)`
+    const wide = (c: number) => `max(${Math.ceil(100 / Math.max(1, c))}vw, 60vh, 408px)`
+    const sizes = sideCount ? `${SIDE} ${wide(sideCount)}, ${wide(count)}` : wide(count)
     return (
-        <div ref={root} style={{ position: "relative", flex: "1 1 0", minWidth: 0, height: "100%", overflow: "hidden", borderRadius: radius, background: placeholder, isolation: "isolate" }}>
+        <div ref={root} className={sideOnly ? "fl-side-only" : undefined} style={{ position: "relative", flex: "1 1 0", minWidth: 0, height: "100%", overflow: "hidden", borderRadius: radius, background: placeholder, isolation: "isolate" }}>
             {photos.map((p, k) => {
                 if (k > 0 && (!later || !cycle || k > Math.min(n - 1, Math.max(ready, cur + 1)))) return null
                 const active = k === cur
@@ -221,10 +249,10 @@ function PanelPhotos({ panel, slot, count, fade, hold, zoom, stagger, radius, pl
                         sizes={sizes}
                         alt={p.img.alt || ""}
                         aria-hidden={active ? undefined : true}
-                        loading={k === 0 ? "eager" : "lazy"}
+                        loading={k === 0 && !sideOnly ? "eager" : "lazy"}
                         decoding="async"
                         // @ts-ignore fetchpriority is valid HTML
-                        fetchpriority={k === 0 && slot === 0 ? "high" : k > 0 ? "low" : undefined}
+                        fetchpriority={k === 0 && slot === 0 && !sideOnly ? "high" : k > 0 ? "low" : undefined}
                         draggable={false}
                         style={
                             {
@@ -611,7 +639,7 @@ function HeroVideo(props) {
     )
 }
 
-PhotoStrip.defaultProps = { media: "Photos", posterFocus: 50, posterFocusY: 50, videoShade: 0.15, panels: [], show: "1,2,3,4", gap: 6, gapColor: "rgba(0,0,0,0)", inset: 6, radius: 4, fade: 1.2, hold: 5, zoom: 1.06, stagger: 1.3, placeholder: "rgba(128,120,110,0.12)", arrange: "Panels", slideEvery: 4, slideSpeed: 0.7, dotsBottom: 74, dotsLeft: 20, dotsHost: "Hero", canvasSlide: 1, spaceAbove: 6, photoFocusY: 50 }
+PhotoStrip.defaultProps = { media: "Photos", posterFocus: 50, posterFocusY: 50, videoShade: 0.15, panels: [], show: "1,2,3,4", gap: 6, gapColor: "rgba(0,0,0,0)", inset: 6, radius: 4, fade: 1.2, hold: 5, zoom: 1.06, stagger: 1.3, placeholder: "rgba(128,120,110,0.12)", arrange: "Panels", slideEvery: 4, slideSpeed: 0.7, dotsBottom: 74, dotsLeft: 20, dotsHost: "Hero", canvasSlide: 1, spaceAbove: 6, photoFocusY: 50, sideways: true }
 
 const isVideo = (p) => p.media === "Video"
 const isPhotos = (p) => p.media !== "Video"
@@ -644,6 +672,7 @@ addPropertyControls(PhotoStrip, {
         },
     },
     show: { hidden: isVideo, type: ControlType.String, title: "Show", defaultValue: "1,2,3,4", description: "Which panels to show, e.g. 1,3 on phone." },
+    sideways: { hidden: (p) => p.media === "Video" || p.arrange === "Slider", type: ControlType.Boolean, title: "All sideways", defaultValue: true, enabledTitle: "Yes", disabledTitle: "No", description: "A tablet held sideways shows all panels, also the ones left out in Show, and the text sits under the faces." },
     arrange: { hidden: isVideo, type: ControlType.Enum, title: "Arrange", options: ["Panels", "Slider"], optionTitles: ["Side by side", "Slider"], displaySegmentedControl: true, defaultValue: "Panels", description: "Slider: one full-width panel that slides through Photo 1 of each shown panel. Good for phones." },
     slideEvery: { hidden: notSlider, type: ControlType.Number, title: "Every", min: 2, max: 12, step: 0.5, unit: "s", defaultValue: 4 },
     slideSpeed: { hidden: notSlider, type: ControlType.Number, title: "Slide", min: 0.3, max: 1.5, step: 0.05, unit: "s", defaultValue: 0.7 },

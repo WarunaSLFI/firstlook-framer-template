@@ -11,7 +11,7 @@ Status: **built, in final pre-launch checks.** This spec describes the template 
 | | |
 |---|---|
 | Who it is for | Wedding photographers and small photo studios (1–3 people) who want a calm, premium site that sells by photos and clear packages |
-| Demo studio | **Hollis & Wren**, a fictional two-person team (Ana & Tom) in Lisbon, photographing across Europe. Prices in €. All couples, venues, quotes, press titles, availability and prices are made up and labelled as examples on the demo. |
+| Demo studio | **Hollis & Wren**, a fictional two-person team (Ana & Tom) in Lisbon, photographing across Europe. Prices in €. All couples, stories, quotes, press titles, availability and prices are made up. The press titles, testimonials and availability are labelled as examples on the demo. |
 | Core idea | **Photo-first.** Every wedding is a story: four photos, a short written story, a gallery and a quote. The demo has no video or audio files. A story can carry an optional Vimeo/YouTube film link, which stays invisible while it is empty. |
 | Plan | Fits Framer's **Basic** plan: 16 page layouts (well under 30) and **2 CMS collections** (Stories, Journal). Booking tools are code components with controls, not extra collections. |
 | Language | UK English (en-GB): "enquiry", "Enquire", "Licences", long UK dates (19 September 2026) |
@@ -53,7 +53,7 @@ Forward pages exist because the free plan has no redirects. They are noindex and
 Every page has one H1 and a main landmark. A "Skip to content" link (site-wide custom code) appears on the first Tab and moves focus to the page content.
 
 ### 3.1 Home
-1. **Hero:** Photo Strip (4 tall photo panels on desktop, 2 on tablet and phone), each crossfading 3 photos with a slow zoom, staggered. Headline (Display style, one italic word), "Ask about your date" and "View the story" (opens the Story Lightbox on the first story of the page; it follows the story cards). A small "Fictional demo" line by the story button. No hero face repeats a story cover.
+1. **Hero:** Photo Strip with four still, tall photos of one couple, one per panel. Desktop shows 4 panels side by side. A tablet held upright shows panels 1 and 3; held sideways (1000 to 1199px wide, wider than high) it shows all 4, with the buttons beside the text so the text block stays under the faces ("All sideways", on by default; it uses the layer names Hero, Hero Content, Headline, Lead + Actions, Shade and Shade Left). Phones show one full-width photo that slides through all four, with swipe and small dots. Headline (Display style, one italic word), "Ask about your date" and "View the story" (opens the Story Lightbox on the first story of the page; it follows the story cards). No hero face repeats a story cover.
    - Optional **Hero media = Video** (Photo Strip control, default Photos): poster image (Focus X / Y) renders first; after page load a muted, looping, inline video fades in over it: an uploaded MP4/WebM (desktop and tablet) or a Vimeo/YouTube background embed (youtube-nocookie / Vimeo dnt, desktop and tablet only). Phones play the optional Phone video or keep the poster. Reduced motion and Save-Data: poster only, nothing loads. Pause motion pauses the file (frame stays) or swaps an embed back to the poster. Pauses off screen. Extra shade 0–0.6 (default 0.15) on top of the hero shade for AA. In Photos mode no video element or request exists.
 2. **Meet Ana & Tom:** studio portrait, two short paragraphs.
 3. **As featured in:** sample press titles, labelled "Fictional press examples".
@@ -61,14 +61,14 @@ Every page has one H1 and a main landmark. A "Skip to content" link (site-wide c
 5. **Packages:** the shared Package Cards component (same as /packages).
 6. **Kind words:** example testimonials (initials in a 4px square, no faces), labelled "Fictional testimonials".
 7. **How it works:** four steps with timeframes.
-8. **Little moments:** social strip of 5 vertical photos (Moment Cards) with a slow staggered zoom, in a carousel with 48px previous/next buttons.
+8. **Little moments:** 5 vertical photos (Moment Cards) with a slow staggered zoom, in a carousel with 48px previous/next buttons.
 9. **FAQ:** four general questions (Accordion: real buttons, aria-expanded).
 10. **CTA Band** ("Now booking 2027 & 2028") and Footer (from the layout).
 
 Home uses tighter spacing (72–96px desktop, 40–64px phone between sections). "Ask about your date" appears only in the nav, hero, package buttons and closing CTA.
 
 ### 3.2 Stories (`/stories`)
-Page header, Story Wall (desktop only: a curved, draggable, slowly drifting wall of single-face stills, paused under keyboard focus), then all stories as Story Rows on desktop and tablet and a grid on phone. Stories / Index switch (Index rows float a still beside the pointer).
+Page header, Story Wall (desktop only: a curved, draggable, slowly drifting wall of tall photos, paused under keyboard focus, with a visible focus ring), then all stories as Story Rows on desktop and tablet and a grid on phone. Stories / Index switch (Index rows float a still beside the pointer).
 
 ### 3.3 Story (`/stories/:slug`, CMS)
 Reading Line, header (back link, couple names, venue line) with the cover photo right under it in a fixed 16:9 box (it loads with the page). Then "The day" as one row (heading left, text right), the gallery, the rows "What we loved" and "The edit", couple quote, credits (Camera, Vendors; empty rows hide) and the next story. The last story shows the first story there ("First Story" section: a one-item list of the Stories collection that only shows when there is no next story). There is no facts grid: venue, place and date are in the line under the names. Gallery: plain photos with no frame or fill, 6 px corners, gap 24 / 16 / 12 px; on desktop and tablet the first photo is full width and the rest sit two in a row (a last photo alone in its row is full width too), on phone one column. Any number of photos, landscape or portrait, each in its own shape, never cropped, tops aligned. The label row says "Gallery" left and "Frames from the day" right. A click (or Enter / Space) on a photo opens the Story Lightbox with all photos of the story, cover first, on the photo that was chosen. The photos are native layers repeated over the CMS field Gallery; the small StoryGallery override on their grid does the full-width rule and the click. Spacing on this page: 72 / 56 / 48 px from the cover to "The day", then 112 / 88 / 72 px above each section and below the next story. Optional film: with a Film URL in the CMS the cover gets a "Watch film" button (nothing loads before the click, YouTube no-cookie, Vimeo do-not-track), the Runtime shows and the Music credit appears. With no Film URL none of that is visible. Cards are labelled "Wedding story", or "Story and film" with a Film URL.
@@ -76,14 +76,14 @@ Reading Line, header (back link, couple names, venue line) with the cover photo 
 ### 3.4 Packages (`/packages`)
 1. Page header (Body Large intro that reads well with prices on or off).
 2. **Package Cards:** Highlights (from €2,400), Feature (from €3,600, "Most booked"), Weekend (from €5,200). Same 8 rows on every card, each row one of three states (Included / Optional add-on / Where venue allows; the row text says "optional" and "if the venue allows") with matching icons. "Show card prices" switch (off = "Prices on request"). Each button opens Enquire with that package picked.
-3. **Compare:** the same rows and states as a table (sideways scroll on phone, row and column header roles).
+3. **Compare:** a table with 7 rows: coverage, photographers, online gallery, fine-art album, sneak peek, sunset portraits and delivery (sideways scroll on phone, row and column header roles). Same three states as the cards; the Weekend album says "Two included". Every row is also on the cards or has a price in Add-ons.
 4. **Example availability:** Availability List (see 6.2). Open months link to the form.
 5. **How it works:** six steps from enquiry to delivery.
-6. **Working with your photographer.**
+6. **Working with your planner and videographer.**
 7. **Add-ons:** Second photographer €700, Fine-art album €500, Sunset portraits €350, 35mm film €600, Rehearsal dinner €900, Extra hours €300 / hour.
 8. **Your estimate:** Package Calculator (see 6.1), set closer to Add-ons (72 / 56 / 48px) because it continues that section.
 9. **Travel note:** Portugal included, flat fee across Europe, flights and two nights at cost outside Europe.
-10. **FAQ:** six questions (payments and the 30% deposit, custom packages, travel, VAT, moving the date, music). None repeat Home's.
+10. **FAQ:** six questions (payments and the 30% deposit, custom packages, travel, VAT, moving the date, prints and an album). Home has four other questions.
 
 Package promises (photographers, delivery weeks, sneak peek, gallery, travel, deposit) read the same on cards, table, add-ons, calculator, FAQ, How it works, Terms and the thank-you page.
 
@@ -106,7 +106,7 @@ Beside the form (sticky on desktop): What happens next 01 / 02 / 03 (the only nu
 Thank-you message and "While you wait" links (stories, packages, journal).
 
 ### 3.8 Journal (`/journal`) and post (`/journal/:slug`, CMS)
-List of posts (category · date · read time on one line). Post: Reading Line, header, body, more stories, "Fictional demo" label.
+List of posts with category, date and read time (on small cards and on phone the category has its own line). Post: Reading Line, header, body and "More from the journal."
 
 ### 3.9 Legal, 404 and guide pages
 - **Privacy, Terms, Licences:** sample texts. Licences lists the photos and the fonts, with the photo reuse terms.
@@ -140,7 +140,7 @@ Title, Slug, Category, Date, Read time, Cover, Excerpt, Body (rich text), SEO ti
 | Wordmark | Foil / Shadow, Foil / Mid, Foil / Light |
 | Cream band | Band, On Band, On Band Muted, On Band Accent, On Band Line |
 | On photos (same in both modes) | On Media, On Media Muted, On Media Faint, On Media Line, Media Scrim, Media Shade |
-| States | Error Fill, Error Line, Rec |
+| States | Error Fill, Error Line, Status Dot |
 
 Light is the default; one toggle switches the whole site. A head script applies the saved theme before the first paint.
 
@@ -149,7 +149,7 @@ Light is the default; one toggle switches the whole site. A head script applies 
 - Display 144 / 104 / 60 (hero only), Heading 1 84 / 68 / 46, Heading 2 52 / 44 / 36, Heading 3 30 / 28 / 24, Heading 4 24.
 - Display Joined and Heading 1 to 3 Joined: the same sizes with letter spacing 0, so the font joins "fi". Only Display Joined is 58 on phone (Display 60), so long names stay on one line at 320px. For couple names and a few titles.
 - Body Large 19 / 18 / 18, Body 16, Small 14 (Lato 400). Label 13, 400, uppercase, +0.15em, 1.4 line height. Button 16, 400, 1.6. Small text inside the code components uses the same font through one CSS variable, `--fl-text-font` (fallback Lato 400, labels 13px).
-- Wordmark (Italiana 112 / 84 / 34) and Header Wordmark (phone) 22, 15 below 341px.
+- Wordmark (Italiana 112 / 80 / 34) and Header Wordmark (phone) 22, 15 below 341px.
 - One italic word per page, in the main heading.
 
 ### 5.3 Spacing
@@ -218,8 +218,8 @@ Hover never moves or resizes a box:
 - Images: clip-path reveal settling from 1.07 to 1. Story and journal cards: photo-only zoom 1.00 → 1.04 (0.8s) inside the frame, a cream "View story" label on desktop and a "View story →" link on touch.
 - Pages crossfade in 0.4s. Smooth scroll (off for reduced motion, paused in overlays).
 - Photos of one story slide: the next photo comes in from the right while the old one leaves to the left, side by side, with a soft ease in and out and no bounce (Previous goes the other way; last to first keeps going forward). Story Rows with Story motion Auto: 0.9s, about every 4s. Story Lightbox: 0.85s (control "Slide"); moving on to another story is a 1.2s crossfade (control "Fade"). A photo only slides in once it is loaded and decoded. Reduced motion: Story Rows stay on photo 1, the lightbox uses a short fade (0.25s); Pause motion: photos change at once.
-- Always moving, gently: hero strip crossfade (fade 1.2s, hold 5s, stagger 1.3s, zoom 1.00 → 1.06), social strip zoom, Story Wall drift. No tickers or counters.
-- Reduced motion: everything still (first hero photos only). **Pause motion** (header, phone menu) freezes the same loops for the visit.
+- Gently moving: the phone hero slider (about every 4s, 0.7s slide), the story photo slides on Home, a slow zoom on Little moments and the Story Wall drift (only while the wall is on screen). The hero photos on desktop and tablet are still. No tickers or counters.
+- Reduced motion: everything still (the phone hero shows photo 1; swipe still works). **Pause motion** (header, phone menu) freezes the same loops for the visit.
 - Transform and opacity only; never fade media from opacity 0.
 
 ---
@@ -245,7 +245,7 @@ Header, buttons, Story Card, Package Card, Testimonial Card, FAQ Item, Cursor, C
 | `/launch-check` | Checks placeholders, the form (Send To, Demo Form Lock), story links, SEO, prices, small phones and guide pages before going live, then runs /seo-check, /accessibility-check and /speed-check |
 | `/design-system` | Explains the tokens, styles and components, and builds new sections that match |
 | `/calm-check` | Checks a page against the calm design rules |
-| `/swap-photos` | Replaces any photo (hero panels, stories, portrait, social strip, journal covers, share image) with crops, focal points and alt text |
+| `/swap-photos` | Replaces any photo (hero panels, stories, portrait, Little moments, journal covers, share image) with crops, focal points and alt text |
 | `/add-journal` | Adds or edits a Journal post: title, SEO title under 60 characters, excerpt, cover, body and category |
 | `/add-testimonial` | Adds, edits or removes a kind-words quote with names, venue and initials |
 | `/connect-form` | Sets the form destination (email or webhook), turns the Demo Form Lock off and tests one real send |
@@ -254,10 +254,10 @@ Header, buttons, Story Card, Package Card, Testimonial Card, FAQ Item, Cursor, C
 | `/accessibility-check` | Audits skip link, focus, labels, alt text, headings, contrast in both themes, motion and keyboard use |
 | `/speed-check` | Checks image sizes, loading, loops and code components to keep phone Lighthouse at 75 or more |
 
-Each skill is tested in a fresh copy of the project before release. How to edit opens with Start here: all 16 skills, each with a ready-to-copy Agent prompt, the five most useful first (/design-system, /rebrand, /add-story, /swap-photos, /launch-check).
+The files in `skills/` hold the same text as the skills in Framer, only without the links to layers and styles, which work inside the project only. How to edit opens with Start here: all 16 skills, each with a ready-to-copy Agent prompt, the five most useful first (/design-system, /rebrand, /add-story, /swap-photos, /launch-check).
 
 ### 9.4 Walkthrough video
-A short walkthrough of the template and its skills, recorded last, once everything else is final.
+Planned: a short walkthrough of the template and its skills. Not recorded yet.
 
 ---
 
@@ -266,20 +266,20 @@ A short walkthrough of the template and its skills, recorded last, once everythi
 | Name | Range | Notes |
 |---|---|---|
 | Desktop | 1200px and up | Hero 4 panels, Story Wall, story rows |
-| Tablet | 810–1199px | Hero 2 panels, story rows, two-column How it works |
+| Tablet | 810–1199px | Hero 2 panels upright, 4 panels sideways (from 1000px wide), story rows, two-column How it works |
 | Phone | up to 809px | Hero slider (one photo at a time), Stories grid, phone menu (closed menu not rendered), Pause motion in the menu |
 
-Checked at 320, 360, 390, 834, 1024 and 1440px in light and dark.
+Made to work from 320px up, in light and dark. The latest version was looked at in Framer at 1200, 810 and 390px in the light look. The main photos on Home were also measured on phone, tablet and desktop screen sizes, tablets upright and sideways.
 
 ---
 
 ## 11. Imagery
 
-- **Light, daytime photos only,** real-looking with one film grade (about 1 in 4 black-and-white).
-- **Story photos:** close-ups, 2400 × 1350 JPG. **Hero photos:** vertical, about 1500 × 2700 (at least 1200 wide). **Social photos:** 1080 × 1920. Framer serves AVIF/WebP.
-- Every image has alt text. Story photos have a focal point on the faces; faces stay whole from 320 to 1440px.
-- **Loading:** the first photo of each hero panel loads with the page; the rest load after it.
-- **Demo photos:** made for this template, showing fictional couples. Buyers may keep them in sites built with Firstlook, but never as their own clients' weddings.
+- **Light, daytime photos only,** with one soft colour grade.
+- **Story photos:** close-ups, 3840 × 2160 JPG in the demo (at least 2400 × 1350 for your own). **Hero photos:** vertical, about 1500 × 2700 (at least 1200 wide). **Little moments:** vertical, 1530 × 2720 or larger in the demo (at least 1080 × 1920). Framer serves AVIF/WebP.
+- Every image has alt text. Story photos have a focal point set on the faces.
+- **Loading:** the hero panels on screen load with the page. On phones that is one photo; the other three follow after the page has loaded. A tablet loads the two extra photos only when it is held sideways.
+- **Demo photos:** made for this template, showing fictional couples. They are placeholders: replace them with your own work before you publish.
 
 ---
 
@@ -287,7 +287,7 @@ Checked at 320, 360, 390, 834, 1024 and 1440px in light and dark.
 
 - Every indexed page has its own title (under 60 characters, ending in " · studio name") and description (under 155).
 - Stories and Journal pages build theirs from the CMS (Title or SEO title, plus SEO description) and use the Cover as the share image.
-- Default share image 1200 × 630 and an H&W monogram favicon for light and dark tabs.
+- Default share image (2400 × 1260 in the project, a 1200 × 630 copy in `assets/`) and an H&W monogram favicon for light and dark tabs.
 - noindex and out of the sitemap: How to edit, Design System, Components, thank-you, 404 and the three forward pages.
 - One H1 per page; decorative text is never a heading.
 

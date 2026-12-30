@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-31 · Tablets held sideways, and guides that match
+
+- Home on a tablet held sideways (1000 to 1199px wide): all four main photos side by side, with the buttons beside the text, so the text sits under the faces and the hair is clear of the header. Photo Strip has a new control for it, "All sideways" (on by default). It uses the layer names in the hero, so keep them. Upright tablets, phones and desktop look the same as before.
+- Skills: ten texts updated to match the template (one photo per hero panel, how photos load, real photo sizes, the two layers that are hidden on purpose, Pause motion for screen readers, 44px touch areas, "Little moments"). The files in `skills/` are the same as in Framer again.
+- How to edit, step 12: the sideways tablet.
+- Colour style "Rec" is now called "Status Dot". Same colour, and everything that uses it is still linked.
+- README and spec describe the template as it is today: the hero, the comparison table, the FAQ, the photo sizes, what was checked, and the folders in this repo.
+- Photos and page texts are unchanged, apart from How to edit.
+
 ## 2026-12-31 · Calmer code, better keyboard use
 
 - Pause motion: screen readers now hear if it is on or off. Photos simply show while motion is paused, a panel with 2 or 3 photos never goes blank, and "Back to top" jumps at once.

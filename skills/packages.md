@@ -10,7 +10,7 @@ Package promises appear in several places. Change them together so a couple neve
 Where each thing lives:
 - **Package Cards** component (Home and Packages): one Package Card per package with name, "from €" price, intro, 8 rows and a button. Each row has an "Item N state": Included, Optional add-on or Where venue allows. Use exactly those words in the state setting and the table. The row text on the cards is shorter so it stays on one line: "optional" and "if the venue allows". "Most booked" is small text on one card only.
 - **Show card prices** (switch on the Package Cards instance on Home and Packages): off shows "Prices on request". Keep Home and Packages the same.
-- **Compare** section on Packages: same rows, same three states, same package names.
+- **Compare** section on Packages: the same facts, the same three states and the same package names as the cards (the Weekend album says "Two included"). Every row needs a match on the cards or a price in Add-ons, so never add a row that is only in the table.
 - **Add-ons** section on Packages: one card per add-on with price and a short line. Say which packages already include it.
 - **Package Calculator** ("Your estimate" section on Packages): its controls hold the packages ("From €" and "Includes": add-on names already in that package, comma separated), the add-ons (price, "Per hour") and **Deposit %**. Names must match the add-on cards. Turn **Show prices** off whenever Show card prices is off.
 - **FAQ** (Packages, and the short FAQ on Home): the payments answer says the same deposit % as the calculator, the balance date and any instalments. No question repeated between Home and Packages; at most 6 on Packages.

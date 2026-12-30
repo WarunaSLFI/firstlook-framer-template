@@ -14,7 +14,7 @@ Fill these fields:
 - **Category:** Planning, Stories or Behind the scenes. Add a new category only if the user asks; keep three or four at most.
 - **Date:** the publish date. **Read time:** "4 min read" (about 200 words a minute).
 - **Excerpt:** one or two sentences, under 160 characters. It shows on the Journal list and on cards.
-- **Cover:** a light daytime photo, landscape about 2400×1350. Set the focal point on the faces or the main subject (click the image in the CMS item) and write real alt text ("Two chairs under an olive tree before the ceremony").
+- **Cover:** a light daytime photo, landscape 16:9, at least 2400×1350. Set the focal point on the faces or the main subject (click the image in the CMS item) and write real alt text ("Two chairs under an olive tree before the ceremony").
 - **Body:** short paragraphs and H2 subheadings in the rich text (no H1; the title is the H1). Images inside the body get alt text too. Link to a story or the Packages page where it helps.
 - If the post is about a real wedding, link its story page and keep names and venue the same as in Stories.
 
