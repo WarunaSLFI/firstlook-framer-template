@@ -3,8 +3,11 @@
 ## 2026-12-30 · Joined letters in couple names
 
 - Fixed: in names like "Sofia" the f and the dot of the i touched. Couple names now have letter spacing 0, so Instrument Serif joins "fi" by itself. It works for your own names too.
-- Four new text styles: Display Joined, Heading 1 Joined, Heading 2 Joined and Heading 3 Joined. They are the same as Display and Heading 1 to 3, only with letter spacing 0. If you change the size or font of a heading style, change its Joined style too.
-- Used on the story page title, the next story, story rows and cards, the index list, small Journal cards, the Stories title, "35mm film" on Packages and two Design System titles. Page heights, photos and texts are unchanged.
+- Four new text styles: Display Joined, Heading 1 Joined, Heading 2 Joined and Heading 3 Joined. They are the same as Display and Heading 1 to 3, only with letter spacing 0 (and Display Joined is 58px on phone, Display 60px). If you change the size or font of a heading style, change its Joined style too.
+- Used on the story page title, the next story, story rows and cards, the index list, small Journal cards, the Stories title, "35mm film" on Packages and two Design System titles. Photos and texts on the site pages are unchanged.
+- Story page title on phones: 58px instead of 60px, so all five couple names stay on one line at 320px.
+- Design System: a sample row for each of the four Joined styles. The template now has 16 text styles.
+- How to edit ("Fonts") and the skills `/design-system`, `/rebrand`, `/new-page` and `/calm-check` say when to use the Joined styles.
 
 ## 2026-12-30 · New share image
 

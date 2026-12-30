@@ -144,10 +144,10 @@ Title, Slug, Category, Date, Read time, Cover, Excerpt, Body (rich text), SEO ti
 
 Light is the default; one toggle switches the whole site. A head script applies the saved theme before the first paint.
 
-### 5.2 Fonts and text styles (12)
+### 5.2 Fonts and text styles (16)
 - **Instrument Serif** for headings, **Lato** for everything else, **Italiana** only for the wordmark. No mono font.
 - Display 144 / 104 / 60 (hero only), Heading 1 84 / 68 / 46, Heading 2 52 / 44 / 36, Heading 3 30 / 28 / 24, Heading 4 24.
-- Display Joined and Heading 1 to 3 Joined: the same sizes with letter spacing 0, so the font joins "fi". For couple names and a few titles.
+- Display Joined and Heading 1 to 3 Joined: the same sizes with letter spacing 0, so the font joins "fi". Only Display Joined is 58 on phone (Display 60), so long names stay on one line at 320px. For couple names and a few titles.
 - Body Large 19 / 18 / 18, Body 16, Small 14 (Lato 400). Label 13, 400, uppercase, +0.15em, 1.4 line height. Button 16, 400, 1.6. Small text inside the code components uses the same font through one CSS variable, `--fl-text-font` (fallback Lato 400, labels 13px).
 - Wordmark (Italiana 112 / 84 / 34) and Header Wordmark (phone) 22, 15 below 341px.
 - One italic word per page, in the main heading.
@@ -227,7 +227,7 @@ Hover never moves or resizes a box:
 ## 9. Agent Template parts
 
 ### 9.1 Design System page (`/design-system`, noindex)
-- Colour styles (all 27, with light/dark values), text styles (including Button), spacing and grid, corners and elevation.
+- Colour styles (all 27, with light/dark values), text styles (including Button and the four Joined styles), spacing and grid, corners and elevation.
 - Components, form fields and states, and the motion rules.
 - Tips for editing with the Framer Agent.
 

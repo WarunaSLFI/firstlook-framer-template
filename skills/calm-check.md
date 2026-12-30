@@ -13,7 +13,7 @@ Check the page (or the whole site) and reply with a short list: OK or Fix, with 
 - **Labels:** 13px uppercase, +0.15em tracking, and only a few. No section numbers or "(01)" tags. The nav has no numbers.
 - **Italic:** one italic word per page, only in the main heading. The wordmark's swash "&" is Italiana's own glyph, not italic, so do not flag it.
 - **Wordmark:** live text in all caps, Italiana, about +0.15em tracking, champagne foil in dark mode and warm ink in light mode. The footer has the WEDDING PHOTOGRAPHY line under it (Label style). Never an image.
-- **Headings:** H1 84 / H2 52 / H3 30 / H4 24 on desktop (Display 144 only for the big hero words), always through the text styles. Flag any other serif size.
+- **Headings:** H1 84 / H2 52 / H3 30 / H4 24 on desktop (Display 144 only for the big hero words), always through the text styles. Couple names use the Joined styles: same sizes, letter spacing 0 (Display Joined is 58 on phone, Display 60). Flag any other serif size.
 - **Corners:** buttons 4px, cards 6px, full-bleed images and CTA band 0. No pill shapes on buttons or chips.
 - **Shadows:** only the one overlay shadow, on overlays and menus. Cards are flat.
 - **Colour:** one champagne accent, used sparingly. At most one cream band per page.
