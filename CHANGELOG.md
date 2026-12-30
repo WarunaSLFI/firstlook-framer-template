@@ -8,6 +8,7 @@
 - Story page title on phones: 58px instead of 60px, so all five couple names stay on one line at 320px.
 - Design System: a sample row for each of the four Joined styles. The template now has 16 text styles.
 - How to edit ("Fonts") and the skills `/design-system`, `/rebrand`, `/new-page` and `/calm-check` say when to use the Joined styles.
+- Skills `/design-system` and `/new-page`: label and button sizes now match the real text styles (labels 13px, buttons 16px, weight 400).
 
 ## 2026-12-30 · New share image
 
