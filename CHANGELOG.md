@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 · Elin & Viktor photo update
+
+- The photos of the demo story Elin & Viktor are replaced by a new set (cover, photos 2 to 4, the gallery and the Story Wall cards on Stories and the Design System), with new alt text and focus points.
+- One line of that story ("The edit") describes the new photos. Layout, page heights and all other texts are unchanged.
+
 ## 2026-12-30 · Five demo stories
 
 - The demo story Beatriz & Tiago is removed. Five stories stay: Inês & Daniel, Maya & Jonah, Sofia & Rui, Clara & Oliver, Elin & Viktor. The lists and the lightbox counter follow the collection by themselves.
