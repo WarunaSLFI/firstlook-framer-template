@@ -59,6 +59,42 @@ export function clipReveal(Component: any): ComponentType<any> {
     }
 }
 
+// A tablet held sideways (1000 to 1199 wide): the photo and the text stand side by side, as on desktop.
+// Put on the portrait in "Meet Ana & Tom" (Home) and at the top of About. Plain CSS, so it is right from the
+// first paint. It uses the layer names Intro Content, Team Photo (4:5), Statement Column, Hero Content,
+// Portrait (4:5) and Heading.
+const nm = (name: string) => `[data-framer-name="${name}"]`
+const beside = (row: string, photo: string, text: string, w: number, gap: number) => {
+    const R = `${nm(row)}:has(${nm(photo)})`
+    return `${R}{flex-direction:row!important;align-items:center!important;gap:${gap}px!important}${R} ${nm(photo)}{flex:none!important;width:${w}px!important;height:${w * 1.25}px!important;max-width:none!important}${R} ${nm(text)}{flex:1 1 0!important;width:1px!important;min-width:0!important}`
+}
+const SIDE_CSS = `@media (min-width:1000px) and (max-width:1199.98px) and (orientation:landscape){${beside("Intro Content", "Team Photo (4:5)", "Statement Column", 360, 56)}${beside("Hero Content", "Portrait (4:5)", "Heading", 400, 48)}}`
+
+export function clipRevealBeside(Component: any): ComponentType<any> {
+    const Photo = clipReveal(Component)
+    return (props: any) => (
+        <>
+            <style>{SIDE_CSS}</style>
+            <Photo {...props} />
+        </>
+    )
+}
+
+// Three package cards in a row on a tablet: put on the Body of the Package Card. The note keeps room for three
+// lines and every row for two, so the rows of the three cards start at the same height.
+// Plain CSS and only while the cards are too narrow for one line (810 to 1079 wide).
+export function evenRows(Component: any): ComponentType<any> {
+    return (props: any) => {
+        const mark = useMarker("fl-even-")
+        return (
+            <>
+                <style>{`@media (min-width:810px) and (max-width:1079.98px){.${mark} ${nm("Note")}{min-height:68px}.${mark} ${nm("Includes")} ${nm("Item")}{min-height:53px}}`}</style>
+                <Component {...withMark(props, mark)} />
+            </>
+        )
+    }
+}
+
 // 2. Image settle: put on the image inside the clipping frame.
 // The image keeps its own box (same size and place as every other photo in the frame) and
 // settles from scale 1.07 to 1.0 over 1100ms. It grows from the top edge, so the top of a
@@ -86,7 +122,7 @@ export function imageDrift(Component: any): ComponentType<any> {
 // 3. Masked line reveal for serif headings (not the hero headline, so it paints at once).
 // Each line rises 14px and fades in inside its mask over 700ms, once, when it scrolls into view;
 // each new line starts 80ms after the one above. Pause motion shows the heading in place.
-const LINES_CSS = `@media ${MOTION_OK}{.fl-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .2em;margin:-.14em -.04em -.2em}.fl-word{display:inline-block;transform:translateY(14px);opacity:0;transition:transform 700ms ${EASE_OUT},opacity 700ms ${EASE_OUT}}.fl-in .fl-word{transform:none;opacity:1}${PAUSED} .fl-word{transform:none;opacity:1;transition:none}}`
+const LINES_CSS = `@media ${MOTION_OK}{.fl-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .2em;margin:-.14em -.04em -.2em}.fl-word{display:inline-block;transform:translateY(14px);opacity:0;transition:transform 700ms ${EASE_OUT},opacity 700ms ${EASE_OUT}}.fl-in .fl-word{transform:none;opacity:1}.fl-glued,.fl-glued *{white-space:nowrap!important}.fl-glued .fl-mask,.fl-glued .fl-gap{white-space:normal!important}${PAUSED} .fl-word{transform:none;opacity:1;transition:none}}`
 
 export function maskedLines(Component: any): ComponentType<any> {
     return (props: any) => {
@@ -99,12 +135,21 @@ export function maskedLines(Component: any): ComponentType<any> {
                     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
                     const texts: Text[] = []
                     while (walker.nextNode()) texts.push(walker.currentNode as Text)
+                    // An italic word with a comma right after it is two pieces of text: keep them on one line.
+                    // The heading itself then never breaks, only its spaces do.
+                    const glued = texts.some((t, i) => i > 0 && /\S$/.test(texts[i - 1].nodeValue || "") && /^\S/.test(t.nodeValue || ""))
+                    if (glued) el.classList.add("fl-glued")
                     texts.forEach((t) => {
                         if (!t.nodeValue || !t.nodeValue.trim()) return
                         const frag = document.createDocumentFragment()
                         t.nodeValue.split(/(\s+)/).forEach((part) => {
                             if (!part) return
-                            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return }
+                            if (/^\s+$/.test(part)) {
+                                const gap = glued ? document.createElement("span") : null
+                                if (gap) { gap.className = "fl-gap"; gap.textContent = part }
+                                frag.appendChild(gap || document.createTextNode(part))
+                                return
+                            }
                             const m = document.createElement("span")
                             m.className = "fl-mask"
                             const w = document.createElement("span")

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-31 · Small fixes on phone, tablet and Enquire
+
+- Enquire on tablet and phone: the form comes right after the title. "What happens next" and "Prefer email?" are under it. Desktop is the same. The closing band is gone on this page, because the form is already there (new page control "Closing Band").
+- Stories: the small label on a card and in the Index shows the real type: "Wedding story", "Elopement story" or "Destination story" ("Story and film" with a Film URL).
+- Packages: a link "Calculate your estimate" under the cards goes to the calculator. On an upright tablet the rows of the three cards start at the same height.
+- Home and About on a tablet held sideways: photo and text side by side. It uses the layer names around the portraits, so keep them.
+- No dot at the end of a line: story rows on phone, package rows, add-ons and story credits.
+- Headings: a comma after an italic word stays with that word.
+- How to edit, Design System and Components: nothing runs off the screen on phone, down to 320px. The big wordmark in the footer stays on one line below 350px.
+- Form error on the button: "Not sent. Try again.", so it fits small phones.
+- Journal: one line in the Sintra post now matches the story page.
+- Skills "packages", "add-story", "calm-check" and "new-page", How to edit and the spec are updated. Photos are unchanged.
+
 ## 2026-12-31 · The enquiry page opens at the top
 
 - "Ask about your date" on a package card, the calculator and the open months now always open Enquire at the top, with the package, month or estimate filled in. Before, a package button opened the page partway down.

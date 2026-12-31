@@ -11,7 +11,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 // Fields are split first, then each value is decoded, so names with "&" arrive intact.
 // The estimate is cleared as soon as the visitor picks a different package.
 // Also works with ?package=Feature. Shows a small note above the fields only when something was filled.
-// On the enquiry page itself, a link to this same page (the closing band button, the header button) scrolls to the form.
+// On the enquiry page itself, a link to this same page (the header button, the phone menu button) scrolls to the form.
 
 // A plain click on a link to the page we are already on (Framer marks it) goes to the form.
 // Links with a #hash, links inside the form, and cmd / ctrl / shift / middle clicks are left alone.

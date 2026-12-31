@@ -63,7 +63,7 @@ Every page has one H1 and a main landmark. A "Skip to content" link (site-wide c
 7. **How it works:** four steps with timeframes.
 8. **Little moments:** 5 vertical photos (Moment Cards) with a slow staggered zoom, in a carousel with 48px previous/next buttons.
 9. **FAQ:** four general questions (Accordion: real buttons, aria-expanded).
-10. **CTA Band** ("Now booking 2027 & 2028") and Footer (from the layout).
+10. **CTA Band** ("Now booking 2027 & 2028") and Footer (from the layout). The page control "Closing Band" turns the band off; Enquire uses it.
 
 Home uses tighter spacing (72–96px desktop, 40–64px phone between sections). "Ask about your date" appears only in the nav, hero, package buttons and closing CTA.
 
@@ -81,7 +81,7 @@ Reading Line, header (back link, couple names, venue line) with the cover photo 
 5. **How it works:** six steps from enquiry to delivery.
 6. **Working with your planner and videographer.**
 7. **Add-ons:** Second photographer €700, Fine-art album €500, Sunset portraits €350, 35mm film €600, Rehearsal dinner €900, Extra hours €300 / hour.
-8. **Your estimate:** Package Calculator (see 6.1), set closer to Add-ons (72 / 56 / 48px) because it continues that section.
+8. **Your estimate:** Package Calculator (see 6.1), reached by the link "Calculate your estimate" under the Package Cards, set closer to Add-ons (72 / 56 / 48px) because it continues that section.
 9. **Travel note:** Portugal included, flat fee across Europe, flights and two nights at cost outside Europe.
 10. **FAQ:** six questions (payments and the 30% deposit, custom packages, travel, VAT, moving the date, prints and an album). Home has four other questions.
 
@@ -98,9 +98,9 @@ Heading "Ask about your date." and the form:
 - Package (Not sure yet, Highlights, Feature, Weekend).
 - Guest count (optional: Fewer than 20, 20 to 49, 50 to 99, 100 to 149, 150 or more) and Budget in EUR (optional: Under €2,500, €2,500 to €3,999, €4,000 to €5,999, €6,000 or more), side by side, stacked on phone. Ranges never overlap.
 - One true thing about you two (optional).
-- Consent checkbox (required) and "Send enquiry" (Sending / Sent / Error states; error reads "Something went wrong. Try again."). Redirects to `/enquire/thank-you`.
+- Consent checkbox (required) and "Send enquiry" (Sending / Sent / Error states; error reads "Not sent. Try again."). Redirects to `/enquire/thank-you`.
 
-Beside the form (sticky on desktop): What happens next 01 / 02 / 03 (the only numbered list on the site) and "Prefer email?" with the studio email from Studio Email. The "Other ways" section below the form is hidden: it holds two optional contact cards (Instagram, WhatsApp) for studios that want them. On this page, a button that links to the page itself (the closing band, the header) scrolls to the form. Links from a package, the calculator or a month open the page at the top: the three layers with a package id have a top scroll margin of 4000px.
+Beside the form on desktop (sticky), and under it on tablet and phone, so the form comes right after the title: What happens next 01 / 02 / 03 (the only numbered list on the site) and "Prefer email?" with the studio email from Studio Email. The "Other ways" section below the form is hidden: it holds two optional contact cards (Instagram, WhatsApp) for studios that want them. On this page, a button that links to the page itself (the header, the phone menu) scrolls to the form. There is no closing band here, because the form is already on the page. Links from a package, the calculator or a month open the page at the top: the three layers with a package id have a top scroll margin of 4000px.
 
 ### 3.7 Enquiry sent (`/enquire/thank-you`, noindex)
 Thank-you message and "While you wait" links (stories, packages, journal).
@@ -119,7 +119,7 @@ List of posts with category, date and read time (on small cards and on phone the
 ## 4. CMS (2 collections)
 
 ### 4.1 Stories (demo stories)
-Title, Slug, Venue, Location, Date, Type (Wedding / Elopement / Destination), Runtime, Shot on, Featured, Cover (F1, also the share image), Photo 2–4 (F2–F4), Scope cover, Summary, The day, What we loved, The edit (rich text), Gallery (the other photos of the day, never the cover again; the demo uses F3, F2, F4), Couple quote, SEO description, Music, Camera, Vendors, Film URL. Runtime, Music and Film URL are only for the optional film link and stay empty in the demo.
+Title, Slug, Venue, Location, Date, Type (Wedding / Elopement / Destination; the filter, and the label "Wedding story", "Elopement story" or "Destination story" on cards and in the Index, "Story and film" with a Film URL), Runtime, Shot on, Featured, Cover (F1, also the share image), Photo 2–4 (F2–F4), Scope cover, Summary, The day, What we loved, The edit (rich text), Gallery (the other photos of the day, never the cover again; the demo uses F3, F2, F4), Couple quote, SEO description, Music, Camera, Vendors, Film URL. Runtime, Music and Film URL are only for the optional film link and stay empty in the demo.
 
 Every image has alt text and a focal point on the faces; code components crop around it.
 
@@ -149,11 +149,11 @@ Light is the default; one toggle switches the whole site. A head script applies 
 - Display 144 / 104 / 60 (hero only), Heading 1 84 / 68 / 46, Heading 2 52 / 44 / 36, Heading 3 30 / 28 / 24, Heading 4 24.
 - Display Joined and Heading 1 to 3 Joined: the same sizes with letter spacing 0, so the font joins "fi". Only Display Joined is 58 on phone (Display 60), so long names stay on one line at 320px. For couple names and a few titles.
 - Body Large 19 / 18 / 18, Body 16, Small 14 (Lato 400). Label 13, 400, uppercase, +0.15em, 1.4 line height. Button 16, 400, 1.6. Small text inside the code components uses the same font through one CSS variable, `--fl-text-font` (fallback Lato 400, labels 13px).
-- Wordmark (Italiana 112 / 80 / 34) and Header Wordmark (phone) 22, 15 below 341px.
+- Wordmark (Italiana 112 / 80 / 34, 28 below 350px) and Header Wordmark (phone) 22, 15 below 341px.
 - One italic word per page, in the main heading.
 
 ### 5.3 Spacing
-112 / 88 / 72px between sections (desktop / tablet / phone) and before the closing band on every page except Home, with no double paddings. Home uses 72–96 / 40–64. Phone cards have 24px side padding. Tap targets at least 44px.
+112 / 88 / 72px between sections (desktop / tablet / phone) and before the closing band on every page except Home (Enquire has no band), with no double paddings. Home uses 72–96 / 40–64. Phone cards have 24px side padding. Tap targets at least 44px.
 
 ### 5.4 Corners, borders, shadows
 4px buttons, inputs and controls; 6px cards; 0 for full-bleed images and the CTA band. No pill shapes. Cards are flat; one overlay shadow (`0 24px 64px rgba(0,0,0,.45)`) for overlays and menus only.
