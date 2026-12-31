@@ -63,12 +63,12 @@ Every page has one H1 and a main landmark. A "Skip to content" link (site-wide c
 7. **How it works:** four steps with timeframes.
 8. **Little moments:** 5 vertical photos (Moment Cards) with a slow staggered zoom, in a carousel with 48px previous/next buttons.
 9. **FAQ:** four general questions (Accordion: real buttons, aria-expanded).
-10. **CTA Band** ("Now booking 2027 & 2028") and Footer (from the layout). The page control "Closing Band" turns the band off; Enquire uses it.
+10. **CTA Band** ("Now booking 2027 & 2028") and Footer (from the layout). The band is part of the layout of every page. Enquire hides it by itself (see 6.3).
 
 Home uses tighter spacing (72–96px desktop, 40–64px phone between sections). "Ask about your date" appears only in the nav, hero, package buttons and closing CTA.
 
 ### 3.2 Stories (`/stories`)
-Page header, Story Wall (desktop only: a curved, draggable, slowly drifting wall of tall photos, paused under keyboard focus, with a visible focus ring), then all stories as Story Rows on desktop and tablet and a grid on phone. Stories / Index switch (Index rows float a still beside the pointer).
+Page header, Story Wall (desktop only: a curved, draggable, slowly drifting wall of tall photos, paused under keyboard focus, with a visible focus ring), then all stories as Story Rows on desktop and tablet and a grid on phone. Stories / Index switch (the columns of the Index have fixed widths, so every row lines up; a still follows the pointer just under or above the row, whole and never over the text of that row).
 
 ### 3.3 Story (`/stories/:slug`, CMS)
 Reading Line, header (back link, couple names, venue line) with the cover photo right under it in a fixed 16:9 box (it loads with the page). Then "The day" as one row (heading left, text right), the gallery, the rows "What we loved" and "The edit", couple quote, credits (Camera, Vendors; empty rows hide) and the next story. The last story shows the first story there ("First Story" section: a one-item list of the Stories collection that only shows when there is no next story). There is no facts grid: venue, place and date are in the line under the names. Gallery: plain photos with no frame or fill, 6 px corners, gap 24 / 16 / 12 px; on desktop and tablet the first photo is full width and the rest sit two in a row (a last photo alone in its row is full width too), on phone one column. Any number of photos, landscape or portrait, each in its own shape, never cropped, tops aligned. The label row says "Gallery" left and "Frames from the day" right. A click (or Enter / Space) on a photo opens the Story Lightbox with all photos of the story, cover first, on the photo that was chosen. The photos are native layers repeated over the CMS field Gallery; the small StoryGallery override on their grid does the full-width rule and the click. Spacing on this page: 72 / 56 / 48 px from the cover to "The day", then 112 / 88 / 72 px above each section and below the next story. Optional film: with a Film URL in the CMS the cover gets a "Watch film" button (nothing loads before the click, YouTube no-cookie, Vimeo do-not-track), the Runtime shows and the Music credit appears. With no Film URL none of that is visible. Cards are labelled "Wedding story", or "Story and film" with a Film URL.
@@ -166,6 +166,7 @@ HOLLIS & WREN in Italiana caps, +0.15em, with Italiana's swash ampersand. Live t
 ## 6. Booking tools
 
 ### 6.1 Package Calculator (`PackageCalculator.tsx`)
+- The link "Calculate your estimate" on the same page scrolls to the section of the calculator. The component does the scroll by itself, so it also works in the Framer preview.
 - Package radio cards, add-on checkboxes, Extra hours stepper, and a summary card with the estimate and the deposit.
 - Add-ons a package already includes show "Included in …" (set per package in "Includes"). An add-on's optional Condition shows after its price or "Included in …" (Sunset portraits: "if the venue allows").
 - Extra hours stepper buttons are announced as "Add one extra hour" and "Remove one extra hour".
@@ -179,6 +180,7 @@ HOLLIS & WREN in Italiana caps, +0.15em, with Italiana's swash ampersand. Live t
 - The "Example availability" heading stays until the dates are real.
 
 ### 6.3 Form Prefill (`PackagePrefill.tsx`) and Demo Form Lock (`DemoFormLock.tsx`)
+- **Form Prefill** also hides the closing band (layer "CTA Band") on its page, control "Closing band". The rule comes and goes with the page, so it is right after every page change.
 - **Form Prefill** reads the link the visitor arrived from:
   - picks the Package option;
   - notes the chosen month or season and sends it as a hidden "Preferred month" field (the required date stays empty for the couple to pick);

@@ -1,11 +1,15 @@
 import * as React from "react"
-import { addPropertyControls, ControlType, Link } from "framer"
+import { addPropertyControls, ControlType, Link, RenderTarget } from "framer"
+
+// Links on the same page that go to the calculator: any link to #estimate, or a link layer with this name.
+const TO_ESTIMATE = 'a[href$="#estimate"], [data-framer-name^="Calculate your estimate"]'
 
 /**
  * Package Calculator: pick a package and add-ons, see an estimate and the deposit.
  * "Enquire with this" opens the form with the package picked and the estimate noted
  * (needs Form Prefill inside the form). Prices live in these controls only.
  * Turn "Show prices" off to match Package Cards when card prices are hidden.
+ * The link "Calculate your estimate" on the same page scrolls to the section this component is in.
  * @framerSupportedLayoutWidth any-prefer-fixed
  * @framerSupportedLayoutHeight auto
  */
@@ -14,6 +18,33 @@ export default function PackageCalculator(props) {
     const pk = packages || []
     const ad = addons || []
     const uid = React.useId().replace(/:/g, "")
+    const root = React.useRef<HTMLDivElement>(null)
+    React.useEffect(() => {
+        if (RenderTarget.current() === RenderTarget.canvas) return
+        // We scroll by ourselves: the preview may not know the name "estimate" and would jump to the top of the page.
+        // On window, not document: a published site delays click listeners on document.
+        const onClick = (e: MouseEvent) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            const from = e.target as Element | null
+            const section = root.current && ((root.current.closest("section") as HTMLElement | null) || root.current)
+            if (!section || !from || !from.closest || !from.closest(TO_ESTIMATE)) return
+            e.preventDefault()
+            e.stopPropagation()
+            const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.getAttribute("data-firstlook-motion") === "paused"
+            const air = parseFloat(getComputedStyle(section).scrollMarginTop) || 0
+            const top = Math.max(0, section.getBoundingClientRect().top + window.scrollY - air)
+            const lenis = (window as any).__lenis
+            if (lenis && lenis.scrollTo) lenis.scrollTo(top, { immediate: still })
+            else window.scrollTo({ top, behavior: still ? "auto" : "smooth" })
+            // The next Tab starts in this section, also for screen readers.
+            const title = (section.querySelector("h1, h2, h3") as HTMLElement | null) || section
+            if (!title.hasAttribute("tabindex")) title.setAttribute("tabindex", "-1")
+            title.style.outline = "none"
+            title.focus({ preventScroll: true })
+        }
+        window.addEventListener("click", onClick, true)
+        return () => window.removeEventListener("click", onClick, true)
+    }, [])
     const [pick, setPick] = React.useState(Math.min(1, Math.max(0, pk.length - 1)))
     const [chosen, setChosen] = React.useState<Record<number, number>>({})
     const current = pk[pick] || { name: "", price: 0, includes: "" }
@@ -74,7 +105,7 @@ export default function PackageCalculator(props) {
         setChosen((c) => ({ ...c, [i]: Math.max(0, Math.min(6, (c[i] || 0) + d)) }))
 
     return (
-        <div className={`fl-calc-${uid}`} style={{ ...style, width: "100%", containerType: "inline-size", color: textColor, boxSizing: "border-box" }}>
+        <div ref={root} className={`fl-calc-${uid}`} style={{ ...style, width: "100%", containerType: "inline-size", color: textColor, boxSizing: "border-box" }}>
             {/* One or two columns is decided in CSS by the width of this box, so the height is right from the first frame
                 and links to a place further down the page (/packages#faq) land in the right spot. */}
             <style>{`.fl-calc-${uid} .fl-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}

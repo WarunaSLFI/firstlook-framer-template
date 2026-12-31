@@ -1,8 +1,16 @@
 # Changelog
 
+## 2026-12-31 · Right in the preview too
+
+- Enquire: the closing band stays away also when a visitor comes from another page, and it stays on all other pages. The page hides it by itself now (Form Prefill, control "Closing band"). The page control "Closing Band" is gone.
+- Packages: "Calculate your estimate" scrolls to the calculator by itself, also in the Framer preview.
+- Stories, Index: the columns have fixed widths, so every row lines up. On tablet the gaps are smaller, so names stay on one line.
+- Stories, Index: the hover photo is always whole. It follows the mouse just under or above the row and does not cover the text of that row.
+- Skills "new-page" and "calm-check" and the spec are updated.
+
 ## 2026-12-31 · Small fixes on phone, tablet and Enquire
 
-- Enquire on tablet and phone: the form comes right after the title. "What happens next" and "Prefer email?" are under it. Desktop is the same. The closing band is gone on this page, because the form is already there (new page control "Closing Band").
+- Enquire on tablet and phone: the form comes right after the title. "What happens next" and "Prefer email?" are under it. Desktop is the same. The closing band is gone on this page, because the form is already there.
 - Stories: the small label on a card and in the Index shows the real type: "Wedding story", "Elopement story" or "Destination story" ("Story and film" with a Film URL).
 - Packages: a link "Calculate your estimate" under the cards goes to the calculator. On an upright tablet the rows of the three cards start at the same height.
 - Home and About on a tablet held sideways: photo and text side by side. It uses the layer names around the portraits, so keep them.

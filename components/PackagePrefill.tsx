@@ -11,6 +11,9 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 // Fields are split first, then each value is decoded, so names with "&" arrive intact.
 // The estimate is cleared as soon as the visitor picks a different package.
 // Also works with ?package=Feature. Shows a small note above the fields only when something was filled.
+// The closing band of the page layout is hidden on the page that holds this component (control "Closing band"):
+// the visitor is already at the form. The rule comes and goes with the page, so it also works when the visitor
+// moves from page to page and the layout stays.
 // On the enquiry page itself, a link to this same page (the header button, the phone menu button) scrolls to the form.
 
 // A plain click on a link to the page we are already on (Framer marks it) goes to the form.
@@ -41,7 +44,7 @@ function sameLinkToForm(e: MouseEvent, fieldName: string) {
  * @framerSupportedLayoutHeight auto
  */
 export default function PackagePrefill(props) {
-    const { fieldName, dateField, estimateField, monthField, textColor, lineColor, style } = props
+    const { fieldName, dateField, estimateField, monthField, hideBand, textColor, lineColor, style } = props
     const isCanvas = RenderTarget.current() === RenderTarget.canvas
     const [note, setNote] = React.useState("")
     const [estimate, setEstimate] = React.useState("")
@@ -193,9 +196,11 @@ export default function PackagePrefill(props) {
             </div>
         )
     }
-    if (!note && !estimate && !month) return null
+    const band = hideBand !== false ? <style>{'[data-framer-name="CTA Band"]{display:none!important}'}</style> : null
+    if (!note && !estimate && !month) return band
     return (
         <div style={{ ...style, width: "100%" }}>
+            {band}
             {estimate ? <input type="hidden" name={estimateField} value={estimate} /> : null}
             {month ? <input type="hidden" name={monthField} value={month} /> : null}
             {note ? (
@@ -227,6 +232,7 @@ PackagePrefill.defaultProps = {
     dateField: "Wedding date",
     estimateField: "Estimate",
     monthField: "Preferred month",
+    hideBand: true,
     textColor: "#9C968C",
     lineColor: "rgba(156,150,140,0.5)",
 }
@@ -236,6 +242,7 @@ addPropertyControls(PackagePrefill, {
     dateField: { type: ControlType.String, title: "Date field", defaultValue: "Wedding date", description: "Name of the date input. Filled only by a full, valid date (#date-2027-05-14)." },
     monthField: { type: ControlType.String, title: "Month field", defaultValue: "Preferred month", description: "Sent with the form when a visitor picks a month or season in the Availability List." },
     estimateField: { type: ControlType.String, title: "Estimate field", defaultValue: "Estimate", description: "Sent with the form when a visitor comes from the Package Calculator." },
+    hideBand: { type: ControlType.Boolean, title: "Closing band", defaultValue: true, enabledTitle: "Hide", disabledTitle: "Show", description: "The closing band of the page layout (layer CTA Band) on this page." },
     textColor: { type: ControlType.Color, title: "Text", defaultValue: "#9C968C" },
     lineColor: { type: ControlType.Color, title: "Line", defaultValue: "rgba(156,150,140,0.5)" },
 })

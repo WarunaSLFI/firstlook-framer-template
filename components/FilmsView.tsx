@@ -87,9 +87,12 @@ export function showInIndex(Component: any): ComponentType<any> {
     return showIn("index", Component)
 }
 
+const HEADER = 72 // the fixed header at the top
+
 /**
- * Float Preview: put inside an index row. While the row is hovered, the image
- * floats next to the pointer. Mouse only; nothing on touch or with reduced motion.
+ * Float Preview: put inside an index row. While the row is hovered, the image follows the pointer
+ * sideways, just under the row (or above it when there is no room). It stays whole, inside the
+ * width of the row, and never covers the text of its own row. Mouse only; nothing on touch or with reduced motion.
  * @framerSupportedLayoutWidth fixed
  * @framerSupportedLayoutHeight fixed
  */
@@ -104,17 +107,30 @@ export function FloatPreview({ image, previewWidth, radius }) {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
         const row = (el.closest("a") as HTMLElement) || el.parentElement
         if (!row) return
-        let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false
+        const height = width * 0.625, gap = 12
+        let x = 0, y = 0, px = 0, raf = 0, on = false
+        // Where the photo should be now. Read again in every frame, because the page can scroll under the pointer.
+        const place = () => {
+            const r = row.getBoundingClientRect()
+            const page = document.documentElement.clientWidth
+            const left = Math.max(r.left, gap), right = Math.min(r.right, page - gap)
+            const tx = Math.max(left, Math.min(px - width / 2, right - width))
+            const under = r.bottom + gap, above = r.top - gap - height
+            const roomUnder = window.innerHeight - gap - (under + height), roomAbove = above - HEADER - gap
+            return { tx, ty: roomUnder >= 0 || roomUnder >= roomAbove ? under : above }
+        }
         const paint = () => {
             if (pic.current) pic.current.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${on ? 1 : 0.96})`
         }
         const loop = () => {
-            x += (tx - x) * 0.18; y += (ty - y) * 0.18
+            const { tx, ty } = place()
+            x += (tx - x) * 0.18
+            y = ty // no glide up or down: it would cross the text of the row
             paint()
             raf = requestAnimationFrame(loop)
         }
-        const move = (e: MouseEvent) => { tx = e.clientX + 32; ty = e.clientY - (width * 0.625) / 2 }
-        const enter = (e: MouseEvent) => { on = true; move(e); x = tx; y = ty; paint(); if (pic.current) pic.current.style.opacity = "1"; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop) }
+        const move = (e: MouseEvent) => { px = e.clientX }
+        const enter = (e: MouseEvent) => { on = true; move(e); const p = place(); x = p.tx; y = p.ty; paint(); if (pic.current) pic.current.style.opacity = "1"; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop) }
         const leave = () => { on = false; if (pic.current) pic.current.style.opacity = "0"; setTimeout(() => !on && cancelAnimationFrame(raf), 400) }
         row.addEventListener("mouseenter", enter); row.addEventListener("mousemove", move); row.addEventListener("mouseleave", leave)
         return () => { row.removeEventListener("mouseenter", enter); row.removeEventListener("mousemove", move); row.removeEventListener("mouseleave", leave); cancelAnimationFrame(raf) }
